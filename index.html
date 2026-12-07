@@ -113,7 +113,7 @@
             <a href="https://github.com/playsable/playsable.github.io/releases/download/launcher-v1.1.1/Seyble-Launcher-Mac-Apple-Silicon.zip" data-os="mac-arm">Mac <small>Apple silicon</small></a>
             <a href="https://github.com/playsable/playsable.github.io/releases/download/launcher-v1.1.1/Seyble-Launcher-Mac-Intel.zip" data-os="mac-intel">Mac <small>Intel</small></a>
           </div>
-          <p class="install-note" style="margin: 0.5rem 0;"><a href="#system-requirements">System requirements</a></p>
+          <p class="install-note" style="margin: 0.5rem 0;"><a href="#system-requirements" data-requirements-shortcut>System requirements</a></p>
           <p class="world-status" data-server-status role="status"><span class="server-dot" aria-hidden="true"></span><span class="server-label">Checking world status.</span></p>
         </div>
       </div>
@@ -310,31 +310,39 @@
         </article>
       </div>
       <p class="install-note">The launcher needs an internet connection. Extract the ZIP, then open the launcher. On Mac, the unsigned app may need approval in Privacy &amp; Security. <a href="https://support.apple.com/en-us/102445">Mac install help</a></p>
-      <section id="system-requirements" aria-labelledby="requirements-title" style="margin-block: 2rem 0; scroll-margin-top: 6rem;">
-        <h3 id="requirements-title">System requirements</h3>
-        <p class="install-note">These are open beta estimates, not tested hardware cutoffs or a promise of a specific frame rate.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem;">
-          <div>
-            <h4>Minimum (estimated)</h4>
-            <ul>
-              <li>64-bit dual-core CPU, or Apple silicon</li>
-              <li>4 GB RAM with other apps and tabs closed</li>
-              <li>Integrated graphics with up-to-date drivers; WebGL 2.0 for browser play</li>
-              <li>1 GB free space for the desktop launcher and game</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Recommended</h4>
-            <ul>
-              <li>Quad-core CPU or Apple silicon</li>
-              <li>8 GB RAM or more</li>
-              <li>Newer integrated graphics, such as Intel Iris Xe or AMD Radeon Vega, or a dedicated GPU</li>
-              <li>2 GB free on an SSD for the desktop launcher, game, and updates</li>
-            </ul>
-          </div>
-        </div>
-        <p class="install-note"><strong>Browser:</strong> Use an up-to-date browser with hardware acceleration, WebGL 2.0 and WebAssembly. If play is choppy on Windows or Mac, try the desktop launcher. <strong>Desktop:</strong> Download Windows x64, Mac Intel, or Mac Apple silicon to match your machine. <strong>Phone and tablet:</strong> Use the browser; minimum device models haven&rsquo;t been benchmarked. Internet is needed for browser play, downloads, updates and Online mode.</p>
-      </section>
+      <details id="system-requirements" style="margin-block: 1.25rem 0; scroll-margin-top: 6rem; border-block-start: 1px solid var(--line);">
+        <summary style="cursor: pointer; padding-block: 0.7rem; font-weight: 700;">System requirements</summary>
+        <table aria-label="Estimated minimum and recommended hardware" style="width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: 0.9rem; line-height: 1.4; overflow-wrap: anywhere;">
+          <colgroup><col style="width: 23%;"><col style="width: 36%;"><col style="width: 41%;"></colgroup>
+          <thead>
+            <tr style="border-block-end: 1px solid var(--line);">
+              <th scope="col" style="padding: 0.45rem 0.25rem;">Part</th>
+              <th scope="col" style="padding: 0.45rem 0.25rem;">Min. (est.)</th>
+              <th scope="col" style="padding: 0.45rem 0.25rem;">Recommended</th>
+            </tr>
+          </thead>
+          <tbody style="vertical-align: top;">
+            <tr style="border-block-end: 1px solid var(--line);">
+              <th scope="row" style="padding: 0.45rem 0.25rem;">CPU</th><td style="padding: 0.45rem 0.25rem;">64-bit dual-core or Apple silicon</td><td style="padding: 0.45rem 0.25rem;">Quad-core or Apple silicon</td>
+            </tr>
+            <tr style="border-block-end: 1px solid var(--line);">
+              <th scope="row" style="padding: 0.45rem 0.25rem;">RAM</th><td style="padding: 0.45rem 0.25rem;">4 GB</td><td style="padding: 0.45rem 0.25rem;">8 GB+</td>
+            </tr>
+            <tr style="border-block-end: 1px solid var(--line);">
+              <th scope="row" style="padding: 0.45rem 0.25rem;">Graphics</th><td style="padding: 0.45rem 0.25rem;">Integrated, e.g. Intel UHD 620</td><td style="padding: 0.45rem 0.25rem;">GTX 1050 Ti or equivalent; Iris Xe or Radeon Vega also worth trying</td>
+            </tr>
+            <tr style="border-block-end: 1px solid var(--line);">
+              <th scope="row" style="padding: 0.45rem 0.25rem;">Storage</th><td style="padding: 0.45rem 0.25rem;">1 GB free for launcher</td><td style="padding: 0.45rem 0.25rem;">2 GB free on SSD</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="install-note">Open beta estimates, not tested cutoffs. You don&rsquo;t need a dedicated GPU just to try Seyble.</p>
+        <ul class="install-note" style="padding-inline-start: 1.25rem; line-height: 1.55;">
+          <li><strong>Browser:</strong> Up-to-date browser with WebGL 2.0, WebAssembly and hardware acceleration. Close extra tabs if you have 4 GB RAM.</li>
+          <li><strong>Desktop:</strong> Pick Windows x64, Mac Intel or Mac Apple silicon. Internet is needed for downloads, updates and Online.</li>
+          <li><strong>Phone or tablet:</strong> Play in the browser. Minimum device models aren&rsquo;t benchmarked.</li>
+        </ul>
+      </details>
     </section>
 
     <section class="latest section-wrap" id="latest" aria-labelledby="latest-title">
@@ -416,6 +424,19 @@
     <video controls playsinline preload="none" width="1920" height="1080" poster="/assets/ob/trailer-poster-1920.webp" data-hd="/assets/trailer/seyble-trailer.mp4" data-sd="/assets/ob/trailer-720.mp4" aria-label="Seyble launch trailer"></video>
     <p class="trailer-cap">All in-game footage. <a href="/assets/trailer/seyble-trailer-full.mp4">Full quality, 1080p (39 MB)</a></p>
   </dialog>
+  <script>
+    (() => {
+      const specs = document.getElementById('system-requirements');
+      const compact = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1024px)');
+      const openLinkedSpecs = () => {
+        if (location.hash === '#system-requirements') specs.open = true;
+      };
+      specs.open = !compact.matches;
+      openLinkedSpecs();
+      window.addEventListener('hashchange', openLinkedSpecs);
+      document.querySelector('[data-requirements-shortcut]').addEventListener('click', () => { specs.open = true; });
+    })();
+  </script>
   <script type="module" src="/js/site.js?v=11"></script>
 </body>
 </html>
