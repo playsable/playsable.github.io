@@ -1,19 +1,4 @@
-/* Front cover, east lookout and contact ledger. The Ashbound chapter has its own styling. */
-.sky-opening { min-height: clamp(650px, calc(100svh - var(--header-h)), 880px); justify-content: center; }
-.sky-opening .hero-media { display: block; }
-.sky-opening .hero-media img { object-position: 66% 71%; }
-.sky-opening::before { background: linear-gradient(90deg, #0b0c17cc 0%, #0c0c1975 37%, transparent 62%), linear-gradient(0deg, #11121abf, transparent 16%); }
-.sky-opening .hero-inner { padding-block: clamp(34px, 7vh, 86px); }
-.sky-opening .hero-copy { max-width: 570px; }
-.sky-opening .beta-badge { box-shadow: none; background: none; border: 0; padding: 0; letter-spacing: .15em; }
-.sky-opening h1 { width: min(370px, 75vw); margin: 16px 0 12px; }
-.sky-opening .hero-line { margin: 0; font: 600 clamp(2.55rem, 3.8vw, 4rem)/.99 var(--reading); letter-spacing: -.027em; }
-.sky-opening .intro { margin-top: 17px; max-width: 45ch; color: #ede7db; }
-.sky-opening .hero-actions { margin-top: 23px; gap: 10px; }
-.sky-opening .hero-actions .btn { font-size: .91rem; padding: 13px 17px; }
-.sky-opening .hero-actions a[href*="discord"] { border: 0; box-shadow: none; background: none; padding-inline: 5px; }
-.sky-opening .hero-downloads { margin-top: 19px; }
-.sky-opening .world-status { margin-top: 10px; }
+/* Cinderwatch Falls and the contact ledger. */
 .falls-lookout { background: #24282d; text-align: left; }
 .falls-lookout .falls-art, .falls-lookout .falls-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .falls-lookout .falls-art { z-index: -2; }
@@ -40,18 +25,6 @@
   .contact-book { padding-inline: 96px; }
 }
 @media (max-width: 760px) {
-  .sky-opening { min-height: 0; justify-content: flex-start; background: #14131b; }
-  .sky-opening .hero-media { width: 100%; aspect-ratio: 760 / 470; }
-  .sky-opening .hero-media::after { background: linear-gradient(0deg, #14131b 0%, #14131b1a 18%, transparent 37%); }
-  .sky-opening .hero-media img { object-position: center; }
-  .sky-opening .hero-inner { margin-top: -35px; padding-block: 0 32px; }
-  .sky-opening h1 { width: min(67%, 270px); margin: 11px 0 8px; }
-  .sky-opening .hero-line { font-size: clamp(2rem, 8vw, 2.8rem); }
-  .sky-opening .intro { margin-top: 12px; font-size: 1.07rem; line-height: 1.37; }
-  .sky-opening .hero-actions { display: flex; flex-flow: row wrap; margin-top: 18px; }
-  .sky-opening .hero-actions .btn { width: auto; min-height: 44px; font-size: .86rem; padding: 11px 12px; }
-  .sky-opening .hero-actions a[href*="discord"] { padding: 5px 0; }
-  .sky-opening .hero-downloads { margin-top: 12px; }
   .falls-lookout .final-inner { padding-block: 80px 60px; }
   .falls-lookout::before { background: linear-gradient(90deg, #11121adc, #11121a75 70%, #11121a40); }
   .contact-hearth { padding-inline: 11px; }

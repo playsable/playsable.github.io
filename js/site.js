@@ -128,7 +128,13 @@ if (notes && "IntersectionObserver" in window) {
       const doc = new DOMParser().parseFromString(await response.text(), "text/html");
       const entries = [...doc.querySelectorAll("article.patch-entry[id]")].slice(0, 3);
       if (entries.length < 3) return;
+      const publishedCards = new Map([...notes.querySelectorAll(".note-card")].map((card) => {
+        const link = card.querySelector("a");
+        return [link.hash.slice(1), card];
+      }));
+      if (entries.every((article, i) => article.id === [...publishedCards.keys()][i])) return;
       const cards = entries.map((article) => {
+        if (publishedCards.has(article.id)) return publishedCards.get(article.id);
         const id = article.id;
         const title = article.querySelector("h2")?.textContent.trim() || "Patch notes";
         const time = article.querySelector("time");

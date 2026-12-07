@@ -13,9 +13,9 @@
 		<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.stripe.com https://*.link.com; frame-src https://*.stripe.com https://*.link.com; connect-src 'self' https: wss: blob: http://localhost:* http://127.0.0.1:* ws:">
 		<title>Seyble</title>
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index.5801531cdea2","experimentalVK":false,"fileSizes":{"index.5801531cdea2.pck":34795468,"index.5801531cdea2.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index.bae41d0d0cfb","experimentalVK":false,"fileSizes":{"index.bae41d0d0cfb.pck":36477788,"index.bae41d0d0cfb.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {mainPack: "index.5801531cdea2.pck"};
+const SEYBLE_BOOT = {mainPack: "index.bae41d0d0cfb.pck"};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -121,7 +121,7 @@ const startupAssets = (() => {
 		<style>
 @font-face {
 	font-family: 'SeybleTitle';
-	src: url('index.5801531cdea2.title.ttf') format('truetype');
+	src: url('index.bae41d0d0cfb.title.ttf') format('truetype');
 	font-display: swap;
 }
 
@@ -204,12 +204,17 @@ body {
 }
 #seyble-graphics-recovery button:focus-visible { outline: 2px solid #e5c887; outline-offset: 2px; }
 @media (pointer: coarse) {
-	#canvas {
-		left: env(safe-area-inset-left, 0px);
-		top: env(safe-area-inset-top, 0px);
-		width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-		height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-		height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+	#canvas, #status {
+		position: fixed;
+		height: 100%;
+		height: 100dvh;
+	}
+	/* Only interactive HUD elements need clearance from the cutout and home indicator. */
+	#seyble-safe-area {
+		position: fixed;
+		visibility: hidden;
+		pointer-events: none;
+		padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 	}
 }
 #seyble-mobile-account {
@@ -441,13 +446,14 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script src="index.5801531cdea2.voice.js"></script>
+<script src="index.bae41d0d0cfb.voice.js"></script>
 			<script>window.SABLE_SERVER="wss://51-81-86-210.sslip.io/ws";</script>
 	</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
+		<div id="seyble-safe-area" aria-hidden="true"></div>
 		<button id="seyble-fullscreen" type="button" hidden>Full screen</button>
 		<dialog id="seyble-fullscreen-help" aria-labelledby="seyble-fullscreen-title">
 			<h2 id="seyble-fullscreen-title">Full screen</h2>
@@ -825,6 +831,11 @@ body {
 (() => {
 	const canvas = document.getElementById('canvas');
 	const recovery = document.getElementById('seyble-graphics-recovery');
+	window.seybleHudInsets = () => {
+		const padding = getComputedStyle(document.getElementById('seyble-safe-area'));
+		return [parseFloat(padding.paddingLeft) / canvas.clientWidth, parseFloat(padding.paddingTop) / canvas.clientHeight,
+			parseFloat(padding.paddingRight) / canvas.clientWidth, parseFloat(padding.paddingBottom) / canvas.clientHeight];
+	};
 	const restart = recovery.querySelector('button');
 	const message = recovery.querySelector('[role=status]');
 	const xboxToken = /\bXbox(?:One|Series[XS]?)?\b/i;
@@ -885,6 +896,7 @@ body {
 	}
 
 	window.addEventListener('resize', queueCanvasResize);
+	window.visualViewport?.addEventListener('resize', queueCanvasResize);
 	document.addEventListener('fullscreenchange', queueCanvasResize);
 	document.addEventListener('webkitfullscreenchange', queueCanvasResize);
 	const observer = window.ResizeObserver ? new window.ResizeObserver(queueCanvasResize) : null;
@@ -1024,7 +1036,7 @@ body {
 	}, {capture: true});
 })();
 		</script>
-		<script src="index.5801531cdea2.js"></script>
+		<script src="index.bae41d0d0cfb.js"></script>
 		<script>
 const GODOT_THREADS_ENABLED = false;
 
@@ -1207,7 +1219,7 @@ function startGameWithCachedPack(config) {
 		</script>
 	
 		<script>
-const SABLE_BUILD = "5801531cdea2";
+const SABLE_BUILD = "bae41d0d0cfb";
 (function () {
 	// Recovery for stale/broken loads. Each recovery reload happens at most once per tab session.
 	function bust(sha, why) {

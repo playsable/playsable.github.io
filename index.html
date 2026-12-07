@@ -32,11 +32,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/v061-site/skill-sky-1680.webp" imagesrcset="/assets/v061-site/skill-sky-960.webp 960w, /assets/v061-site/skill-sky-1680.webp 1680w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
-  <link rel="preload" as="image" href="/assets/v061-site/skill-sky-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/ob/hero-poster-1920.webp" imagesrcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=8">
   <link rel="stylesheet" href="/css/home.css?v=3">
-  <link rel="stylesheet" href="/css/overlook.css?v=1">
+  <link rel="stylesheet" href="/css/overlook.css?v=2">
   <link rel="stylesheet" href="/css/ashbound-home.css?v=1">
   <script type="application/ld+json">
   {
@@ -93,31 +92,35 @@
   </header>
 
   <main id="main">
-    <section class="hero sky-opening" aria-labelledby="hero-title" id="trailer">
-      <picture class="hero-media" aria-hidden="true">
-        <source media="(max-width: 760px)" srcset="/assets/v061-site/skill-sky-mobile.webp">
-        <img class="hero-poster" src="/assets/v061-site/skill-sky-1680.webp" srcset="/assets/v061-site/skill-sky-960.webp 960w, /assets/v061-site/skill-sky-1680.webp 1680w" sizes="100vw" width="1680" height="900" alt="" fetchpriority="high" decoding="async">
-      </picture>
+    <section class="hero" aria-labelledby="hero-title" id="trailer">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-poster" src="/assets/ob/hero-poster-1920.webp" srcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+        <video class="hero-loop" muted loop playsinline preload="none" width="1920" height="1080" data-src="/assets/ob/hero-loop.mp4" tabindex="-1"></video>
+      </div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> free to play</p>
+          <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> live now</p>
           <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"></h1>
-          <p class="hero-line">Your soul was stolen.<br>Lumen saved you.</p>
-          <p class="intro">A little sprite found you barely alive in Gloamwood. Carry her light beyond the trees. Ride the King&rsquo;s Road, set sail with friends, and find the one who took your soul.</p>
+          <p class="hero-line">Your soul was stolen. Lumen saved you.</p>
+          <p class="intro">You woke in Gloamwood with a little sprite at your side. Somewhere past the gates of Cinderwatch is the one who took your soul.</p>
           <div class="hero-actions" id="access">
             <a class="btn btn-play" href="/play/">Play in browser <span aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-ghost" href="/assets/trailer/seyble-trailer.mp4" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch the trailer <span class="btn-meta">1:05</span></a>
             <a class="btn btn-ghost" href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener"><svg class="discord-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Join our Discord</a>
+            <a class="btn btn-ghost" href="/assets/trailer/seyble-trailer.mp4" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch the trailer <span class="btn-meta">1:05</span></a>
           </div>
           <div class="hero-downloads" aria-label="Desktop launcher downloads">
             <span class="hd-label">Launcher v1.1.1</span>
-            <a href="https://github.com/playsable/playsable.github.io/releases/download/native-5801531cdea2a3a53d022bf1e82d206b2b18286a/Seyble-Launcher-Windows-x64.zip" data-os="win">Windows</a>
+            <a href="https://github.com/playsable/playsable.github.io/releases/download/native-bae41d0d0cfbb090e2ff71ca8d14198375f15eae/Seyble-Launcher-Windows-x64.zip" data-os="win">Windows</a>
             <a href="https://github.com/playsable/playsable.github.io/releases/download/launcher-v1.1.1/Seyble-Launcher-Mac-Apple-Silicon.zip" data-os="mac-arm">Mac <small>Apple silicon</small></a>
             <a href="https://github.com/playsable/playsable.github.io/releases/download/launcher-v1.1.1/Seyble-Launcher-Mac-Intel.zip" data-os="mac-intel">Mac <small>Intel</small></a>
           </div>
           <p class="install-note" style="margin: 0.5rem 0;"><a href="#system-requirements" data-requirements-shortcut>System requirements</a></p>
           <p class="world-status" data-server-status role="status"><span class="server-dot" aria-hidden="true"></span><span class="server-label">Checking world status.</span></p>
         </div>
+      </div>
+      <div class="hero-foot">
+        <p class="hero-credit">Real in-game footage</p>
+        <button class="loop-toggle" type="button" data-loop-toggle aria-pressed="false" hidden>Pause background video</button>
       </div>
     </section>
 
@@ -132,8 +135,8 @@
     <section class="features section-wrap" id="world" aria-labelledby="world-title">
       <header class="section-head">
         <p class="eyebrow">The world</p>
-        <h2 id="world-title">Where the road takes you</h2>
-        <p class="section-lede">Cinderwatch is the first place you can see from the forest road. Beyond its walls lie a capital, drowned ruins, and a harbor where the ships are yours to sail.</p>
+        <h2 id="world-title">Beyond the gates of Cinderwatch</h2>
+        <p class="section-lede">The road east runs past a castle and over the falls. Follow it to the coast, or stay near town and make a home along the river.</p>
       </header>
 
       <article class="feature" id="gloamwood">
@@ -142,22 +145,21 @@
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>01</span> The Gloamwood</p>
-          <h3>A light between the trees</h3>
-          <p>Lumen moves a few steps ahead of you, lighting the roots as you walk. Through a gap in the oaks you can see the lanterns at Cinderwatch&rsquo;s gate.</p>
-          <p>Follow the road into town, or turn off at the old stones. There are things in these woods worth coming back for.</p>
+          <h3>Follow Lumen into Gloamwood</h3>
+          <p>When the forest gets dark, Lumen lights the way. Watch for the old waystones on your travels. Once you discover one, you can find your way back to it from the map.</p>
         </div>
       </article>
 
       <article class="feature feature-flip" id="combat">
         <figure class="feature-media">
-          <img src="/assets/ob/feat-combat-720.webp" srcset="/assets/ob/feat-combat-480.webp 480w, /assets/ob/feat-combat-720.webp 720w, /assets/ob/feat-combat-960.webp 960w" sizes="(min-width: 1240px) 720px, (min-width: 761px) 56vw, calc(100vw - 40px)" width="720" height="405" loading="lazy" decoding="async" alt="At night under Magelight, a player with the Roseglass Staff cuts a violet Arcane Slice through an enemy as damage numbers rise.">
+          <img src="/assets/ob/feat-combat-720.webp" srcset="/assets/ob/feat-combat-480.webp 480w, /assets/ob/feat-combat-720.webp 720w, /assets/ob/feat-combat-960.webp 960w" sizes="(min-width: 1240px) 720px, (min-width: 761px) 56vw, calc(100vw - 40px)" width="720" height="405" loading="lazy" decoding="async" alt="At night under Magelight, a player with the Roseglass Staff cuts a violet Arcane Slash through an enemy as damage numbers rise.">
           <img class="feature-inset" src="/assets/ob/inset-sword-360.webp" width="360" height="204" loading="lazy" decoding="async" alt="A steel longsword strike against a Mossback Boar at golden hour.">
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>02</span> Combat</p>
-          <h3>Hold the line</h3>
-          <p>Send a Cinderbolt across the clearing. Raise a ward when the answer comes back. If the fight closes to sword&rsquo;s reach, Arcane Slash has to connect.</p>
-          <p>Find spells in tomes and at arcana pools, then set the ones you rely on around your spell wheel.</p>
+          <h3>Send their spell back</h3>
+          <p>A bolt is coming straight at you. Catch it with Stillwater Ward to absorb the hit, or raise Mirror Ward and send it back at the caster.</p>
+          <p>Build your spell wheel from the magic you find in tomes, at arcana pools, and on quests.</p>
           <p class="feature-link"><a href="#sky">Look into the Skill Sky <span aria-hidden="true">&darr;</span></a></p>
         </div>
       </article>
@@ -168,8 +170,8 @@
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>03</span> Horses</p>
-          <h3>The east road out of Cinderwatch</h3>
-          <p>Whistle for your horse at the east gate. One sign points to the keep, the other to the bridge. Hang an oil lantern from your saddle before you ride back after dark.</p>
+          <h3>Ride out past the falls</h3>
+          <p>Saddle up at the east gate. The road forks here. One branch climbs toward the castle, the other crosses the falls. Stop at the spyglass on the bridge for a look downriver.</p>
         </div>
       </article>
 
@@ -180,9 +182,8 @@
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>04</span> Farming &amp; survival</p>
-          <h3>Grow enough for the journey</h3>
-          <p>Lay out a garden near fresh water. Grow wheat for bread, leave the pumpkins to ripen, and put supper on the fire when you get home.</p>
-          <p>Pack a meal for the next trip. You can eat some now and hand the rest to a friend.</p>
+          <h3>Bake what you grow</h3>
+          <p>Plant your wheat close to water and it ripens faster. Three wheat and a campfire make a loaf. Eat some on the road and pass the rest to a friend.</p>
         </div>
       </article>
 
@@ -191,9 +192,9 @@
           <img src="/assets/ob/feat-towns-720.webp" srcset="/assets/ob/feat-towns-480.webp 480w, /assets/ob/feat-towns-720.webp 720w, /assets/ob/feat-towns-960.webp 960w" sizes="(min-width: 1240px) 720px, (min-width: 761px) 56vw, calc(100vw - 40px)" width="720" height="405" loading="lazy" decoding="async" alt="Players with nameplates cross the Cinderwatch market square by lantern light at dusk.">
         </figure>
         <div class="feature-copy">
-          <p class="feature-num"><span>05</span> Towns &amp; travelers</p>
-          <h3>A crew for the crossing</h3>
-          <p>Meet your crew in Cinderwatch&rsquo;s market and take the ferry to Lantern Cape. One of you can take the helm while the others stow supplies below deck for the crossing to Sedgecrown or Cinder Skerry.</p>
+          <p class="feature-num"><span>05</span> Sailing with friends</p>
+          <h3>One ship for the whole crew</h3>
+          <p>Meet in Cinderwatch&rsquo;s market and head for Lantern Cape. Board the same ship, stow your gear below deck and give a friend the helm. Sedgecrown and Cinder Skerry lie offshore.</p>
         </div>
       </article>
 
@@ -203,13 +204,13 @@
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>06</span> Dungeons</p>
-          <h3>Beneath the barrow</h3>
-          <p>Take a friend down to Gloam Barrow. The last torch wakes the Gloam Wraith. When its ring spreads across the floor, give each other room to move.</p>
+          <h3>Wake the Gloam Wraith</h3>
+          <p>Deep in Gloam Barrow, three unlit torches surround the mound. Light the last one and the Wraith rises. When the flames turn teal, aim a Cinderbolt at a torch to break its hold on the creature.</p>
         </div>
       </article>
 
       <details class="extra" id="sky"><summary>The Skill Sky</summary>
-        <div class="sky-content"><p>Press <kbd>K</kbd> to open the Skill Sky. Follow a constellation from its first lit star and spend Starlight to kindle the next.</p><video controls poster="/assets/skill-sky-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The skill sky in Seyble"><source src="/assets/skill_sky_full.mp4" type="video/mp4"><a href="/assets/skill_sky_full.mp4">Watch the skill sky</a></video></div>
+        <div class="sky-content"><p>Each level earns Starlight. Open Skills in the Tab menu, or press <kbd>K</kbd>, to spend it on the stars along a constellation. Each star you kindle grants a passive perk.</p><video controls poster="/assets/skill-sky-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The skill sky in Seyble"><source src="/assets/skill_sky_full.mp4" type="video/mp4"><a href="/assets/skill_sky_full.mp4">Watch the skill sky</a></video></div>
       </details>
     </section>
 
@@ -291,7 +292,7 @@
         <article class="platform">
           <h3>Windows</h3>
           <p>Extract the ZIP, open Seyble Launcher, and press Play. The launcher updates the native Windows game for you.</p>
-          <div class="platforms"><a href="https://github.com/playsable/playsable.github.io/releases/download/native-5801531cdea2a3a53d022bf1e82d206b2b18286a/Seyble-Launcher-Windows-x64.zip" data-os="win"><span>Windows <small>x64</small></span><span class="file-kind">ZIP <b aria-hidden="true">&darr;</b></span></a></div>
+          <div class="platforms"><a href="https://github.com/playsable/playsable.github.io/releases/download/native-bae41d0d0cfbb090e2ff71ca8d14198375f15eae/Seyble-Launcher-Windows-x64.zip" data-os="win"><span>Windows <small>x64</small></span><span class="file-kind">ZIP <b aria-hidden="true">&darr;</b></span></a></div>
         </article>
         <article class="platform">
           <h3>Mac</h3>
@@ -350,27 +351,27 @@
       </header>
       <div class="note-grid" data-latest-notes>
         <article class="note-card">
-          <a href="/patch-notes/#tides-and-tethers">
-            <img src="/assets/ob/notes/tides-and-tethers.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
-            <p class="note-date"><time datetime="2026-11-24">Nov 24, 2026</time></p>
-            <h3>Tides &amp; Tethers</h3>
-            <p>ocean sounds by the shore, leads for your animals, 10 new lights, better hoofbeats and cleaner roads.</p>
+          <a href="/patch-notes/#when-the-waystones-wake">
+            <img src="/assets/v061-site/east-road-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+            <p class="note-date"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+            <h3>When the Waystones Wake</h3>
+            <p>Ride a Mossback Stag, raise a fallen beast with Borrowed Bones, and take the spyglass on the east bridge for a look over the falls.</p>
           </a>
         </article>
         <article class="note-card">
-          <a href="/patch-notes/#stay-near-the-fire">
-            <img src="/assets/ob/notes/stay-near-the-fire.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
-            <p class="note-date"><time datetime="2026-11-23">Nov 23, 2026</time></p>
-            <h3>stay near the fire</h3>
-            <p>it&rsquo;s a much colder world out there now. the temperature isn&rsquo;t just a number on the clock anymore.</p>
+          <a href="/patch-notes/#wards-and-wilds">
+            <img src="/assets/ob/feat-combat-720.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+            <p class="note-date"><time datetime="2026-12-05">Dec 5, 2026</time></p>
+            <h3>Wards and Wilds</h3>
+            <p>Turn an incoming bolt back on its caster, hold off the cold by a fire, and fish the wetlands for a new catch.</p>
           </a>
         </article>
         <article class="note-card">
-          <a href="/patch-notes/#ember-and-ale">
-            <img src="/assets/ob/notes/ember-and-ale.webp" width="880" height="520" loading="lazy" decoding="async" alt="">
-            <p class="note-date"><time datetime="2026-11-23">Nov 23, 2026</time></p>
-            <h3>ember &amp; ale</h3>
-            <p>new blood in the world. pick goblin, orc, human, or one of four elves when you make a character. it&rsquo;s looks only, so nobody gets a stat edge.</p>
+          <a href="/patch-notes/#cultivation-and-midwinter">
+            <img src="/assets/ob/feat-farming-720.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+            <p class="note-date"><time datetime="2026-12-05">Dec 5, 2026</time></p>
+            <h3>Cultivation and Midwinter</h3>
+            <p>Plant by the river for a faster harvest. Bake your wheat into bread, then take a load of firewood to Cinderwatch for the Christmas quest.</p>
           </a>
         </article>
       </div>
@@ -383,8 +384,8 @@
       </picture>
       <div class="final-inner section-wrap">
         <p class="eyebrow">Cinderwatch Falls</p>
-        <h2 id="final-title">Take the bridge.</h2>
-        <p>At the eastern lookout, you can see the river drop through half the valley. There&rsquo;s room for a friend.</p>
+        <h2 id="final-title">Look out over Cinderwatch Falls</h2>
+        <p>Walk to the south rail of the east bridge and look through the spyglass. The falls fill your view.</p>
         <a class="btn btn-play btn-big" href="/play/">Play Seyble free <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
@@ -405,7 +406,7 @@
         <div class="contact-leaf">
           <img class="contact-lantern" src="/assets/v061-site/oil-lantern.png" alt="" width="64" height="64" loading="lazy">
           <h2 id="contact-title">Contact us</h2>
-          <p>Seyble is made by one developer. If something went wrong with your account or a purchase, send a private message on Instagram.</p>
+          <p>I make Seyble. If you need help with your account or a purchase, send me a private message on Instagram.</p>
         </div>
         <div class="contact-leaf contact-addresses">
           <a href="https://www.instagram.com/playseyble/" rel="me"><span>Send a private message</span><small>Instagram &middot; @playseyble</small></a>
@@ -435,6 +436,6 @@
       document.querySelector('[data-requirements-shortcut]').addEventListener('click', () => { specs.open = true; });
     })();
   </script>
-  <script type="module" src="/js/site.js?v=11"></script>
+  <script type="module" src="/js/site.js?v=9"></script>
 </body>
 </html>
