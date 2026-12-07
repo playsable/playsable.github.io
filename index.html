@@ -32,9 +32,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/ob/hero-poster-1920.webp" imagesrcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/v061-site/skill-sky-1680.webp" imagesrcset="/assets/v061-site/skill-sky-960.webp 960w, /assets/v061-site/skill-sky-1680.webp 1680w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/v061-site/skill-sky-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=8">
   <link rel="stylesheet" href="/css/home.css?v=3">
+  <link rel="stylesheet" href="/css/overlook.css?v=1">
   <link rel="stylesheet" href="/css/ashbound-home.css?v=1">
   <script type="application/ld+json">
   {
@@ -91,21 +93,21 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title" id="trailer">
-      <div class="hero-media" aria-hidden="true">
-        <img class="hero-poster" src="/assets/ob/hero-poster-1920.webp" srcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-        <video class="hero-loop" muted loop playsinline preload="none" width="1920" height="1080" data-src="/assets/ob/hero-loop.mp4" tabindex="-1"></video>
-      </div>
+    <section class="hero sky-opening" aria-labelledby="hero-title" id="trailer">
+      <picture class="hero-media" aria-hidden="true">
+        <source media="(max-width: 760px)" srcset="/assets/v061-site/skill-sky-mobile.webp">
+        <img class="hero-poster" src="/assets/v061-site/skill-sky-1680.webp" srcset="/assets/v061-site/skill-sky-960.webp 960w, /assets/v061-site/skill-sky-1680.webp 1680w" sizes="100vw" width="1680" height="900" alt="" fetchpriority="high" decoding="async">
+      </picture>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> live now</p>
+          <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> free to play</p>
           <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"></h1>
-          <p class="hero-line">Your soul was stolen. Follow the threads.</p>
-          <p class="intro">A little sprite named Lumen found you barely alive and saved you. Now she carries a light through the Gloamwood. Somewhere beyond those trees is the one who took your soul.</p>
+          <p class="hero-line">Your soul was stolen.<br>Lumen saved you.</p>
+          <p class="intro">A little sprite found you barely alive in Gloamwood. Carry her light beyond the trees. Ride the King&rsquo;s Road, set sail with friends, and find the one who took your soul.</p>
           <div class="hero-actions" id="access">
             <a class="btn btn-play" href="/play/">Play in browser <span aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-ghost" href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener"><svg class="discord-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Join our Discord</a>
             <a class="btn btn-ghost" href="/assets/trailer/seyble-trailer.mp4" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch the trailer <span class="btn-meta">1:05</span></a>
+            <a class="btn btn-ghost" href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener"><svg class="discord-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Join our Discord</a>
           </div>
           <div class="hero-downloads" aria-label="Desktop launcher downloads">
             <span class="hd-label">Launcher v1.1.1</span>
@@ -116,10 +118,6 @@
           <p class="install-note" style="margin: 0.5rem 0;"><a href="#system-requirements" data-requirements-shortcut>System requirements</a></p>
           <p class="world-status" data-server-status role="status"><span class="server-dot" aria-hidden="true"></span><span class="server-label">Checking world status.</span></p>
         </div>
-      </div>
-      <div class="hero-foot">
-        <p class="hero-credit">Real in-game footage</p>
-        <button class="loop-toggle" type="button" data-loop-toggle aria-pressed="false" hidden>Pause background video</button>
       </div>
     </section>
 
@@ -166,12 +164,12 @@
 
       <article class="feature" id="horses">
         <figure class="feature-media">
-          <img src="/assets/ob/feat-horses-720.webp" srcset="/assets/ob/feat-horses-480.webp 480w, /assets/ob/feat-horses-720.webp 720w, /assets/ob/feat-horses-960.webp 960w" sizes="(min-width: 1240px) 720px, (min-width: 761px) 56vw, calc(100vw - 40px)" width="720" height="405" loading="lazy" decoding="async" alt="A rider gallops a dark Gloam-coat horse down a lantern-lit Cinderwatch street at night.">
+          <img src="/assets/v061-site/east-road-960.webp" srcset="/assets/v061-site/east-road-640.webp 640w, /assets/v061-site/east-road-960.webp 960w" sizes="(min-width: 761px) 54vw, calc(100vw - 40px)" width="960" height="540" loading="lazy" decoding="async" alt="The player and Lumen at Cinderwatch&rsquo;s east gate beside the signs for the keep and bridge.">
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>03</span> Horses</p>
-          <h3>Take the King&rsquo;s Road</h3>
-          <p>Whistle for your horse outside the gates. The highway carries you past traders&rsquo; stalls and the smaller roads that branch off toward other towns. Hang an oil lantern from your saddle for the ride home.</p>
+          <h3>The east road out of Cinderwatch</h3>
+          <p>Whistle for your horse at the east gate. One sign points to the keep, the other to the bridge. Hang an oil lantern from your saddle before you ride back after dark.</p>
         </div>
       </article>
 
@@ -378,29 +376,15 @@
       </div>
     </section>
 
-    <section class="community" id="community" aria-labelledby="community-title">
-      <div class="community-inner section-wrap">
-        <div>
-          <p class="eyebrow">Community</p>
-          <h2 id="community-title">Follow the long night</h2>
-          <p>Clips, patch drops and news from the realm. For questions, send us a DM.</p>
-        </div>
-        <div class="community-links">
-          <a class="btn btn-play" href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener"><svg class="discord-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Join our Discord</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/playseyble/" rel="me">@playseyble on Instagram <span aria-hidden="true">&nearr;</span></a>
-          <a class="btn btn-ghost" href="/press/">Press kit</a>
-        </div>
-      </div>
-    </section>
-
-    <aside class="solo-note" aria-label="A note from the studio">
-      <p class="section-wrap"><strong>Seyble Studios is a one-person team.</strong> Seyble is built and run by a single developer, so thanks for your patience with bugs, fixes and replies. Come say hi in the <a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Discord</a>.</p>
-    </aside>
-
-    <section class="final-cta" aria-labelledby="final-title">
+    <section class="final-cta falls-lookout" aria-labelledby="final-title">
+      <picture class="falls-art" aria-hidden="true">
+        <source media="(max-width: 760px)" srcset="/assets/v061-site/cinderwatch-falls-720.webp">
+        <img src="/assets/v061-site/cinderwatch-falls-1440.webp" width="1440" height="810" alt="" loading="lazy" decoding="async">
+      </picture>
       <div class="final-inner section-wrap">
-        <h2 id="final-title">Take back what&rsquo;s yours.</h2>
-        <p>Open beta now. Free to play.</p>
+        <p class="eyebrow">Cinderwatch Falls</p>
+        <h2 id="final-title">Take the bridge.</h2>
+        <p>At the eastern lookout, you can see the river drop through half the valley. There&rsquo;s room for a friend.</p>
         <a class="btn btn-play btn-big" href="/play/">Play Seyble free <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
@@ -413,9 +397,23 @@
         <p>&copy; 2026 Barrier Holdings LLC. All rights reserved.<br>Seyble is owned by Barrier Holdings LLC and developed by Seyble Studios.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="/play/">Play</a><a href="/#downloads">Downloads</a><a href="/patch-notes/">Patch notes</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Join our Discord</a><a href="https://www.instagram.com/playseyble/">Instagram @playseyble</a><a href="/affiliates/">Affiliates</a><a href="/press/">Press kit</a><a href="/press/#seyble-ip">Seyble IP</a>
+        <a href="/play/">Play</a><a href="/#downloads">Downloads</a><a href="/patch-notes/">Patch notes</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Join our Discord</a><a href="https://www.instagram.com/playseyble/">Instagram @playseyble</a><a href="/affiliates/">Affiliates</a><a href="/press/">Press kit</a><a href="/press/#seyble-ip">Seyble IP</a><a href="#contact">Contact us</a>
       </nav>
     </div>
+    <section id="contact" class="contact-hearth" aria-labelledby="contact-title">
+      <div class="contact-book" id="community">
+        <div class="contact-leaf">
+          <img class="contact-lantern" src="/assets/v061-site/oil-lantern.png" alt="" width="64" height="64" loading="lazy">
+          <h2 id="contact-title">Contact us</h2>
+          <p>Seyble is made by one developer. If something went wrong with your account or a purchase, send a private message on Instagram.</p>
+        </div>
+        <div class="contact-leaf contact-addresses">
+          <a href="https://www.instagram.com/playseyble/" rel="me"><span>Send a private message</span><small>Instagram &middot; @playseyble</small></a>
+          <a href="https://discord.gg/6zd7WXVFGQ" rel="noopener" target="_blank"><span>Join the Discord</span><small>Questions, feedback and other players</small></a>
+          <p>Found a bug? Open the in-game pause menu and choose <strong>Report a bug</strong>.</p>
+        </div>
+      </div>
+    </section>
   </footer>
 
   <dialog id="lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-top"><p id="lightbox-caption"></p><form method="dialog"><button type="submit" aria-label="Close image">Close <span aria-hidden="true">&times;</span></button></form></div><img id="lightbox-img" alt=""></dialog>

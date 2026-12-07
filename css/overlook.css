@@ -1,0 +1,64 @@
+/* Front cover, east lookout and contact ledger. The Ashbound chapter has its own styling. */
+.sky-opening { min-height: clamp(650px, calc(100svh - var(--header-h)), 880px); justify-content: center; }
+.sky-opening .hero-media { display: block; }
+.sky-opening .hero-media img { object-position: 66% 71%; }
+.sky-opening::before { background: linear-gradient(90deg, #0b0c17cc 0%, #0c0c1975 37%, transparent 62%), linear-gradient(0deg, #11121abf, transparent 16%); }
+.sky-opening .hero-inner { padding-block: clamp(34px, 7vh, 86px); }
+.sky-opening .hero-copy { max-width: 570px; }
+.sky-opening .beta-badge { box-shadow: none; background: none; border: 0; padding: 0; letter-spacing: .15em; }
+.sky-opening h1 { width: min(370px, 75vw); margin: 16px 0 12px; }
+.sky-opening .hero-line { margin: 0; font: 600 clamp(2.55rem, 3.8vw, 4rem)/.99 var(--reading); letter-spacing: -.027em; }
+.sky-opening .intro { margin-top: 17px; max-width: 45ch; color: #ede7db; }
+.sky-opening .hero-actions { margin-top: 23px; gap: 10px; }
+.sky-opening .hero-actions .btn { font-size: .91rem; padding: 13px 17px; }
+.sky-opening .hero-actions a[href*="discord"] { border: 0; box-shadow: none; background: none; padding-inline: 5px; }
+.sky-opening .hero-downloads { margin-top: 19px; }
+.sky-opening .world-status { margin-top: 10px; }
+.falls-lookout { background: #24282d; text-align: left; }
+.falls-lookout .falls-art, .falls-lookout .falls-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.falls-lookout .falls-art { z-index: -2; }
+.falls-lookout .falls-art img { object-fit: cover; object-position: 52% 65%; }
+.falls-lookout::before { background: linear-gradient(90deg, #101018e8, #171921a8 35%, #14141c15 73%), linear-gradient(0deg, #13111962, transparent 27%); }
+.falls-lookout .final-inner { padding-block: clamp(85px, 11vw, 170px); }
+.falls-lookout .final-inner .eyebrow { color: #fae5b4; font: 700 .75rem/1.5 var(--ui); }
+.falls-lookout .final-inner h2 { margin: 9px 0 12px; color: #fff5df; }
+.falls-lookout .final-inner p:not(.eyebrow) { max-width: 31ch; margin: 0 0 22px; color: #f0e8d7; }
+.contact-hearth { padding: clamp(34px,5vw,75px) var(--gutter); background: radial-gradient(ellipse at 43% 65%, #44303d, #1c1a24 50%, #101017 80%); border-top: 1px solid #38323b; }
+.contact-book { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; margin: 0 auto; width: min(100%, 950px); min-height: 428px; padding: 46px 8%; background: url('/assets/v061-site/contact-ledger.webp') center / 100% 100% no-repeat; color: #302836; filter: drop-shadow(0 14px 18px #0a091277); }
+.contact-leaf { min-width: 0; }
+.contact-lantern { width: 58px; height: 58px; object-fit: contain; image-rendering: pixelated; }
+.contact-book h2 { margin: 8px 0 12px; font: 650 clamp(2.15rem,4.3vw,3.65rem)/1 var(--reading); color: #312635; }
+.site-footer .contact-book p { font: 500 1.1rem/1.45 var(--reading); color: #44372f; margin: 0; }
+.site-footer .contact-addresses a { display: block; position: relative; padding: 14px 21px 15px 0; border-bottom: 1px solid #ae9875; text-decoration: none; color: #372938; }
+.contact-addresses a span { font: 650 clamp(1.2rem,2.1vw,1.65rem)/1.12 var(--reading); }
+.contact-addresses a small { display: block; margin-top: 3px; color: #64533f; font: 600 .8rem/1.35 var(--ui); }
+.contact-addresses a::after { content: "↗"; position: absolute; right: 1px; top: 16px; color: #685173; }
+.site-footer .contact-addresses a:hover { color: #693b68; }
+.site-footer .contact-addresses a:focus-visible { outline: 2px solid #754065; outline-offset: 3px; }
+.site-footer .contact-addresses p { margin-top: 19px; font-size: .97rem; }
+@media (min-width: 1360px) {
+  .contact-book { padding-inline: 96px; }
+}
+@media (max-width: 760px) {
+  .sky-opening { min-height: 0; justify-content: flex-start; background: #14131b; }
+  .sky-opening .hero-media { width: 100%; aspect-ratio: 760 / 470; }
+  .sky-opening .hero-media::after { background: linear-gradient(0deg, #14131b 0%, #14131b1a 18%, transparent 37%); }
+  .sky-opening .hero-media img { object-position: center; }
+  .sky-opening .hero-inner { margin-top: -35px; padding-block: 0 32px; }
+  .sky-opening h1 { width: min(67%, 270px); margin: 11px 0 8px; }
+  .sky-opening .hero-line { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .sky-opening .intro { margin-top: 12px; font-size: 1.07rem; line-height: 1.37; }
+  .sky-opening .hero-actions { display: flex; flex-flow: row wrap; margin-top: 18px; }
+  .sky-opening .hero-actions .btn { width: auto; min-height: 44px; font-size: .86rem; padding: 11px 12px; }
+  .sky-opening .hero-actions a[href*="discord"] { padding: 5px 0; }
+  .sky-opening .hero-downloads { margin-top: 12px; }
+  .falls-lookout .final-inner { padding-block: 80px 60px; }
+  .falls-lookout::before { background: linear-gradient(90deg, #11121adc, #11121a75 70%, #11121a40); }
+  .contact-hearth { padding-inline: 11px; }
+  .contact-book { display: block; min-height: 0; max-width: 475px; padding: 34px clamp(28px, 10vw, 60px) 42px; background-image: url('/assets/v061-site/contact-page.webp'); }
+  .contact-lantern { float: right; width: 47px; height: 47px; margin-left: 8px; }
+  .contact-book h2 { padding-top: 5px; }
+  .site-footer .contact-book p { font-size: 1rem; }
+  .contact-addresses { margin-top: 6px; }
+  .site-footer .contact-addresses p { margin-top: 13px; }
+}
