@@ -216,3 +216,10 @@
 }
 .trailer-cap { padding: 10px 14px; background: #0d0c11; color: var(--quiet); font: .78rem/1.4 var(--ui); }
 .trailer-cap a { color: var(--brass); margin-left: .4em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.faq { padding-block: clamp(50px, 7vw, 100px); }
+.faq-list { max-width: 860px; }
+.faq-item summary h3 { margin: 0; font: inherit; color: inherit; }
+.faq-item p { padding-bottom: 18px; }
+.faq-more { margin-top: 22px; color: var(--quiet); }
+.faq-more a { color: var(--brass); }

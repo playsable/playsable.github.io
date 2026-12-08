@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Seyble — Free dark-fantasy MMO, open beta now</title>
-  <meta name="description" content="Your soul is gone. Learn spells, follow the threads, and find out who took it in Seyble, a free pixel-art dark-fantasy MMO. Play the open beta in your browser or on Windows and Mac.">
+  <title>Seyble — Free pixel-art dark-fantasy MMO, open beta in your browser</title>
+  <meta name="description" content="Your soul is gone. Learn spells, follow the threads, and find out who took it in Seyble, a pixel-art dark-fantasy MMO, currently free to play. Play the open beta in your browser or on Windows and Mac, with friends or solo.">
   <meta name="theme-color" content="#0d0c11">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://seyble.com/">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Seyble">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Seyble — Open beta now. Free to play.">
-  <meta property="og:description" content="Your soul is gone. Follow the threads through a mainland swallowed by darkness. Play Seyble free in your browser or on Windows and Mac.">
+  <meta property="og:description" content="Seyble is a pixel-art dark-fantasy MMO in open beta, currently free to play with cosmetics only. Play free in your browser or on Windows and Mac.">
   <meta property="og:url" content="https://seyble.com/">
   <meta property="og:image" content="https://seyble.com/assets/ob/og-open-beta.jpg">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@playseyble">
   <meta name="twitter:title" content="Seyble — Open beta now. Free to play.">
-  <meta name="twitter:description" content="Your soul is gone. Follow the threads and find out who took it in Seyble, a free dark-fantasy MMO.">
+  <meta name="twitter:description" content="Seyble is a pixel-art dark-fantasy MMO in open beta, currently free to play with cosmetics only. Play free in your browser or on Windows and Mac.">
   <meta name="twitter:image" content="https://seyble.com/assets/ob/og-open-beta.jpg">
   <meta name="twitter:image:alt" content="The Seyble wordmark over the Gloamwood at night.">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -34,7 +34,7 @@
   <link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/ob/hero-poster-1920.webp" imagesrcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=8">
-  <link rel="stylesheet" href="/css/home.css?v=3">
+  <link rel="stylesheet" href="/css/home.css?v=4">
   <link rel="stylesheet" href="/css/overlook.css?v=2">
   <link rel="stylesheet" href="/css/ashbound-home.css?v=1">
   <script type="application/ld+json">
@@ -42,22 +42,87 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://seyble.com/#studio",
+        "name": "Seyble Studios",
+        "url": "https://seyble.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://seyble.com/assets/title_logo_pixel09.png",
+          "width": 2172,
+          "height": 724
+        },
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Barrier Holdings LLC"
+        },
+        "sameAs": [
+          "https://x.com/playseyble",
+          "https://www.instagram.com/playseyble/",
+          "https://discord.gg/6zd7WXVFGQ",
+          "https://seyble.itch.io/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://seyble.com/#website",
+        "name": "Seyble",
+        "url": "https://seyble.com/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://seyble.com/#studio"
+        }
+      },
+      {
         "@type": "VideoGame",
         "@id": "https://seyble.com/#game",
         "name": "Seyble",
         "url": "https://seyble.com/",
-        "description": "A free-to-play top-down pixel-art dark-fantasy MMO. Cosmetics only, no paid advantage.",
+        "description": "A top-down pixel-art dark-fantasy MMORPG in open beta. Currently free to play, with cosmetics only and no pay to win. Play in the browser or with the Windows and Mac launcher.",
         "image": "https://seyble.com/assets/ob/og-open-beta.jpg",
-        "genre": ["MMORPG", "Dark fantasy", "Pixel art"],
-        "gamePlatform": ["Web browser", "Windows", "macOS"],
+        "genre": [
+          "MMORPG",
+          "Role-playing game",
+          "Dark fantasy",
+          "Pixel art"
+        ],
+        "gamePlatform": [
+          "Web browser",
+          "Windows",
+          "macOS",
+          "Mobile web browser"
+        ],
         "applicationCategory": "Game",
-        "operatingSystem": "Web, Windows, macOS",
-        "playMode": ["MultiPlayer", "SinglePlayer"],
+        "operatingSystem": "Web browser, Windows, macOS",
+        "playMode": [
+          "MultiPlayer",
+          "SinglePlayer"
+        ],
         "inLanguage": "en",
-        "author": {"@type": "Organization", "name": "Seyble Studios", "sameAs": ["https://www.instagram.com/playseyble/", "https://discord.gg/6zd7WXVFGQ"]},
-        "publisher": {"@type": "Organization", "name": "Barrier Holdings LLC"},
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://seyble.com/play/"},
-        "trailer": {"@id": "https://seyble.com/#trailer"}
+        "author": {
+          "@id": "https://seyble.com/#studio"
+        },
+        "publisher": {
+          "@id": "https://seyble.com/#studio"
+        },
+        "copyrightHolder": {
+          "@type": "Organization",
+          "name": "Barrier Holdings LLC"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://seyble.com/play/",
+          "category": "free"
+        },
+        "sameAs": [
+          "https://seyble.itch.io/seyble"
+        ],
+        "trailer": {
+          "@id": "https://seyble.com/#trailer"
+        }
       },
       {
         "@type": "VideoObject",
@@ -69,6 +134,76 @@
         "duration": "PT1M5S",
         "contentUrl": "https://seyble.com/assets/trailer/seyble-trailer.mp4",
         "embedUrl": "https://seyble.com/#trailer"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://seyble.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Seyble?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seyble is a pixel-art dark-fantasy MMORPG made by the indie studio Seyble Studios. You wake in the Gloamwood with your soul stolen and a little sprite named Lumen at your side. From there you learn spells, craft gear, farm, build a home, ride horses and sail with friends in a shared online world, all from a top-down view. Seyble is in open beta now."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Seyble free to play?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Seyble is currently free to play during the open beta, and you don't need a subscription to play. Anything you can buy is cosmetic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Seyble pay to win?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Gear, spells and skill all come from playing. The Gods' Emporium in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound is an optional membership that is also cosmetics only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What platforms can I play Seyble on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can play in a web browser on a computer, phone or tablet, or download the Seyble Launcher for Windows or Mac (Apple silicon and Intel). Xbox controllers are supported, and every button can be rebound. Every version uses one account and connects to the same world."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I play Seyble in my browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Go to seyble.com/play in an up-to-date browser with hardware acceleration turned on. There is nothing to install. On a phone or tablet, turn it sideways for touch controls. Sign in with your email to play online."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Seyble have multiplayer and parties?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Seyble is an online multiplayer game with a shared world. You can invite other players to a party from their nameplate, talk with nearby players or your party over voice chat, trade, duel, and crew the same ship together. You can also play a solo world."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my progress carry over after the beta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Character progress may be reset during the beta. Paid cosmetics carry over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who makes Seyble?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seyble is made by Seyble Studios, a small indie studio, and is owned by Barrier Holdings LLC. Follow @playseyble on X and Instagram, or join the Seyble Discord, for news."
+            }
+          }
+        ]
       }
     ]
   }
@@ -100,7 +235,7 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> live now</p>
-          <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"></h1>
+          <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"><span class="visually-hidden">: free pixel-art dark-fantasy MMO, open beta</span></h1>
           <p class="hero-line">Your soul was stolen. Lumen saved you.</p>
           <p class="intro">You woke in Gloamwood with a little sprite at your side. Somewhere past the gates of Cinderwatch is the one who took your soul.</p>
           <div class="hero-actions" id="access">
@@ -244,7 +379,6 @@
             <li><strong>The Gods&rsquo; Emporium sells looks.</strong> Fairies, horse coats and calling cards, for Aether. Nothing in there makes you stronger.</li>
           </ul>
           <details class="extra" id="pledge"><summary>Purchases and beta progress</summary><p>Seyble is currently free to play. The shop sells cosmetics. Character progress may reset during beta, and paid cosmetics carry over.</p></details>
-          <span id="faq" class="anchor-alias" aria-hidden="true"></span>
         </div>
         <figure class="free-media">
           <img src="/assets/ob/emporium-960.webp" srcset="/assets/ob/emporium-960.webp 960w, /assets/ob/emporium-1920.webp 1920w" sizes="(min-width: 761px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async" alt="The Gods' Emporium board in game, with framed cosmetic item plates under Featured and Daily.">
@@ -377,6 +511,49 @@
       </div>
     </section>
 
+    <section class="faq section-wrap" id="faq" aria-labelledby="faq-title">
+      <header class="section-head">
+        <p class="eyebrow">About Seyble</p>
+        <h2 id="faq-title">Seyble FAQ</h2>
+        <p class="section-lede">Seyble is a top-down pixel-art dark-fantasy MMO from the indie studio Seyble Studios. It is in open beta and currently free to play, and everything you can buy is cosmetic, so it is not pay to win. Play it free in your browser, or with the Windows and Mac launcher.</p>
+      </header>
+      <div class="faq-list">
+        <details class="extra faq-item">
+          <summary><h3>What is Seyble?</h3></summary>
+          <p>Seyble is a pixel-art dark-fantasy MMORPG made by the indie studio Seyble Studios. You wake in the Gloamwood with your soul stolen and a little sprite named Lumen at your side. From there you learn spells, craft gear, farm, build a home, ride horses and sail with friends in a shared online world, all from a top-down view. Seyble is in open beta now.</p>
+        </details>
+        <details class="extra faq-item">
+          <summary><h3>Is Seyble free to play?</h3></summary>
+          <p>Yes. Seyble is currently free to play during the open beta, and you don't need a subscription to play. Anything you can buy is cosmetic.</p>
+        </details>
+        <details class="extra faq-item">
+          <summary><h3>Is Seyble pay to win?</h3></summary>
+          <p>No. Gear, spells and skill all come from playing. The Gods' Emporium in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound is an optional membership that is also cosmetics only.</p>
+        </details>
+        <details class="extra faq-item">
+          <summary><h3>What platforms can I play Seyble on?</h3></summary>
+          <p>You can play in a web browser on a computer, phone or tablet, or download the Seyble Launcher for Windows or Mac (Apple silicon and Intel). Xbox controllers are supported, and every button can be rebound. Every version uses one account and connects to the same world.</p>
+        </details>
+        <details class="extra faq-item">
+          <summary><h3>How do I play Seyble in my browser?</h3></summary>
+          <p>Go to <a href="/play/">seyble.com/play</a> in an up-to-date browser with hardware acceleration turned on. There is nothing to install. On a phone or tablet, turn it sideways for touch controls. Sign in with your email to play online.</p>
+        </details>
+        <details class="extra faq-item">
+          <summary><h3>Does Seyble have multiplayer and parties?</h3></summary>
+          <p>Yes. Seyble is an online multiplayer game with a shared world. You can invite other players to a party from their nameplate, talk with nearby players or your party over voice chat, trade, duel, and crew the same ship together. You can also play a solo world.</p>
+        </details>
+        <details class="extra faq-item">
+          <summary><h3>Will my progress carry over after the beta?</h3></summary>
+          <p>Character progress may be reset during the beta. Paid cosmetics carry over.</p>
+        </details>
+        <details class="extra faq-item">
+          <summary><h3>Who makes Seyble?</h3></summary>
+          <p>Seyble is made by Seyble Studios, a small indie studio, and is owned by Barrier Holdings LLC. Follow @playseyble on X and Instagram, or join the Seyble Discord, for news.</p>
+        </details>
+      </div>
+      <p class="faq-more">Want the details on each update? <a href="/patch-notes/">Read the Seyble patch notes</a>.</p>
+    </section>
+
     <section class="final-cta falls-lookout" aria-labelledby="final-title">
       <picture class="falls-art" aria-hidden="true">
         <source media="(max-width: 760px)" srcset="/assets/v061-site/cinderwatch-falls-720.webp">
@@ -398,7 +575,7 @@
         <p>&copy; 2026 Barrier Holdings LLC. All rights reserved.<br>Seyble is owned by Barrier Holdings LLC and developed by Seyble Studios.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="/play/">Play</a><a href="/#downloads">Downloads</a><a href="/patch-notes/">Patch notes</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Join our Discord</a><a href="https://www.instagram.com/playseyble/">Instagram @playseyble</a><a href="/affiliates/">Affiliates</a><a href="/press/">Press kit</a><a href="/press/#seyble-ip">Seyble IP</a><a href="#contact">Contact us</a>
+        <a href="/play/">Play</a><a href="/#downloads">Downloads</a><a href="/patch-notes/">Patch notes</a><a href="/#faq">FAQ</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Join our Discord</a><a href="https://www.instagram.com/playseyble/">Instagram @playseyble</a><a href="/affiliates/">Affiliates</a><a href="/press/">Press kit</a><a href="/press/#seyble-ip">Seyble IP</a><a href="#contact">Contact us</a>
       </nav>
     </div>
     <section id="contact" class="contact-hearth" aria-labelledby="contact-title">

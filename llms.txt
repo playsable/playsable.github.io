@@ -1,0 +1,31 @@
+# Seyble
+
+> Seyble is a top-down pixel-art dark-fantasy MMORPG by the indie studio Seyble Studios (owned by Barrier Holdings LLC). It is in open beta and currently free to play. Everything you can buy is cosmetic, so there is no pay to win. Play it in a web browser, or with the launcher for Windows and Mac.
+
+## Key facts
+
+- Genre: pixel-art, dark-fantasy MMORPG, top-down 2D view, made in Godot.
+- Status: open beta. Seyble is currently free to play; no subscription is needed to play.
+- Monetization: cosmetics only (for example fairies, horse coats and calling cards in the Gods' Emporium). Ashbound is an optional cosmetics-only membership.
+- Platforms: web browser on desktop, phone and tablet; Windows launcher; Mac launcher (Apple silicon and Intel). Xbox controller support. One account works on every version.
+- Multiplayer: a shared online world with parties, voice chat, player trading, duels and shared ships. Solo worlds are also available.
+- Story: your soul was stolen. You wake in the Gloamwood with a sprite named Lumen and set out past the gates of Cinderwatch to find out who took it.
+- Progress: character progress may be reset during the beta; paid cosmetics carry over.
+- Official handle: @playseyble
+
+## Pages
+
+- [Seyble homepage and FAQ](https://seyble.com/): what Seyble is, the world, platforms, downloads, system requirements and frequently asked questions
+- [Play Seyble in the browser](https://seyble.com/play/): the browser version of the game
+- [Patch notes](https://seyble.com/patch-notes/): every open beta update
+- [Press kit](https://seyble.com/press/): official wordmark, screenshots, key art and fact sheet
+- [Ashbound](https://seyble.com/ashbound/): the optional cosmetics-only membership
+- [Terms of Service](https://seyble.com/terms/)
+- [Privacy Policy](https://seyble.com/privacy/)
+
+## Official accounts
+
+- [X @playseyble](https://x.com/playseyble)
+- [Instagram @playseyble](https://www.instagram.com/playseyble/)
+- [Seyble Discord](https://discord.gg/6zd7WXVFGQ)
+- [Seyble on itch.io](https://seyble.itch.io/)
