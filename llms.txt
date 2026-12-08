@@ -10,7 +10,7 @@
 - Platforms: web browser on desktop, phone and tablet; Windows launcher; Mac launcher (Apple silicon and Intel). Xbox controller support. One account works on every version.
 - Multiplayer: a shared online world with parties, voice chat, player trading, duels and shared ships. Solo worlds are also available.
 - Story: your soul was stolen. You wake in the Gloamwood with a sprite named Lumen and set out past the gates of Cinderwatch to find out who took it.
-- Progress: character progress may be reset during the beta; paid cosmetics carry over.
+- Cosmetics: paid cosmetics are never wiped; some may be reskinned later into higher-quality versions.
 - Official handle: @playseyble
 
 ## Pages
