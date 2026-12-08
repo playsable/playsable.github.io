@@ -26,6 +26,12 @@
     <loc>https://seyble.com/press/</loc>
   </url>
   <url>
+    <loc>https://seyble.com/refunds/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://seyble.com/ashbound/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
