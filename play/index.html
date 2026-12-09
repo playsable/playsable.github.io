@@ -448,6 +448,7 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <script src="index.386e6002226f.voice.js"></script>
 			<script>window.SABLE_SERVER="wss://51-81-86-210.sslip.io/ws";</script>
+			<script src="/js/funnel.js"></script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -1213,6 +1214,7 @@ function startGameWithCachedPack(config) {
 			},
 		}).then(() => {
 			setStatusMode('hidden');
+			try { if (window.seyFunnel) window.seyFunnel.event('load_complete', { platform: 'web' }); } catch (e) {}
 		}, displayFailureNotice);
 	}
 }());
