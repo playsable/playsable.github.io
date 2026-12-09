@@ -737,15 +737,16 @@ def head(title, desc, canon, extra=''):
             '<link rel="icon" href="%s/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="%s/assets/apple-touch-icon.png">'
             '<link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>'
             '<link rel="preload" href="%s/assets/fonts/SeyblePixelSerif.woff2" as="font" type="font/woff2" crossorigin>'
-            '<link rel="stylesheet" href="/css/site.css?v=8"><link rel="stylesheet" href="%s/assets/wiki.css?v=1">%s</head>' %
+            '<link rel="stylesheet" href="/css/site.css?v=8"><link rel="stylesheet" href="%s/assets/wiki.css?v=2">%s</head>' %
             (esc(title), esc(desc), canon, esc(title), esc(desc), BASE, BASE, BASE, BASE, extra))
 
 
 def header():
     return ('<a class="skip" href="#main">Skip to content</a><header class="wiki-header"><div class="wh-wrap">'
-            '<a class="wh-brand" href="%s/"><img class="wh-crest" src="%s/assets/crest-128.png" width="128" height="160" alt=""><img class="wh-word" src="/assets/ob/wordmark-640.webp" width="640" height="206" alt="Seyble"><span class="wh-wiki">Wiki</span></a>'
+            '<div class="wh-brand"><a class="wh-home" href="/" aria-label="Seyble home"><img class="wh-word" src="/assets/ob/wordmark-640.webp" width="640" height="206" alt="Seyble"></a>'
+            '<a class="wh-wiki-link" href="%s/" aria-label="Wiki home"><img class="wh-crest" src="%s/assets/crest-128.png" width="128" height="160" alt=""><span class="wh-wiki">Wiki</span></a></div>'
             '<form class="wh-search" role="search" onsubmit="return false"><label class="sr" for="wq">Search the wiki</label><input id="wq" type="search" placeholder="Search the wiki" autocomplete="off"><ul id="wres" class="wres" hidden></ul></form>'
-            '<nav class="wh-nav" aria-label="Site"><a href="/">Home</a><a href="/patch-notes/">Patch notes</a><a class="wh-play" href="/play/">Play free</a></nav></div></header>' % (BASE, BASE))
+            '<nav class="wh-nav" aria-label="Site"><a class="wh-back" href="/">Back to seyble.com</a><a class="wh-play" href="/play/">Play</a></nav></div></header>' % (BASE, BASE))
 
 
 def sidebar(counts, cur):

@@ -14,6 +14,7 @@ body.wiki a:hover { color: var(--amber-hi); }
 .wh-wrap { display: flex; align-items: center; gap: 18px; width: min(100%, 1360px); margin-inline: auto; padding: 8px clamp(14px, 3vw, 40px); }
 .wh-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
 .wh-crest { width: 32px; height: 40px; image-rendering: pixelated; }
+.wh-home, .wh-wiki-link { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .wh-word { width: 150px; height: auto; }
 .wh-wiki { font: 16px/1 var(--pixel); color: var(--amber); border: 2px solid var(--amber); padding: 5px 7px 4px; }
 .wh-search { position: relative; flex: 1 1 260px; max-width: 460px; margin-left: auto; }
@@ -100,7 +101,8 @@ table.plain th { font: 600 .75rem var(--ui); letter-spacing: .1em; text-transfor
   .wh-wrap { flex-wrap: wrap; gap: 8px 12px; }
   .wh-search { order: 3; flex: 1 1 100%; max-width: none; margin-left: 0; }
   .wh-nav { margin-left: auto; }
-  .wh-nav a:not(.wh-play) { display: none; }
+  .wh-nav a.wh-back { border: 1px solid var(--line-2); padding: 6px 9px; }
+  .wh-nav { gap: 10px; }
   .wiki-hero { flex-direction: column; align-items: flex-start; gap: 16px; }
   .hero-crest { width: 96px; height: 120px; }
 }
@@ -110,4 +112,12 @@ table.plain th { font: 600 .75rem var(--ui); letter-spacing: .1em; text-transfor
   .wh-word { width: 110px; }
   .entry-head { gap: 14px; }
   .ico.big { max-width: 96px; max-height: 96px; padding: 6px; }
+}
+
+@media (max-width: 400px) {
+  .wh-wrap { gap: 6px 8px; padding-inline: 10px; }
+  .wh-word { width: 96px; }
+  .wh-crest { width: 26px; height: 32px; }
+  .wh-wiki { font-size: 14px; padding: 4px 6px; }
+  .wh-nav a.wh-back { padding: 6px 7px; }
 }
