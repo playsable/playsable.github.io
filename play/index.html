@@ -11,29 +11,11 @@
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-title" content="Seyble">
 		<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.stripe.com https://*.link.com; frame-src https://*.stripe.com https://*.link.com; connect-src 'self' https: wss: blob: http://localhost:* http://127.0.0.1:* ws:">
-		<title>Play Seyble — open beta in your browser</title>
-		<meta name="description" content="Play Seyble now in your browser. No download. A pixel-art dark-fantasy MMO in open beta, currently free to play. Cosmetics only, no paid advantage.">
-		<link rel="canonical" href="https://seyble.com/play/">
-		<!-- Link-preview tags. Keep these when the game shell is updated. -->
-		<meta property="og:type" content="website">
-		<meta property="og:site_name" content="Seyble">
-		<meta property="og:title" content="Seyble — Play now in your browser, no download">
-		<meta property="og:description" content="Play Seyble now in your browser. No download. A pixel-art dark-fantasy MMO in open beta, currently free to play. Cosmetics only, no paid advantage.">
-		<meta property="og:url" content="https://seyble.com/play/">
-		<meta property="og:image" content="https://seyble.com/assets/ob/og-play-browser.jpg">
-		<meta property="og:image:width" content="1200">
-		<meta property="og:image:height" content="630">
-		<meta property="og:image:alt" content="Seyble wordmark over a sunlit forest path, a cloaked traveler walking toward a standing stone. Play now in your browser, no download.">
-		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:site" content="@playseyble">
-		<meta name="twitter:title" content="Seyble — Play now in your browser, no download">
-		<meta name="twitter:description" content="Play Seyble now in your browser. No download. A pixel-art dark-fantasy MMO in open beta, currently free to play. Cosmetics only, no paid advantage.">
-		<meta name="twitter:image" content="https://seyble.com/assets/ob/og-play-browser.jpg">
-		<meta name="twitter:image:alt" content="Seyble wordmark over a sunlit forest path, a cloaked traveler walking toward a standing stone. Play now in your browser, no download.">
+		<title>Seyble</title>
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index.38c08d75925e","experimentalVK":false,"fileSizes":{"index.38c08d75925e.pck":25319164,"index.38c08d75925e.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index.a7ef72133c4d","experimentalVK":false,"fileSizes":{"index.a7ef72133c4d.pck":25323312,"index.a7ef72133c4d.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {mainPack: "index.38c08d75925e.pck"};
+const SEYBLE_BOOT = {mainPack: "index.a7ef72133c4d.pck"};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -139,7 +121,7 @@ const startupAssets = (() => {
 		<style>
 @font-face {
 	font-family: 'SeybleTitle';
-	src: url('index.38c08d75925e.title.ttf') format('truetype');
+	src: url('index.a7ef72133c4d.title.ttf') format('truetype');
 	font-display: swap;
 }
 
@@ -464,7 +446,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script src="index.38c08d75925e.voice.js"></script>
+<script src="index.a7ef72133c4d.voice.js"></script>
 			<script>window.SABLE_SERVER="wss://51-81-86-210.sslip.io/ws";</script>
 	</head>
 	<body>
@@ -566,7 +548,7 @@ body {
 		frame.style.zIndex = '2';
 		frame.style.opacity = '0';
 		frame.style.objectPosition = views[index][2];
-		frame.src = 'arrival/'+views[index][0]+'.png';
+		frame.src = 'arrival/'+views[index][0]+'.webp';
 		try { await frame.decode(); } catch { schedule(); return; }
 		if (frozen || media.matches || document.hidden) { schedule(); return; }
 		swap = index;
@@ -594,7 +576,7 @@ body {
 	initial.style.zIndex = '1';
 	initial.style.objectPosition = views[current][2];
 	initial.fetchPriority = 'high';
-	initial.src = 'arrival/'+views[current][0]+'.png';
+	initial.src = 'arrival/'+views[current][0]+'.webp';
 	initial.decode().then(() => {
 		if (front === 0 && swap === null) initial.style.opacity = '1';
 	}).catch(()=>{});
@@ -1054,7 +1036,7 @@ body {
 	}, {capture: true});
 })();
 		</script>
-		<script src="index.38c08d75925e.js"></script>
+		<script src="index.a7ef72133c4d.js"></script>
 		<script>
 const GODOT_THREADS_ENABLED = false;
 
@@ -1237,7 +1219,7 @@ function startGameWithCachedPack(config) {
 		</script>
 	
 		<script>
-const SABLE_BUILD = "38c08d75925e";
+const SABLE_BUILD = "a7ef72133c4d";
 (function () {
 	// Recovery for stale/broken loads. Each recovery reload happens at most once per tab session.
 	function bust(sha, why) {
