@@ -1,7 +1,7 @@
 /* Homepage Ashbound section: skill-sky night, red flame, pulsing glow. Pixel art stays crisp. */
 @font-face { font-family: Jacquard; src: url(/assets/ashbound/Jacquard24-Regular.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: FusionPixel; src: url(/assets/ashbound/FusionPixel-12-Latin.woff2) format("woff2"); font-display: swap; }
-.nav-ashbound { color: #ffb37a !important; text-shadow: 0 0 8px rgba(255,90,42,.8); }
+.nav-ashbound { color: #ffb37a !important; text-shadow: 0 0 6px rgba(255,90,42,.35); }
 .abh { position: relative; overflow: hidden; isolation: isolate; background: #050304; padding: clamp(48px, 8vw, 96px) 0; border-top: 2px solid #3a1d18; border-bottom: 2px solid #3a1d18; box-shadow: inset 0 2px 0 rgba(255,90,42,.25), inset 0 -2px 0 rgba(255,90,42,.25); }
 .abh img { image-rendering: pixelated; image-rendering: crisp-edges; }
 .abh-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }

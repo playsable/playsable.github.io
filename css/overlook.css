@@ -7,13 +7,16 @@
 .falls-lookout .final-inner { padding-block: clamp(85px, 11vw, 170px); }
 .falls-lookout .final-inner .eyebrow { color: #fae5b4; font: 700 .75rem/1.5 var(--ui); }
 .falls-lookout .final-inner h2 { margin: 9px 0 12px; color: #fff5df; }
-.falls-lookout .final-inner p:not(.eyebrow) { max-width: 31ch; margin: 0 0 22px; color: #f0e8d7; }
+.falls-lookout .final-inner p:not(.eyebrow) { max-width: 36ch; margin: 0 0 22px; color: #f0e8d7; }
+.falls-lookout .final-inner h2 { max-width: 14ch; }
 .contact-hearth { padding: clamp(34px,5vw,75px) var(--gutter); background: radial-gradient(ellipse at 43% 65%, #44303d, #1c1a24 50%, #101017 80%); border-top: 1px solid #38323b; }
 .contact-book { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; margin: 0 auto; width: min(100%, 950px); min-height: 428px; padding: 46px 8%; background: url('/assets/v061-site/contact-ledger.webp') center / 100% 100% no-repeat; color: #302836; filter: drop-shadow(0 14px 18px #0a091277); }
 .contact-leaf { min-width: 0; }
 .contact-lantern { width: 58px; height: 58px; object-fit: contain; image-rendering: pixelated; }
 .contact-book h2 { margin: 8px 0 12px; font: 650 clamp(2.15rem,4.3vw,3.65rem)/1 var(--reading); color: #312635; }
 .site-footer .contact-book p { font: 500 1.1rem/1.45 var(--reading); color: #44372f; margin: 0; }
+.site-footer .contact-book a { color: #6a2f5a; text-decoration: underline; text-underline-offset: .18em; }
+.site-footer .contact-book a:hover { color: #8a3f74; }
 .site-footer .contact-addresses a { display: block; position: relative; padding: 14px 21px 15px 0; border-bottom: 1px solid #ae9875; text-decoration: none; color: #372938; }
 .contact-addresses a span { font: 650 clamp(1.2rem,2.1vw,1.65rem)/1.12 var(--reading); }
 .contact-addresses a small { display: block; margin-top: 3px; color: #64533f; font: 600 .8rem/1.35 var(--ui); }
