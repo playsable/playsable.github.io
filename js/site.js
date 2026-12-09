@@ -10,6 +10,23 @@ if (header) {
   window.addEventListener("scroll", onScroll, {passive: true});
 }
 
+/* Quiet section entrance. */
+const reveals = document.querySelectorAll(".reveal");
+if (reveals.length) {
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  } else {
+    const revealIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealIo.unobserve(entry.target);
+      });
+    }, {rootMargin: "0px 0px -8% 0px", threshold: 0.12});
+    reveals.forEach((el) => revealIo.observe(el));
+  }
+}
+
 /* Screenshot lightbox. */
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightbox-img");
