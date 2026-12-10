@@ -789,15 +789,15 @@ def build_guides(D):
 # ---------------------------------------------------------------- rendering
 FACTION_OF_QUEST = {'fq_vestari_crown_work': 'Vestari', 'fq_cinderborn_pyre_duty': 'Cinderborn', 'fq_barrowkin_what_the_dead_leave': 'Barrowkin'}
 FACTIONS = [
-    ('vestari', 'Vestari', 'The throne in Aurel Vesta', 'Steward Halric Vey',
-     'The throne in Aurel Vesta, rotting from the inside but still holding the capital. The Vestari want the old order back, and they hang grave-robbers.',
-     'Something ripped your soul out and you got up anyway. I\'ve buried better people for less. The throne needs hands that don\'t stay dead. Yours will do.'),
-    ('cinderborn', 'Cinderborn', 'The Cinderwatch garrison', 'Captain Brenna Holt',
-     'The garrison at Cinderwatch, cut off for years and loyal now only to each other. The Cinderborn burn their dead so nothing can raise them.',
-     'You should be ash. We burn our dead so nothing drags them back, and something dragged you back. Stand with us and I\'ll watch your back. I\'ll keep a torch ready too.'),
-    ('barrowkin', 'Barrowkin', 'The Barrow Pact', 'Wenna Coldhand',
-     'Necromancers, grave-robbers and exiles who live off what the dead leave behind.',
-     'Half dead and still walking. Same as the rest of us. Nobody here will spit on you or try to burn you. There\'s never enough food, but you\'ll get your share.'),
+    ('vestari', 'Vestari', 'the Senate Basilica in Aurel Vesta', 'Steward Halric Vey',
+     'The stewards and clerks who work for the Senate of Aurel Vesta. They keep the capital running and they hang grave-robbers.',
+     "Ah. You're the one from the mine. Do come in, and mind the step. No soul, and still on your feet. The Senate wants a look at you, and we pay on the first of the month."),
+    ('cinderborn', 'Cinderborn', 'the Cinderwatch garrison', 'Captain Brenna Holt',
+     'The garrison that holds the Cinderwatch walls. They have been cut off for years and are short on people. They burn their dead so nothing can raise them.',
+     "You're late. Everyone's late. Take a spear off the rack, the bent one's fine. We hold the Cinderwatch walls and we're short on hands. Stay out of the fog after dark."),
+    ('barrowkin', 'Barrowkin', 'a camp at the Gloam Barrow', 'Wenna Coldhand',
+     'Necromancers, grave-robbers and exiles who live off what the dead leave behind. Aurel Vesta hangs them when it catches them.',
+     "Not there, that grave isn't finished. Come round the other side and mind the shovel. The ground tried to keep you, I can tell. There's bread by the fire. Not much of it."),
 ]
 
 def build_factions(D):
@@ -805,13 +805,13 @@ def build_factions(D):
         return
     quest_of = {v: k for k, v in FACTION_OF_QUEST.items()}
     titles = {q['id']: q['title'] for q in D.qf['quests']}
-    body = ('<p>Something tore your soul out. You came back anyway. After you wake, three sides want what is left of you, and each wants it for a different reason. '
-            'You pick one, and you can\'t take it back. Characters made before factions existed get the same choice the next time they log in.</p>'
-            '<p>Your faction shapes story and quests, and its crest shows next to your name in chat. It gives no stat bonuses, no private areas and no fighting between factions.</p>')
+    body = ('<p>Something pulled your soul out and left you close to dead. Lumen brings you back, and once you are on your feet the Vestari, the Cinderborn and the Barrowkin each want you. '
+            'You pick one, and you can\'t change it later. Characters made before factions existed get the same choice the next time they log in.</p>'
+            '<p>Your faction decides your intro quest and some of the story you see, and its crest shows next to your name in chat. It doesn\'t give stat bonuses or private areas, and players in different factions can\'t fight each other because of it.</p>')
     for fid, name, seat, leader, desc, line in FACTIONS:
         icon = export_icon(D.game, 'sable:factions/crest_' + fid, 'factions')
         crest = '<img src="%s" alt="%s crest" width="160" loading="lazy">' % (icon[0], name) if icon else ''
-        body += '<h2>%s</h2>%s<p>%s Based at %s.</p><p>%s: "%s"</p>' % (esc(name), crest, esc(desc), esc(seat[0].lower() + seat[1:]), esc(leader), esc(line))
+        body += '<h2>%s</h2>%s<p>%s Based at %s.</p><p>%s: "%s"</p>' % (esc(name), crest, esc(desc), esc(seat), esc(leader), esc(line))
         qid = quest_of.get(name)
         if qid in titles:
             body += '<p>Intro quest: %s.</p>' % link('quests', slug(titles[qid]), titles[qid])
