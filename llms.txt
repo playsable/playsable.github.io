@@ -19,6 +19,8 @@
 - [Play Seyble in the browser](https://seyble.com/play/): the browser version of the game
 - [Patch notes](https://seyble.com/patch-notes/): every open beta update
 - [Press kit](https://seyble.com/press/): official wordmark, screenshots, key art and fact sheet
+- [Seyble player wiki](https://seyble.com/wiki/): about 690 pages on items, spells, monsters, zones, quests, recipes, towns and controls, built from the game data
+- [Community wiki](https://wiki.seyble.com/): the editable community copy of the wiki
 - [Ashbound](https://seyble.com/ashbound/): the optional cosmetics-only membership
 - [Terms of Service](https://seyble.com/terms/)
 - [Privacy Policy](https://seyble.com/privacy/)
