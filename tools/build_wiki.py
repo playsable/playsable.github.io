@@ -6,7 +6,7 @@
 The game checkout is only read. Re-run after a game update and commit wiki/.
 Pixel art (crest, badges, heading font) comes from tools/make_wiki_art.py.
 """
-import argparse, html, json, os, re, shutil, sys
+import argparse, datetime, html, json, os, re, shutil, sys
 from collections import OrderedDict, defaultdict
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -34,6 +34,58 @@ CATS = OrderedDict([
 ])
 
 ENTRIES = []   # list of dicts
+
+SITE = 'https://seyble.com'
+TWIN_HOST = 'https://wiki.seyble.com'
+OG_IMAGE = SITE + '/assets/ob/og-card-bright.jpg'
+OG_ALT = 'Seyble wordmark over the Cinderwatch market at dusk, with villagers by the well. Open beta. Play in your browser.'
+
+# The same pages also live on the Miraheze wiki at wiki.seyble.com. These mirror the import that built it
+# (collision rule and category names), so every page here can link to its twin. Titles come from the
+# snapshot in tools/miraheze_titles.json, so a link is only written when the twin page exists.
+TWIN_PRIORITY = ['guides', 'towns', 'zones', 'npcs', 'monsters', 'races', 'roles', 'magic', 'items', 'mounts', 'farming', 'crafting', 'quests']
+TWIN_SUFFIX = {'mounts': 'mount', 'farming': 'crop', 'crafting': 'crafting', 'quests': 'quest', 'items': 'item', 'monsters': 'monster',
+               'zones': 'zone', 'towns': 'town', 'npcs': 'person', 'magic': 'spell', 'guides': 'guide', 'races': 'race', 'roles': 'role'}
+TWIN_MANUAL = {'items/stone-wall': 'Fieldstone wall (stone-wall)'}
+TWIN_CATEGORY = {'guides': 'Guides', 'races': 'Races', 'magic': 'Spells', 'roles': 'Party roles', 'items': 'Items', 'monsters': 'Monsters',
+                 'zones': 'Zones', 'quests': 'Quests', 'crafting': 'Crafting', 'farming': 'Farming', 'mounts': 'Mounts', 'npcs': 'NPCs', 'towns': 'Towns'}
+TWIN_TITLES = set()
+try:
+    TWIN_TITLES = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'miraheze_titles.json'), encoding='utf-8')))
+except OSError:
+    pass
+
+
+def wiki_url(title):
+    return TWIN_HOST + '/wiki/' + re.sub(r"[^A-Za-z0-9_\-.~:/()',!*@$;=&+]", lambda m: ''.join('%%%02X' % b for b in m.group(0).encode('utf-8')), title.replace(' ', '_'))
+
+
+def assign_twins():
+    seen = set()
+    for e in sorted(ENTRIES, key=lambda e: TWIN_PRIORITY.index(e['cat'])):
+        key = e['cat'] + '/' + e['slug']
+        t = TWIN_MANUAL.get(key) or e['title']
+        e['collides'] = False
+        if key not in TWIN_MANUAL and t.lower() in seen:
+            t = '%s (%s)' % (t, TWIN_SUFFIX[e['cat']])
+            e['collides'] = True
+        seen.add(t.lower())
+        e['twin'] = wiki_url(t) if t in TWIN_TITLES else ''
+        e['twin_title'] = t
+
+
+def seo_desc(e, label):
+    kind = (e['kind'] or label).rstrip()
+    lead = '%s in Seyble (%s).' % (e['title'], kind)
+    body = e['summary'].strip()
+    out = lead + ' ' + body
+    if len(out) <= 158:
+        return out
+    cut = out[:158]
+    k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+    if k > len(lead) + 20:
+        return cut[:k + 1]
+    return cut[:cut.rfind(' ')].rstrip(' ,;:') + '.'
 
 
 def clean(s):
@@ -730,15 +782,24 @@ def build_guides(D):
 
 
 # ---------------------------------------------------------------- rendering
-def head(title, desc, canon, extra=''):
+def head(title, desc, canon, extra='', kind='website', ld=None):
+    url = SITE + canon
+    t, d = esc(title), esc(desc)
+    ldtag = ''
+    if ld:
+        ldtag = '<script type="application/ld+json">%s</script>' % json.dumps(ld, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#0c0d0e"><link rel="canonical" href="https://seyble.com%s">'
-            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="https://seyble.com/assets/ob/og-card-bright.jpg">'
+            '<title>%s</title><meta name="description" content="%s"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0c0d0e"><link rel="canonical" href="%s">'
+            '<meta property="og:type" content="%s"><meta property="og:site_name" content="Seyble Wiki"><meta property="og:locale" content="en_US"><meta property="og:url" content="%s">'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s">'
+            '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@playseyble"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s">'
+            '<meta name="twitter:image" content="%s"><meta name="twitter:image:alt" content="%s">'
             '<link rel="icon" href="%s/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="%s/assets/apple-touch-icon.png">'
             '<link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>'
             '<link rel="preload" href="%s/assets/fonts/SeyblePixelSerif.woff2" as="font" type="font/woff2" crossorigin>'
-            '<link rel="stylesheet" href="/css/site.css?v=8"><link rel="stylesheet" href="%s/assets/wiki.css?v=2">%s</head>' %
-            (esc(title), esc(desc), canon, esc(title), esc(desc), BASE, BASE, BASE, BASE, extra))
+            '<link rel="stylesheet" href="/css/site.css?v=8"><link rel="stylesheet" href="%s/assets/wiki.css?v=3">%s%s</head>' %
+            (t, d, url, kind, url, t, d, OG_IMAGE, esc(OG_ALT), t, d, OG_IMAGE, esc(OG_ALT), BASE, BASE, BASE, BASE, ldtag, extra))
 
 
 def header():
@@ -759,7 +820,7 @@ def sidebar(counts, cur):
 
 def footer():
     return ('<footer class="site-footer"><div class="footer-wrap"><p>\u00a9 2026 Barrier Holdings LLC. All rights reserved.<br>Seyble is owned by Barrier Holdings LLC and developed by Seyble Studios. This wiki is built from the game\'s own data.</p>'
-            '<nav aria-label="Footer"><a href="%s/">Wiki</a><a href="/patch-notes/">Patch notes</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:support@seyble.com">support@seyble.com</a>'
+            '<nav aria-label="Footer"><a href="/">Seyble home</a><a href="/play/">Play</a><a href="%s/">Wiki</a><a href="/patch-notes/">Patch notes</a><a href="/press/">Press kit</a><a href="https://wiki.seyble.com/" rel="noopener">Community wiki</a><a href="https://x.com/playseyble" rel="noopener">X</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:support@seyble.com">support@seyble.com</a>'
             '<a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Join our Discord</a></nav></div></footer><script src="%s/assets/wiki.js?v=1" defer></script>' % (BASE, BASE))
 
 
@@ -770,8 +831,8 @@ def icon_img(e, scale, cls='ico'):
     return '<img class="%s" src="%s" width="%d" height="%d" alt="" loading="lazy">' % (cls, u, w * scale, h * scale)
 
 
-def page(title, desc, canon, cur, counts, inner, extra=''):
-    return head(title, desc, canon, extra) + '<body class="wiki">' + header() + '<div class="wiki-layout">' + sidebar(counts, cur) + '<main id="main" class="wiki-main">' + inner + '</main></div>' + footer() + '</body></html>'
+def page(title, desc, canon, cur, counts, inner, extra='', kind='website', ld=None):
+    return head(title, desc, canon, extra, kind, ld) + '<body class="wiki">' + header() + '<div class="wiki-layout">' + sidebar(counts, cur) + '<main id="main" class="wiki-main">' + inner + '</main></div>' + footer() + '</body></html>'
 
 
 def write(path, content):
@@ -785,6 +846,15 @@ def render(D):
     for e in ENTRIES:
         counts[e['cat']] += 1
     index = []
+    assign_twins()
+    groups_all = defaultdict(list)
+    for e in sorted(ENTRIES, key=lambda e: (e['order'], e['title'].lower())):
+        groups_all[(e['cat'], e['kind'])].append(e)
+    org = {'@type': 'Organization', '@id': SITE + '/#studio', 'name': 'Seyble Studios', 'url': SITE + '/'}
+    game = {'@type': 'VideoGame', '@id': SITE + '/#game', 'name': 'Seyble', 'url': SITE + '/'}
+    wsite = {'@type': 'WebSite', '@id': SITE + '/wiki/#website', 'name': 'Seyble Wiki', 'url': SITE + '/wiki/', 'inLanguage': 'en', 'publisher': {'@id': SITE + '/#studio'}}
+    def crumbs_ld(items):
+        return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(items)]}
     for e in ENTRIES:
         label, badge, cdesc = CATS[e['cat']]
         crumbs = '<p class="crumbs"><a href="%s/">Wiki</a> / <a href="%s/%s/">%s</a></p>' % (BASE, BASE, e['cat'], esc(label))
@@ -793,7 +863,29 @@ def render(D):
             facts = '<dl class="facts">' + ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), esc(v)) for k, v in e['facts']) + '</dl>'
         inner = (crumbs + '<article class="entry"><header class="entry-head">%s<div><span class="chip"><img src="%s/assets/badges/%s-16x20.png" width="16" height="20" alt="">%s</span><h1>%s</h1></div></header>%s<div class="prose">%s</div></article>' %
                  (icon_img(e, 3, 'ico big') if e['icon'] else '<img class="ico big" src="%s/assets/badges/%s.png" width="64" height="80" alt="">' % (BASE, badge), BASE, badge, esc(e['kind'] or label), esc(e['title']), facts, e['body']))
-        write('%s/%s/index.html' % (e['cat'], e['slug']), page(e['title'] + ' | Seyble Wiki', e['summary'][:155], e['url'], e['cat'], counts, inner))
+        grp = groups_all[(e['cat'], e['kind'])]
+        pos = grp.index(e)
+        near = [grp[(pos + k) % len(grp)] for k in (-3, -2, -1, 1, 2, 3)] if len(grp) > 7 else [x for x in grp if x is not e][:6]
+        seen_u = set()
+        near = [x for x in near if not (x['url'] in seen_u or seen_u.add(x['url']))]
+        more = ''
+        if near:
+            more = '<nav class="more" aria-label="More in %s"><h2>More in %s</h2><ul>%s</ul></nav>' % (esc(e['kind'] or label), esc(e['kind'] or label), ''.join('<li><a href="%s">%s</a></li>' % (x['url'], esc(x['title'])) for x in near))
+        twin = ''
+        if e['twin']:
+            twin = '<p>This page is also on the community wiki: <a href="%s" rel="noopener">%s on wiki.seyble.com</a>.</p>' % (e['twin'], esc(e['twin_title']))
+        play = '<p>Seyble is in open beta and currently free to play. <a href="/play/">Play in your browser</a> or see <a href="/">seyble.com</a> for the Windows and Mac launcher.</p>'
+        inner += '<aside class="twin">%s%s</aside>%s' % (play, twin, more)
+        ptitle = (e['title'] + (' (%s)' % TWIN_SUFFIX[e['cat']] if e['collides'] else '')) + ' | Seyble Wiki'
+        pdesc = seo_desc(e, label)
+        ld = {'@context': 'https://schema.org', '@graph': [
+            crumbs_ld([('Seyble', '/'), ('Wiki', BASE + '/'), (label, '%s/%s/' % (BASE, e['cat'])), (e['title'], e['url'])]),
+            dict({'@type': 'WebPage', '@id': SITE + e['url'] + '#page', 'url': SITE + e['url'], 'name': ptitle, 'headline': e['title'], 'description': pdesc,
+                  'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/wiki/#website'}, 'about': {'@id': SITE + '/#game'},
+                  'primaryImageOfPage': {'@type': 'ImageObject', 'url': OG_IMAGE, 'width': 1200, 'height': 630}, 'publisher': {'@id': SITE + '/#studio'}},
+                 **({'sameAs': [e['twin']]} if e['twin'] else {})),
+            wsite, org, game]}
+        write('%s/%s/index.html' % (e['cat'], e['slug']), page(ptitle, pdesc, e['url'], e['cat'], counts, inner, kind='article', ld=ld))
         index.append({'t': e['title'], 'u': e['url'], 'c': label, 'k': e['kind'], 's': e['summary'][:110], 'i': e['icon'][0] if e['icon'] else ''})
     for c, (label, badge, cdesc) in CATS.items():
         ents = [e for e in ENTRIES if e['cat'] == c]
@@ -807,14 +899,39 @@ def render(D):
             for e in lst:
                 inner += '<li data-name="%s"><a href="%s">%s<span class="en"><strong>%s</strong><small>%s</small></span></a></li>' % (esc((e['title'] + ' ' + e['summary']).lower()), e['url'], icon_img(e, 1, 'ico sm'), esc(e['title']), esc(e['summary'][:110]))
             inner += '</ul></section>'
-        write('%s/index.html' % c, page(label + ' | Seyble Wiki', cdesc, '%s/%s/' % (BASE, c), c, counts, inner))
+        curl_ = '%s/%s/' % (BASE, c)
+        cd = '%s: %d pages. %s Part of the Seyble player wiki, for the pixel-art dark-fantasy MMORPG.' % (label, len(ents), cdesc)
+        cat_twin = ''
+        if ('Category:' + TWIN_CATEGORY[c]) and True:
+            cat_twin = TWIN_HOST + '/wiki/Category:' + TWIN_CATEGORY[c].replace(' ', '_')
+        inner += '<aside class="twin"><p>The same pages are also on the community wiki: <a href="%s" rel="noopener">%s on wiki.seyble.com</a>.</p></aside>' % (cat_twin, esc(label))
+        ldc = {'@context': 'https://schema.org', '@graph': [
+            crumbs_ld([('Seyble', '/'), ('Wiki', BASE + '/'), (label, curl_)]),
+            {'@type': 'CollectionPage', '@id': SITE + curl_ + '#page', 'url': SITE + curl_, 'name': label + ' | Seyble Wiki', 'description': cd, 'inLanguage': 'en',
+             'isPartOf': {'@id': SITE + '/wiki/#website'}, 'about': {'@id': SITE + '/#game'}},
+            wsite, org, game]}
+        write('%s/index.html' % c, page(label + ' | Seyble Wiki', cd, curl_, c, counts, inner, ld=ldc))
     cards = ''.join('<li><a href="%s/%s/"><img src="%s/assets/badges/%s.png" width="32" height="40" alt=""><span><strong>%s</strong><small>%d pages. %s</small></span></a></li>' % (BASE, c, BASE, b, esc(l), counts[c], esc(d)) for c, (l, b, d) in CATS.items())
     home = ('<section class="wiki-hero"><img class="hero-crest" src="%s/assets/crest-256.png" width="256" height="320" alt=""><div><img class="hero-word" src="/assets/ob/wordmark-640.webp" width="640" height="206" alt="Seyble"><h1>Player Wiki</h1>'
             '<p class="lede">Items, spells, creatures, quests, recipes and places in Seyble, built from the game\'s own data. Seyble is in open beta and currently free to play.</p>'
             '<form class="hero-search" role="search" onsubmit="return false"><label class="sr" for="hq">Search the wiki</label><input id="hq" type="search" placeholder="Search items, spells, monsters, quests" autocomplete="off"><ul id="hres" class="wres" hidden></ul></form>'
             '<p class="quick"><a href="%s/guides/getting-started/">Getting started</a> <a href="%s/guides/controls/">Controls</a></p></div></section>'
             '<h2>Browse</h2><ul class="cards">%s</ul>' % (BASE, BASE, BASE, cards))
-    write('index.html', page('Seyble Wiki: items, spells, monsters, quests and more', 'The Seyble player wiki, built from the game data: items, spells, creatures, quests, recipes, towns and controls.', BASE + '/', '', counts, home))
+    home += '<aside class="twin"><p>The community wiki, where players can edit and add pages, is at <a href="https://wiki.seyble.com/" rel="noopener">wiki.seyble.com</a>. Seyble is in open beta and currently free to play: <a href="/play/">play in your browser</a>.</p></aside>'
+    hd = 'The Seyble player wiki: %d pages on items, spells, monsters, quests, recipes, towns and controls for the pixel-art dark-fantasy MMORPG.' % sum(counts.values())
+    ldh = {'@context': 'https://schema.org', '@graph': [
+        crumbs_ld([('Seyble', '/'), ('Wiki', BASE + '/')]),
+        {'@type': 'CollectionPage', '@id': SITE + '/wiki/#page', 'url': SITE + '/wiki/', 'name': 'Seyble Wiki: items, spells, monsters, quests and more', 'description': hd, 'inLanguage': 'en',
+         'isPartOf': {'@id': SITE + '/wiki/#website'}, 'about': {'@id': SITE + '/#game'}, 'sameAs': [TWIN_HOST + '/wiki/Main_Page']},
+        wsite, org, game]}
+    write('index.html', page('Seyble Wiki: items, spells, monsters, quests and more', hd, BASE + '/', '', counts, home, ld=ldh))
+    # sitemap for the wiki (the root sitemap.xml is an index that points at it)
+    today = datetime.date.today().isoformat()
+    urls = [BASE + '/'] + ['%s/%s/' % (BASE, c) for c in CATS] + [e['url'] for e in ENTRIES]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        '  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (SITE, u, today) for u in urls) + '</urlset>\n'
+    open(os.path.join(ROOT, 'sitemap-wiki.xml'), 'w', encoding='utf-8').write(sm)
+    print('twins linked', sum(1 for e in ENTRIES if e['twin']), 'of', len(ENTRIES), '; collisions', sum(1 for e in ENTRIES if e['collides']))
     write('search-index.json', json.dumps(index, separators=(',', ':'), ensure_ascii=False))
     return counts
 
