@@ -33,9 +33,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/ob/hero-poster-1920.webp" imagesrcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width: 960px)" href="/assets/ob/hero-cinderwatch-lumen.webp" imagesrcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" imagesizes="88vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(width < 960px)" href="/assets/ob/hero-poster-1920.webp" imagesrcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=9">
-  <link rel="stylesheet" href="/css/home.css?v=5">
+  <link rel="stylesheet" href="/css/home.css?v=7">
   <link rel="stylesheet" href="/css/overlook.css?v=3">
   <link rel="stylesheet" href="/css/ashbound-home.css?v=2">
   <script type="application/ld+json">
@@ -232,23 +233,26 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title" id="trailer">
       <div class="hero-media" aria-hidden="true">
-        <img class="hero-poster" src="/assets/ob/hero-poster-1920.webp" srcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+        <picture>
+          <source media="(min-width: 960px)" srcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" sizes="88vw">
+          <img class="hero-poster" src="/assets/ob/hero-poster-1920.webp" srcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+        </picture>
         <video class="hero-loop" muted loop playsinline preload="none" width="1920" height="1080" data-src="/assets/ob/hero-loop.mp4" tabindex="-1"></video>
       </div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> live now</p>
-          <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"><span class="visually-hidden">: free pixel-art dark-fantasy MMO</span></h1>
-          <p class="hero-line">Your soul was stolen. Lumen saved you.</p>
-          <p class="intro">Wake in Gloamwood, learn spells, and hunt the thief past the gates of Cinderwatch. Currently free to play in your browser.</p>
+          <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> <span class="beta-genre">Dark fantasy MMO</span></p>
+          <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(min-width: 960px) min(38vw, 520px), (max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"><span class="visually-hidden">: free pixel-art dark-fantasy MMO</span></h1>
+          <p class="hero-line">Your soul was stolen. <span>Lumen saved you.</span></p>
+          <p class="intro">Learn your first spells in Gloamwood. Follow the thief past the gates of Cinderwatch.</p>
           <div class="hero-actions" id="access">
-            <a class="btn btn-play" href="/play/">Play in browser <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-play" href="/play/">Play free in browser <span aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-ghost" href="/assets/trailer/seyble-trailer.mp4" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch the trailer <span class="btn-meta">1:05</span></a>
           </div>
           <p class="hero-aside">
             <a href="#downloads">Windows &amp; Mac launcher</a>
             <span class="hero-aside-sep" aria-hidden="true">&middot;</span>
-            <a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Discord</a>
+            <a class="hero-discord" href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Discord</a>
             <span class="hero-aside-sep" aria-hidden="true">&middot;</span>
             <span class="world-status" data-server-status role="status"><span class="server-dot" aria-hidden="true"></span><span class="server-label">Checking world status.</span></span>
           </p>
@@ -655,7 +659,7 @@
       window.addEventListener('hashchange', openLinkedSpecs);
     })();
   </script>
-  <script type="module" src="/js/site.js?v=10"></script>
+  <script type="module" src="/js/site.js?v=11"></script>
   <script type="module" src="/js/play-warmup.js?v=1"></script>
 </body>
 </html>

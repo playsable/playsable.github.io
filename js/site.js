@@ -64,6 +64,7 @@ if (sky) sky.addEventListener("toggle", () => { if (!sky.open) sky.querySelector
 /* Hero background loop: only fetched on larger screens, without Save-Data or reduced motion. */
 const loop = document.querySelector(".hero-loop");
 const loopToggle = document.querySelector("[data-loop-toggle]");
+const trailerDialog = document.getElementById("trailer-dialog");
 function setLoopPaused(paused) {
   if (!loop) return;
   if (paused) loop.pause(); else loop.play().catch(() => {});
@@ -74,7 +75,7 @@ function startLoop() {
   if (!loop || loop.src || reduceMotion.matches || saveData || window.innerWidth < 761) return;
   loop.src = loop.dataset.src;
   loop.addEventListener("playing", () => loop.classList.add("is-playing"), {once: true});
-  loop.play().catch(() => {});
+  if (!trailerDialog?.open && !document.hidden) loop.play().catch(() => {});
   if (loopToggle) {
     loopToggle.hidden = false;
     loopToggle.addEventListener("click", () => setLoopPaused(!loop.paused));
@@ -82,15 +83,19 @@ function startLoop() {
   // Don't burn battery decoding off-screen.
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
-      if (loopToggle.getAttribute("aria-pressed") === "true") return;
+      if (trailerDialog?.open || loopToggle?.getAttribute("aria-pressed") === "true") return;
       if (entry.isIntersecting) loop.play().catch(() => {}); else loop.pause();
     }).observe(loop);
   }
 }
-if (document.readyState === "complete") startLoop(); else window.addEventListener("load", startLoop, {once: true});
+function showOpeningArt() {
+  if (!loop || reduceMotion.matches || saveData) return;
+  if (window.innerWidth >= 960) window.setTimeout(startLoop, 2400);
+  else startLoop();
+}
+if (document.readyState === "complete") showOpeningArt(); else window.addEventListener("load", showOpeningArt, {once: true});
 
 /* Trailer: loads only when asked for; 720p on small screens. */
-const trailerDialog = document.getElementById("trailer-dialog");
 if (trailerDialog && typeof trailerDialog.showModal === "function") {
   const video = trailerDialog.querySelector("video");
   document.querySelectorAll("[data-trailer]").forEach((link) => {
