@@ -59,15 +59,16 @@
   .hero {
     justify-content: center;
     min-height: min(88svh, 920px);
-    background: radial-gradient(ellipse at 16% 56%, #25202c, #100e16 58%);
+    background: #10131d;
     border-bottom: 1px solid #68523c;
   }
-  .hero-media { left: 23%; }
-  .hero-media img, .hero-media video { object-position: 52% 52%; }
+  .hero-media { left: 12%; }
+  .hero-media img { object-position: 64% 54%; }
+  .hero-media video { object-position: 52% 52%; }
   .hero::before {
     background:
-      linear-gradient(90deg, #15121b 5%, #19151e 24%, rgba(25,21,29,.96) 31%, rgba(25,21,29,.78) 40%, rgba(22,18,26,.26) 55%, transparent 70%),
-      linear-gradient(0deg, rgba(16,13,19,.88), transparent 24%, transparent 84%, rgba(15,12,18,.42));
+      linear-gradient(90deg, #10131d 12%, rgba(16,19,29,.93) 24%, rgba(16,19,29,.76) 36%, rgba(16,19,29,.28) 49%, transparent 62%),
+      linear-gradient(0deg, rgba(11,15,24,.67), transparent 19%, transparent 89%, rgba(12,16,27,.26));
   }
   .hero-inner {
     position: relative;
