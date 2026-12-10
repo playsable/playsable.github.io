@@ -3,7 +3,7 @@
 
     python3 tools/build_wiki.py --game /path/to/seyble-checkout
 
-The game checkout is only read. Re-run after a game update and commit wiki/.
+The release wrapper reads play/version.json and builds from a detached, pinned checkout.
 Pixel art (crest, badges, heading font) comes from tools/make_wiki_art.py.
 """
 import argparse, html, json, os, re, shutil, sys
@@ -34,6 +34,8 @@ CATS = OrderedDict([
 ])
 
 ENTRIES = []   # list of dicts
+RELEASE_VERSION = ''
+RELEASE_REVISION = ''
 
 
 def clean(s):
@@ -161,10 +163,23 @@ BAD_WORDS = re.compile(r'\b(staff|voucher|creator|streamer|admin|developer|dev|a
 STAFF_OK = re.compile(r'staff')
 
 
+def public_record(record, key=''):
+    """Respect explicit visibility markers before projecting data to player pages."""
+    flags = ('hidden', 'private', 'internal', 'internal_only', 'dev_only',
+             'admin_only', 'staff_only', 'unreleased', 'test_only', 'disabled')
+    if any(record.get(flag) for flag in flags):
+        return False
+    if any(record.get(flag) is False for flag in ('enabled', 'public', 'released')):
+        return False
+    if str(record.get('visibility', '')).lower() in ('private', 'internal', 'hidden', 'unreleased', 'staff', 'dev', 'admin'):
+        return False
+    return not re.search(r'(?:^|[_-])(?:dev|admin|internal|unreleased|test)(?:[_-]|$)', str(key), re.I)
+
+
 def public_items(D):
     out = OrderedDict()
     for k, v in D.items.items():
-        if any(v.get(f) for f in BAD_ITEM_FLAGS):
+        if not public_record(v, k) or any(v.get(f) for f in BAD_ITEM_FLAGS):
             continue
         if v['kind'] in BAD_KINDS:
             continue
@@ -332,7 +347,7 @@ MONSTER_SLUGS = set()
 
 
 def build_monsters(D):
-    farm = ['dog', 'cat', 'cow', 'chicken', 'pig', 'sheep']
+    farm = [k for k in ('dog', 'cat', 'cow', 'chicken', 'pig', 'sheep') if k in D.mobs]
     D.farm = farm
     bosses_undercroft = {
         'ashjaw': 'A bone-gnawing beast in the first chamber of the Ashen Undercroft.',
@@ -402,7 +417,7 @@ def build_farming(D):
     n = D.n
     for i, c in enumerate(D.crop_ids):
         it = D.items.get(c)
-        if not it:
+        if c not in D.pub or c + '_seed' not in D.pub:
             continue
         secs = D.crop_secs[i]
         t = '%dm %02ds' % (secs // 60, secs % 60) if secs % 60 else '%dm' % (secs // 60)
@@ -443,6 +458,8 @@ def build_magic(D):
             school_of[sp].append(nm)
     tome_ids = {k for k, v in D.items.items() if v['kind'] == 'book' and k.startswith('tome_')}
     for idx, sp in enumerate(D.spells):
+        if idx not in school_of:
+            continue
         base = os.path.basename(sp['icon'])
         tome = None
         for cand in ('tome_' + base, 'tome_' + slug(sp['name']).replace('-', '_')):
@@ -471,7 +488,8 @@ def build_roles(D):
     for rid in D.role_order:
         r = D.roles[rid]
         body = '<p>%s</p><p>A role never changes a stat. It helps the queue build a balanced group of four for the %s. The queue aims for one Warden, one Healer and two Damage. You can tick more than one role.</p>' % (esc(r['blurb']), link('zones', 'ashen-undercroft', 'Ashen Undercroft'))
-        sp = [s for s in r.get('spells', []) if isinstance(s, int)]
+        public_spells = {s for lst in D.by_school.values() for s in lst}
+        sp = [s for s in r.get('spells', []) if isinstance(s, int) and s in public_spells]
         if sp:
             body += '<h2>Spells that suit this role</h2>' + ul(link('magic', spell_slug(names[s]), names[s]) for s in sp)
         add('roles', rid, r['name'], r['blurb'], kind='Roles', body=body)
@@ -502,7 +520,7 @@ def build_quests(D):
     all_q = []
     for src, act in ((D.q1, 'Act 1'), (D.q2, 'Act 2'), (D.q3, 'Seasonal')):
         for q in src['quests']:
-            if q.get('hidden') or q.get('enabled') is False:
+            if not public_record(q, q['id']):
                 continue
             all_q.append((q, act, src.get('title', '')))
             titles[q['id']] = q['title']
@@ -515,8 +533,9 @@ def build_quests(D):
             facts.append(('Starts with', npc[st['npc']]))
         elif st.get('type') == 'auto':
             facts.append(('Starts', 'Automatically'))
-        if q.get('requires'):
-            facts.append(('Requires', ', '.join(titles.get(r, titlecase(r)) for r in q['requires'])))
+        requirements = [titles[r] for r in q.get('requires', []) if r in titles]
+        if requirements:
+            facts.append(('Requires', ', '.join(requirements)))
         if q.get('solo_only'):
             facts.append(('Play', 'Solo only'))
         body = '<h2>Objectives</h2><ol>'
@@ -530,7 +549,8 @@ def build_quests(D):
         if rw.get('xp'):
             rl.append('%d XP' % rw['xp'])
         for i, c in (rw.get('items') or {}).items():
-            rl.append('%d %s' % (c, link('items', i.replace('_', '-'), D.n(i)) if i in D.pub else esc(D.n(i))))
+            if i in D.pub:
+                rl.append('%d %s' % (c, link('items', i.replace('_', '-'), D.n(i))))
         if rw.get('starlight'):
             rl.append('%d Starlight' % rw['starlight'])
         if rw.get('title_name'):
@@ -771,7 +791,9 @@ def icon_img(e, scale, cls='ico'):
 
 
 def page(title, desc, canon, cur, counts, inner, extra=''):
-    return head(title, desc, canon, extra) + '<body class="wiki">' + header() + '<div class="wiki-layout">' + sidebar(counts, cur) + '<main id="main" class="wiki-main">' + inner + '</main></div>' + footer() + '</body></html>'
+    metadata = '<meta name="seyble-game-version" content="%s"><meta name="seyble-game-revision" content="%s">' % (esc(RELEASE_VERSION), esc(RELEASE_REVISION))
+    label = '<p class="wiki-release">Game version v%s &middot; source <code title="%s">%s</code></p>' % (esc(RELEASE_VERSION), esc(RELEASE_REVISION), esc(RELEASE_REVISION[:12]))
+    return head(title, desc, canon, extra + metadata) + '<body class="wiki">' + header() + '<div class="wiki-layout">' + sidebar(counts, cur) + '<main id="main" class="wiki-main">' + label + inner + '</main></div>' + footer() + '</body></html>'
 
 
 def write(path, content):
@@ -819,15 +841,28 @@ def render(D):
     return counts
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--game', required=True)
-    a = ap.parse_args()
+def generate(game, output, version, revision):
+    global WIKI, ICON_DIR, RELEASE_VERSION, RELEASE_REVISION
+    WIKI = os.fspath(output)
+    ICON_DIR = os.path.join(WIKI, 'assets', 'icons')
+    RELEASE_VERSION, RELEASE_REVISION = version, revision
+    ENTRIES.clear()
+    MONSTER_SLUGS.clear()
     for sub in ('icons',):
         shutil.rmtree(os.path.join(WIKI, 'assets', sub), ignore_errors=True)
     for c in CATS:
         shutil.rmtree(os.path.join(WIKI, c), ignore_errors=True)
-    D = load_data(a.game)
+    D = load_data(os.fspath(game))
+    hidden_mobs = {k for k, m in D.mobs.items() if not public_record(m, k)}
+    D.mobs = {k: m for k, m in D.mobs.items() if k not in hidden_mobs}
+    D.loot = {k: v for k, v in D.loot.items() if k not in hidden_mobs and public_record(v, k)}
+    D.people = [p for p in D.people if public_record(p, p['id'])]
+    D.watch = [p for p in D.watch if public_record(p, p['id'])]
+    D.camps = [c for c in D.camps if public_record(c, c.get('id', ''))]
+    D.by_school = {sid: [i for i in ids if public_record(D.spells[i])]
+                   for sid, ids in D.by_school.items()}
+    D.by_school = {sid: ids for sid, ids in D.by_school.items() if ids}
+    D.actions = [a for a in D.actions if public_record({}, a[0])]
     for k in D.mobs:
         if k != 'road_adventurer' and k not in ('dog','cat','cow','chicken','pig','sheep'):
             MONSTER_SLUGS.add(k)
@@ -844,9 +879,12 @@ def main():
     build_mounts(D)
     build_guides(D)
     counts = render(D)
-    print('pages', sum(counts.values()))
-    for c in CATS:
-        print(c, counts[c])
+    return counts
+
+
+def main():
+    from release_wiki import main as release_main
+    release_main()
 
 
 if __name__ == '__main__':

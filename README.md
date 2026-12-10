@@ -22,6 +22,8 @@ The homepage is `index.html`. The homepage, patch notes and legal pages share `c
 
 For web releases, copy the export and its updated `play/version.json` into place, then run `python tools/retain_web_builds.py play` before staging `play/` with `git add -A`. This keeps the current and preceding game packs and the engine files each uses in the same release commit.
 
+Before committing a new build, run `python3 tools/build_wiki.py --game /path/to/seyble --manifest play/version.json` (Python 3.9+ and Pillow required). The generator uses the full revision in the manifest, not the game checkout's working tree; version and SHA are visible on every page. Add `--check-only` to validate without replacing `wiki/`. Run `python3 -m unittest discover -s tools -p test_release_wiki.py` for regression checks. Stage `wiki/` with `play/` in the same release commit. Existing `/wiki/` paths and inbound Miraheze links are preserved. External URL availability and editorial visibility still require review.
+
 ## Layout
 
 - `index.html` — the homepage
