@@ -25,6 +25,9 @@
   linear-gradient(180deg, rgba(8,7,11,.55) 0%, transparent 18%); }
 .hero-inner { padding-top: calc(var(--header-h) + 48px); padding-bottom: 72px; }
 .hero-copy { max-width: 600px; }
+@media (max-width: 420px) {
+  .hero .beta-genre, .hero .beta-sep { display: none; }
+}
 .beta-badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; background: rgba(13,12,17,.75); color: var(--brass-hi); font: 800 .76rem/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; box-shadow: inset 0 0 0 2px #8c7246, 0 0 0 2px var(--outline); }
 .beta-sep { color: #8c7246; }
 .beta-dot { width: 8px; height: 8px; background: var(--moss); box-shadow: 0 0 0 2px #20301a, 0 0 12px var(--moss); animation: pulse 2.4s steps(2, jump-none) infinite; }
@@ -46,6 +49,73 @@
 .hero-credit { font: 600 .7rem var(--ui); letter-spacing: .14em; text-transform: uppercase; color: rgba(239,232,216,.62); }
 .loop-toggle { background: rgba(13,12,17,.7); border: 1px solid #5a5262; color: var(--quiet); font: 600 .72rem var(--ui); padding: 6px 10px; }
 .loop-toggle:hover { color: var(--brass-hi); border-color: var(--brass); }
+
+/* Desktop opening. Frame the actor on the right and keep a steady ink value behind the type. */
+@media (min-width: 960px) {
+  .homepage .site-header:not(.is-scrolled) {
+    background: linear-gradient(180deg, #100e17e8, #100e179e);
+    border-bottom-color: #ad906a26;
+  }
+  .hero {
+    justify-content: center;
+    min-height: min(88svh, 920px);
+    background: radial-gradient(ellipse at 16% 56%, #25202c, #100e16 58%);
+    border-bottom: 1px solid #68523c;
+  }
+  .hero-media { left: 23%; }
+  .hero-media img, .hero-media video { object-position: 52% 52%; }
+  .hero::before {
+    background:
+      linear-gradient(90deg, #15121b 5%, #19151e 24%, rgba(25,21,29,.96) 31%, rgba(25,21,29,.78) 40%, rgba(22,18,26,.26) 55%, transparent 70%),
+      linear-gradient(0deg, rgba(16,13,19,.88), transparent 24%, transparent 84%, rgba(15,12,18,.42));
+  }
+  .hero-inner {
+    position: relative;
+    padding-block: calc(var(--header-h) + clamp(26px, 5vh, 64px)) clamp(36px, 6vh, 70px);
+  }
+  .hero-copy { max-width: min(43vw, 550px); }
+  .hero .beta-badge {
+    gap: 11px; padding: 0; background: none; box-shadow: none;
+    font-size: .7rem; font-weight: 650; letter-spacing: .16em;
+  }
+  .hero .beta-badge::after {
+    content: ""; width: clamp(32px, 4.4vw, 72px); height: 1px;
+    background: linear-gradient(90deg, #94764d, transparent);
+  }
+  .hero .beta-dot {
+    width: 6px; height: 6px; transform: rotate(45deg);
+    background: #edd6a3; box-shadow: 0 0 9px #c29a5655; animation: none;
+  }
+  .hero h1 { width: min(38vw, 520px); margin: 2px 0 0 -2.5%; }
+  .hero h1 img { filter: drop-shadow(0 3px 1px #09080e); }
+  .hero-line { max-width: none; font-size: clamp(1.9rem, 3.15vw, 3.25rem); font-weight: 550; line-height: 1.07; }
+  .hero-line span { display: block; color: #efcf96; }
+  .hero .intro { max-width: 35ch; text-wrap: balance; margin-top: 14px; color: #ded4c4; line-height: 1.45; }
+  .hero .hero-actions { gap: 12px; margin-top: clamp(22px, 3vh, 34px); }
+  .hero .btn { min-height: 50px; padding-inline: clamp(12px, 1.5vw, 22px); }
+  .hero .btn-play {
+    color: #25180d; background: linear-gradient(#f2d7a1, #deb87a);
+    box-shadow: inset 0 0 0 1px #f7dfb2, inset 0 -4px #b08a52, 0 2px 0 #0c0a0e;
+  }
+  .hero .btn-play:hover { background: #f9dfab; }
+  .hero .btn-ghost {
+    color: #f0e7d8; background: #19161cd9;
+    box-shadow: inset 0 0 0 1px #89765f;
+  }
+  .hero .btn-ghost:hover { background: #29212a; box-shadow: inset 0 0 0 1px #ddbf8b; }
+  .hero-aside { margin-top: 17px; gap: 8px 12px; font-size: .81rem; }
+  .hero-discord, .hero-discord + .hero-aside-sep { display: none; }
+  .hero-foot { bottom: 20px; right: max(var(--gutter), calc((100% - 1360px) / 2 + var(--gutter))); }
+  .hero-credit { display: none; color: #f1e8d9; text-shadow: 0 1px 3px #100d14; }
+  .hero:has(.hero-loop.is-playing) .hero-credit { display: block; }
+  .hero .loop-toggle { min-height: 32px; background: #17131dd9; border-color: #84705b; color: #eee1cd; }
+}
+
+@media (min-width: 960px) and (max-height: 680px) {
+  .hero-inner { padding-block: calc(var(--header-h) + 18px) 28px; }
+  .hero h1 { width: min(32vw, 375px); }
+  .hero-line { font-size: clamp(1.8rem, 3.15vw, 2.55rem); }
+}
 
 /* Pillars */
 .pillars { border-block: 1px solid var(--line); background: linear-gradient(180deg, var(--ground), var(--ink)); }
