@@ -13,9 +13,9 @@
 		<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.stripe.com https://*.link.com; frame-src https://*.stripe.com https://*.link.com; connect-src 'self' https: wss: blob: http://localhost:* http://127.0.0.1:* ws:">
 		<title>Seyble</title>
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index.c46fd30fb121","experimentalVK":false,"fileSizes":{"index.c46fd30fb121.pck":25411804,"index.c46fd30fb121.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"index.c46fd30fb121.pck":25411804,"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.c46fd30fb121.pck"};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {mainPack: "index.c46fd30fb121.pck"};
+const SEYBLE_BOOT = {"schema":1,"gameRevision":"c46fd30fb121","mainPack":"index.c46fd30fb121.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.c46fd30fb121.pck":{"bytes":25411804,"sha256":"f1206f2b4d7e5b034bb98a7879691288631d2560acaf9a7181ddd2b0ec427020","kind":"game"}}};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -40,6 +40,22 @@ if (window.isSecureContext && 'caches' in window) {
     }).catch(() => {});
 }
 
+// Local diagnostics only. Resource Timing distinguishes HTTP-cache hits from transfers.
+const startupClock = () => window.performance ? performance.now() : Date.now();
+const startupMetrics = window.__seybleStartup = {
+	schema: 1,
+	startedAt: startupClock(),
+	gameRevision: SEYBLE_BOOT.gameRevision || null,
+	runtime: GODOT_CONFIG.executable,
+	assets: {},
+	milestones: {},
+};
+function markStartup(name) {
+	startupMetrics.milestones[name] = startupClock();
+	try { performance.mark('seyble:' + name); } catch (_) {}
+}
+markStartup('boot-start');
+
 const startupAssets = (() => {
 	const runtime = GODOT_CONFIG.executable + '.wasm';
 	const files = new Map([
@@ -49,70 +65,137 @@ const startupAssets = (() => {
 	const receivedFromCache = new Map();
 	const pending = new Map();
 	const networkFetch = window.fetch ? window.fetch.bind(window) : null;
+	let failed = false;
+
+	function headersFor(file, size) {
+		return {
+			'Content-Type': file === runtime ? 'application/wasm' : 'application/octet-stream',
+			'Content-Length': String(size),
+		};
+	}
+
+	function validEntry(response, size) {
+		return response && response.status === 200 && response.body &&
+			Number(response.headers.get('Content-Length')) === size &&
+			/^(application\/wasm|application\/octet-stream)(?:;|$)/i.test(response.headers.get('Content-Type') || '');
+	}
+
+	async function prune(cache, currentURL) {
+		const entries = await cache.keys();
+		const obsolete = entries.filter(entry => entry.url !== currentURL);
+		await Promise.all(obsolete.slice(0, Math.max(0, entries.length - 2)).map(entry => cache.delete(entry)));
+	}
+
+	function persist(cache, url, response) {
+		// CacheStorage commits a response atomically. Storage failure never blocks play.
+		cache.put(url, response).then(() => {
+			if (failed) return cache.delete(url);
+			return prune(cache, url);
+		}).catch(() => {});
+	}
+
+	async function migrateRuntime(cache, file, size, url) {
+		const spec = SEYBLE_BOOT.assets && SEYBLE_BOOT.assets[file];
+		if (file !== runtime || !/^engine\.[a-f0-9]{64}\.wasm$/.test(file) ||
+			!spec || spec.bytes !== size || !/^[a-f0-9]{64}$/.test(spec.sha256) ||
+			!window.crypto || !window.crypto.subtle) return null;
+		const base = new URL('.', location.href);
+		// Earlier releases used the game revision for identical WASM. Verify the actual
+		// bytes once before moving an old cached runtime into its content-addressed key.
+		const entries = (await cache.keys()).reverse();
+		for (const entry of entries.slice(0, 2)) {
+			const old = new URL(entry.url);
+			if (old.origin !== base.origin || old.search || old.hash ||
+				!old.pathname.startsWith(base.pathname) ||
+				!/^index\.[a-f0-9]{7,40}\.wasm$/.test(old.pathname.slice(base.pathname.length))) continue;
+			const saved = await cache.match(entry);
+			if (!validEntry(saved, size)) continue;
+			const bytes = await saved.arrayBuffer();
+			if (bytes.byteLength !== size) continue;
+			const digest = await crypto.subtle.digest('SHA-256', bytes);
+			const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+			if (hex !== spec.sha256) continue;
+			const response = new Response(bytes, {headers: headersFor(file, size)});
+			receivedFromCache.set(url, cache);
+			persist(cache, url, response.clone());
+			return response;
+		}
+		return null;
+	}
 
 	async function download(file, cacheName) {
-		// Unversioned local exports can replace a file with another of the same size.
-		if (!/\.[a-f0-9]{7,40}\.(?:pck|wasm)$/.test(file)) return networkFetch(file);
+		const metric = startupMetrics.assets[file] = {bytes: GODOT_CONFIG.fileSizes[file], requestAt: startupClock()};
+		const record = (source, response) => {
+			metric.source = source;
+			metric.responseAt = startupClock();
+			return response;
+		};
+		// Direct, unversioned exports can replace a file with another of the same size.
+		if (!/^(?:index\.[a-f0-9]{7,40}|engine\.[a-f0-9]{64})\.(?:pck|wasm)$/.test(file)) {
+			return record('fetch', await networkFetch(file));
+		}
 		const url = new URL(file, location.href).href;
 		const size = GODOT_CONFIG.fileSizes[file];
 		let cache;
 		try {
 			cache = await window.caches.open(cacheName);
 			const saved = await cache.match(url);
-			if (saved && Number(saved.headers.get('Content-Length')) === size) {
+			if (validEntry(saved, size)) {
 				receivedFromCache.set(url, cache);
-				return saved;
+				return record('cache', saved);
 			}
 			if (saved) await cache.delete(url);
+			const migrated = await migrateRuntime(cache, file, size, url);
+			if (migrated) return record('legacy-cache', migrated);
 		} catch (_) {
-			// Private browsing and restricted storage can still play from the network.
+			// Private browsing, restricted storage and migration failures use HTTP.
 		}
 
-		const response = await networkFetch(file);
-		if (!cache || response.status !== 200 || response.url !== url ||
+		const response = record('fetch', await networkFetch(file));
+		if (!cache || response.status !== 200 || response.redirected || response.url !== url ||
 				!response.body || typeof TransformStream === 'undefined') return response;
+		const contentType = response.headers.get('Content-Type') || '';
+		if (!/^(application\/wasm|application\/octet-stream)(?:;|$)/i.test(contentType)) return response;
 
-		// A complete download becomes visible in the cache after its decoded size matches.
-		// Stream into storage so loading can continue if a cache write fails or hits quota.
+		// Preserve streaming compilation: only the storage branch checks decoded length.
+		// A partial/error/HTML response never becomes a valid cached game or engine.
 		let count = 0;
 		const checked = response.clone().body.pipeThrough(new TransformStream({
 			transform(chunk, controller) {
 				count += chunk.byteLength;
+				if (count > size) throw new Error('Oversized game download.');
 				controller.enqueue(chunk);
 			},
 			flush() {
 				if (count !== size) throw new Error('Incomplete game download.');
+				metric.downloadCompleteAt = startupClock();
 			},
 		}));
-		const headers = {
-			'Content-Type': file === runtime ? 'application/wasm' : 'application/octet-stream',
-			'Content-Length': String(size),
-		};
-		cache.put(url, new Response(checked, {headers})).then(async () => {
-			const entries = await cache.keys();
-			await Promise.all(entries.slice(0, -2).map(entry => cache.delete(entry)));
-		}).catch(() => {});
+		persist(cache, url, new Response(checked, {headers: headersFor(file, size)}));
 		return response;
 	}
 
 	if (networkFetch && window.WebAssembly && window.WebGL2RenderingContext && window.isSecureContext) {
 		for (const [file, cacheName] of files) {
 			const request = download(file, cacheName);
-			request.catch(() => {}); // The engine may still be downloading when this settles.
-			pending.set(file, request);
+			request.catch(() => {});
+			pending.set(new URL(file, location.href).href, request);
 		}
 	}
 	return {
-		take(file) {
-			const request = pending.get(file);
-			pending.delete(file);
+		take(resource) {
+			const url = new URL(typeof resource === 'string' ? resource : resource.url || resource.href, location.href).href;
+			const request = pending.get(url);
+			pending.delete(url);
 			return request;
 		},
 		clearBadEntries() {
+			failed = true;
 			for (const [url, cache] of receivedFromCache) cache.delete(url).catch(() => {});
 		},
 	};
 })();
+
 		</script>
 		<!-- Seyble web shell (export preset html/custom_html_shell). No Godot branding: dark starry
 		     loader with the Gloamwood title art, a thin progress bar and a percentage. Keeps the
@@ -1038,7 +1121,7 @@ body {
 	}, {capture: true});
 })();
 		</script>
-		<script src="index.c46fd30fb121.js"></script>
+		<script src="engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js"></script>
 		<script>
 const GODOT_THREADS_ENABLED = false;
 
@@ -1087,6 +1170,7 @@ const engine = new Engine(GODOT_CONFIG);
 // Give Godot the already-started transfers. Its own retry logic can make fresh
 // requests, and its loader continues to count bytes as they reach the engine.
 function startGameWithCachedPack(config) {
+	markStartup('engine-start');
 	const originalFetch = window.fetch;
 	function fetchDuringStartup(resource, init) {
 		const pending = init === undefined && startupAssets.take(resource);
@@ -1214,6 +1298,7 @@ function startGameWithCachedPack(config) {
 				showProgress(current, total);
 			},
 		}).then(() => {
+			markStartup('engine-ready');
 			setStatusMode('hidden');
 			try { if (window.seyFunnel) window.seyFunnel.event('load_complete', { platform: 'web' }); } catch (e) {}
 		}, displayFailureNotice);
