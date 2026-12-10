@@ -36,6 +36,14 @@ for build in builds:
         keep.add(name)
         if kind == "js":
             engines.add(name[:-3] + ".")
+    # Voice code belongs to the game revision, not the content-addressed engine.
+    voice = build.get("voice") or f"index.{build['sha']}.voice.js"
+    if not ASSET.fullmatch(voice):
+        raise SystemExit(f"Invalid retained voice file: {voice}")
+    if build.get("voice") and not (play / voice).is_file():
+        raise SystemExit(f"Missing retained voice file: {voice}")
+    if (play / voice).is_file():
+        keep.add(voice)
 stale = []
 for file in sorted(play.iterdir()):
     if not ASSET.fullmatch(file.name) or not file.is_file() or file.name in keep:
