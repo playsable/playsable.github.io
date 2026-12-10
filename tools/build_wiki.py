@@ -184,6 +184,8 @@ def load_data(game):
     D.q1 = json.load(open(os.path.join(game, 'data/quests/act1.json')))
     D.q2 = json.load(open(os.path.join(game, 'data/quests/act2.json')))
     D.q3 = json.load(open(os.path.join(game, 'data/quests/christmas.json')))
+    fq = os.path.join(game, 'data/quests/factions.json')  # FACTIONS
+    D.qf = json.load(open(fq)) if os.path.exists(fq) else {'quests': []}
     tn = load(game, S + 'town_npcs.gd')
     D.people = extract_literal(tn, 'TOWN_PEOPLE')
     cap = load(game, S + 'cinderveil_capital.gd')
@@ -552,7 +554,7 @@ def build_races(D):
 def build_quests(D):
     titles = {}
     all_q = []
-    for src, act in ((D.q1, 'Act 1'), (D.q2, 'Act 2'), (D.q3, 'Seasonal')):
+    for src, act in ((D.q1, 'Act 1'), (D.q2, 'Act 2'), (D.q3, 'Seasonal'), (D.qf, 'Factions')):
         for q in src['quests']:
             if q.get('hidden') or q.get('enabled') is False:
                 continue
@@ -562,6 +564,9 @@ def build_quests(D):
     for q, act, atitle in all_q:
         kind = 'Side quests' if q.get('kind') == 'side' else 'Main story'
         facts = [('Chapter', (act + (': ' + atitle if atitle else '')) if act != 'Seasonal' else 'Seasonal')]
+        if act == 'Factions':
+            fac = FACTION_OF_QUEST.get(q['id'])
+            facts = [('Faction', fac)] if fac else []
         st = q.get('start', {})
         if st.get('type') == 'talk' and st.get('npc') in npc:
             facts.append(('Starts with', npc[st['npc']]))
@@ -782,6 +787,36 @@ def build_guides(D):
 
 
 # ---------------------------------------------------------------- rendering
+FACTION_OF_QUEST = {'fq_vestari_crown_work': 'Vestari', 'fq_cinderborn_pyre_duty': 'Cinderborn', 'fq_barrowkin_what_the_dead_leave': 'Barrowkin'}
+FACTIONS = [
+    ('vestari', 'Vestari', 'The throne in Aurel Vesta', 'Steward Halric Vey',
+     'The throne in Aurel Vesta, rotting from the inside but still holding the capital. The Vestari want the old order back, and they hang grave-robbers.',
+     'Something ripped your soul out and you got up anyway. I\'ve buried better people for less. The throne needs hands that don\'t stay dead. Yours will do.'),
+    ('cinderborn', 'Cinderborn', 'The Cinderwatch garrison', 'Captain Brenna Holt',
+     'The garrison at Cinderwatch, cut off for years and loyal now only to each other. The Cinderborn burn their dead so nothing can raise them.',
+     'You should be ash. We burn our dead so nothing drags them back, and something dragged you back. Stand with us and I\'ll watch your back. I\'ll keep a torch ready too.'),
+    ('barrowkin', 'Barrowkin', 'The Barrow Pact', 'Wenna Coldhand',
+     'Necromancers, grave-robbers and exiles who live off what the dead leave behind.',
+     'Half dead and still walking. Same as the rest of us. Nobody here will spit on you or try to burn you. There\'s never enough food, but you\'ll get your share.'),
+]
+
+def build_factions(D):
+    if not D.qf.get('quests'):
+        return
+    quest_of = {v: k for k, v in FACTION_OF_QUEST.items()}
+    titles = {q['id']: q['title'] for q in D.qf['quests']}
+    body = ('<p>Something tore your soul out. You came back anyway. After you wake, three sides want what is left of you, and each wants it for a different reason. '
+            'You pick one, and you can\'t take it back. Characters made before factions existed get the same choice the next time they log in.</p>'
+            '<p>Your faction shapes story and quests, and its crest shows next to your name in chat. It gives no stat bonuses, no private areas and no fighting between factions.</p>')
+    for fid, name, seat, leader, desc, line in FACTIONS:
+        icon = export_icon(D.game, 'sable:factions/crest_' + fid, 'factions')
+        crest = '<img src="%s" alt="%s crest" width="160" loading="lazy">' % (icon[0], name) if icon else ''
+        body += '<h2>%s</h2>%s<p>%s Based at %s.</p><p>%s: "%s"</p>' % (esc(name), crest, esc(desc), esc(seat[0].lower() + seat[1:]), esc(leader), esc(line))
+        qid = quest_of.get(name)
+        if qid in titles:
+            body += '<p>Intro quest: %s.</p>' % link('quests', slug(titles[qid]), titles[qid])
+    add('guides', 'factions', 'Factions', 'Vestari, Cinderborn and Barrowkin: the three factions you choose from after waking.', kind='Guides', body=body)
+
 def head(title, desc, canon, extra='', kind='website', ld=None):
     url = SITE + canon
     t, d = esc(title), esc(desc)
@@ -960,6 +995,7 @@ def main():
     build_people_towns(D)
     build_mounts(D)
     build_guides(D)
+    build_factions(D)
     counts = render(D)
     print('pages', sum(counts.values()))
     for c in CATS:
