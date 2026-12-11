@@ -489,6 +489,7 @@ body {
 #status.notice #sable-bar, #status.notice #sable-pct {
 	display: none;
 }
+#status-notice a { color: #f0cf83; }
 
 @keyframes sable-twinkle {
 	from { opacity: 0.35; }
@@ -932,11 +933,13 @@ body {
 	const isXbox = xboxToken.test(navigator.userAgent) || xboxToken.test(navigator.userAgentData?.platform || '');
 	const safeKey = 'seyble-xbox-safer-graphics';
 	let xboxStorage;
-	let safeMode = false;
+	const xboxOne = /\bXbox\s*One\b/i;
+	let safeMode = isXbox && (xboxOne.test(navigator.userAgent) || xboxOne.test(navigator.userAgentData?.platform || '') ||
+		new URLSearchParams(window.location.search).get('graphics') === '720p');
 	if (isXbox) {
 		try {
-			safeMode = window.sessionStorage.getItem(safeKey) === '1';
 			xboxStorage = window.sessionStorage;
+			safeMode ||= xboxStorage.getItem(safeKey) === '1';
 		} catch {
 			// Private browsing or browser policy may disable tab storage.
 		}
@@ -1041,6 +1044,7 @@ body {
 	window.SeybleGraphics = {
 		isXbox,
 		safeMode,
+		get contextLost() { return contextLost; },
 		set onContextLost(handler) {
 			lossHandler = typeof handler === 'function' ? handler : null;
 			beginCleanup();
@@ -1136,7 +1140,9 @@ const canvas = document.getElementById('canvas');
 // belongs to Godot, so remember its own enable/disable calls on this context.
 const getCanvasContext = canvas.getContext;
 let gameGL = null;
+let gameGLRequested = false;
 canvas.getContext = function (kind, ...options) {
+	if (kind === 'webgl2') gameGLRequested = true;
 	const gl = getCanvasContext.call(this, kind, ...options);
 	if (kind !== 'webgl2' || !gl || gl === gameGL) return gl;
 	gameGL = gl;
@@ -1259,6 +1265,23 @@ function startGameWithCachedPack(config) {
 		initializing = false;
 	}
 
+	const graphics = window.SeybleGraphics;
+	function graphicsFailure(reason, offer720p = false) {
+		if (!initializing || graphics.contextLost) return;
+		statusOverlay.dataset.graphicsFailure = '1';
+		window.seybleArrivalFreeze?.();
+		displayFailureNotice(reason + '\nClose other Edge tabs and restart Edge, then try again.');
+		if (offer720p && !graphics.safeMode) {
+			const link = document.createElement('a');
+			const url = new URL(window.location.href);
+			url.searchParams.set('graphics', '720p');
+			link.href = url.href;
+			link.textContent = 'Try Seyble at 720p';
+			statusNotice.appendChild(link);
+			link.focus();
+		}
+	}
+
 	function showProgress(current, total) {
 		if (current > 0 && total > 0) {
 			const p = Math.max(0, Math.min(100, Math.floor((current / total) * 100)));
@@ -1276,7 +1299,9 @@ function startGameWithCachedPack(config) {
 		threads: GODOT_THREADS_ENABLED,
 	});
 
-	if (missing.length !== 0) {
+	if (graphics.isXbox && missing.some(feature => /^WebGL\s*2\b/i.test(feature))) {
+		graphicsFailure('Xbox Edge could not create a WebGL 2 context. Seyble needs WebGL 2 to run.');
+	} else if (missing.length !== 0) {
 		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
 			let serviceWorkerRegistrationPromise;
 			try {
@@ -1305,6 +1330,21 @@ function startGameWithCachedPack(config) {
 		}
 	} else {
 		setStatusMode('progress');
+		// Godot can report display initialization through an OS alert and still
+		// resolve startGame(). Only translate its known Xbox graphics errors while booting.
+		const nativeAlert = window.alert;
+		const rendererError = /unable to initialize WebGL 2 video driver|your browser seems not to support WebGL 2/i;
+		function reportRendererFailure() {
+			graphicsFailure('Xbox Edge passed the WebGL 2 check, but Seyble could not start its renderer.', true);
+		}
+		function startupAlert(message) {
+			if (rendererError.test(String(message))) reportRendererFailure();
+			else return nativeAlert.call(window, message);
+		}
+		if (graphics.isXbox) window.alert = startupAlert;
+		function restoreAlert() {
+			if (window.alert === startupAlert) window.alert = nativeAlert;
+		}
 		startGameWithCachedPack({
 			mainPack: SEYBLE_BOOT.mainPack,
 			'onProgress': function (current, total) {
@@ -1318,13 +1358,26 @@ function startGameWithCachedPack(config) {
 				showProgress(current, total);
 			},
 		}).then(() => {
+			restoreAlert();
+			if (graphics.isXbox && graphics.contextLost) return;
+			if (graphics.isXbox && !gameGL) reportRendererFailure();
+			if (statusOverlay.dataset.graphicsFailure) {
+				engine.requestQuit();
+				statusNotice.querySelector('a')?.focus();
+				return;
+			}
 			markStartup('engine-ready');
 			engineStarted = true;
 			pct.textContent = 'Opening the title screen…';
 			if (titlePainted) setStatusMode('hidden');
 			else fallback = setTimeout(() => setStatusMode('hidden'), 5000); // Cached older packs have no painted signal.
 			try { if (window.seyFunnel) window.seyFunnel.event('load_complete', { platform: 'web' }); } catch (e) {}
-		}, displayFailureNotice);
+		}, err => {
+			restoreAlert();
+			if (graphics.isXbox && (!initializing || graphics.contextLost)) return;
+			if (graphics.isXbox && ((gameGLRequested && !gameGL) || rendererError.test(String(err)))) reportRendererFailure();
+			else displayFailureNotice(err);
+		});
 	}
 }());
 		</script>
@@ -1354,6 +1407,7 @@ const SABLE_BUILD = "41bf10816c64";
 	var t0 = Date.now();
 	var iv = setInterval(function () {
 		var st = document.getElementById('status');
+		if (st && st.dataset.graphicsFailure) { clearInterval(iv); return; }
 		if (!st || st.style.visibility !== 'visible') { if (!st) clearInterval(iv); return; }
 		var p = document.getElementById('status-progress');
 		var moving = p && p.hasAttribute('value') && Number(p.value) > 0;
