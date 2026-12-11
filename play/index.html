@@ -13,9 +13,9 @@
 		<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.stripe.com https://*.link.com; frame-src https://*.stripe.com https://*.link.com; connect-src 'self' https: wss: blob: http://localhost:* http://127.0.0.1:* ws:">
 		<title>Seyble</title>
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693,"index.d664f8a8d736.pck":25627756},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.d664f8a8d736.pck"};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693,"index.41bf10816c64.pck":25705468},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.41bf10816c64.pck"};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {"schema":1,"gameRevision":"d664f8a8d736","mainPack":"index.d664f8a8d736.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.d664f8a8d736.pck":{"bytes":25627756,"sha256":"1c39e3884268f3ad65910e9e59f24729574b9fc4428e91684237c6c1e8df27b4","kind":"game"}}};
+const SEYBLE_BOOT = {"schema":1,"gameRevision":"41bf10816c64","mainPack":"index.41bf10816c64.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.41bf10816c64.pck":{"bytes":25705468,"sha256":"5de8c75a2b8ecf8efd4f8c3d067201a2fbe3b6fcaf8d3b5f315b7477f908149a","kind":"game"}}};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -444,6 +444,11 @@ body {
 	bottom: 0;
 	width: 50px;
 	border-bottom: 1px solid #c6a776;
+}
+#status.leaving {
+	opacity: 0;
+	transition: opacity 180ms ease-out;
+	pointer-events: none;
 }
 #status.notice #arrival-progress { display: none; }
 @media (orientation: portrait) {
@@ -1198,6 +1203,13 @@ function startGameWithCachedPack(config) {
 
 	let initializing = true;
 	let statusMode = '';
+	let engineStarted = false;
+	let titlePainted = false;
+	let fallback;
+	window.seybleTitlePainted = () => {
+		titlePainted = true;
+		if (engineStarted) setStatusMode('hidden');
+	};
 
 	function setStatusMode(mode) {
 		if (statusMode === mode || !initializing) {
@@ -1205,8 +1217,16 @@ function startGameWithCachedPack(config) {
 		}
 		if (mode === 'hidden') {
 			window.seybleArrivalFreeze();
-			statusOverlay.remove();
 			initializing = false;
+			clearTimeout(fallback);
+			delete window.seybleTitlePainted;
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				statusOverlay.remove();
+			} else {
+				statusOverlay.inert = true;
+				statusOverlay.classList.add('leaving');
+				setTimeout(() => statusOverlay.remove(), 200);
+			}
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
@@ -1244,7 +1264,7 @@ function startGameWithCachedPack(config) {
 			const p = Math.max(0, Math.min(100, Math.floor((current / total) * 100)));
 			bar.classList.remove('indeterminate');
 			fill.style.width = p + '%';
-			pct.textContent = p >= 100 ? '100% · Entering Seyble' : p + '%';
+			pct.textContent = p >= 100 ? 'Opening the title screen…' : p + '%';
 		} else {
 			bar.classList.add('indeterminate');
 			fill.style.width = '';
@@ -1299,7 +1319,10 @@ function startGameWithCachedPack(config) {
 			},
 		}).then(() => {
 			markStartup('engine-ready');
-			setStatusMode('hidden');
+			engineStarted = true;
+			pct.textContent = 'Opening the title screen…';
+			if (titlePainted) setStatusMode('hidden');
+			else fallback = setTimeout(() => setStatusMode('hidden'), 5000); // Cached older packs have no painted signal.
 			try { if (window.seyFunnel) window.seyFunnel.event('load_complete', { platform: 'web' }); } catch (e) {}
 		}, displayFailureNotice);
 	}
@@ -1307,7 +1330,7 @@ function startGameWithCachedPack(config) {
 		</script>
 	
 		<script>
-const SABLE_BUILD = "d664f8a8d736";
+const SABLE_BUILD = "41bf10816c64";
 (function () {
 	// Recovery for stale/broken loads. Each recovery reload happens at most once per tab session.
 	function bust(sha, why) {
