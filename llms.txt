@@ -6,7 +6,7 @@
 
 - Genre: pixel-art, dark-fantasy MMORPG, top-down 2D view, made in Godot.
 - Status: open beta. Seyble is currently free to play; no subscription is needed to play.
-- Monetization: cosmetics only (for example fairies, horse coats and calling cards in the Gods' Emporium). Ashbound is an optional cosmetics-only membership.
+- Monetization: cosmetics only (for example fairies, horse coats and calling cards in the Gods' Emporium). Ashbound is optional and includes 500 Aether each paid month to spend on cosmetics.
 - Platforms: web browser on desktop, phone and tablet; Windows launcher; Mac launcher (Apple silicon and Intel). Xbox controller support. One account works on every version.
 - Multiplayer: a shared online world with parties, voice chat, player trading, duels and shared ships. Solo worlds are also available.
 - Story: your soul was stolen. You wake in the Gloamwood with a sprite named Lumen and set out past the gates of Cinderwatch to find out who took it.
@@ -21,7 +21,7 @@
 - [Press kit](https://seyble.com/press/): official wordmark, screenshots, key art and fact sheet
 - [Seyble player wiki](https://seyble.com/wiki/): about 690 pages on items, spells, monsters, zones, quests, recipes, towns and controls, built from the game data
 - [Community wiki](https://wiki.seyble.com/): the editable community copy of the wiki
-- [Ashbound](https://seyble.com/ashbound/): the optional cosmetics-only membership
+- [Ashbound](https://seyble.com/ashbound/): the $4.99/month cosmetic membership with 500 Aether each paid month
 - [Terms of Service](https://seyble.com/terms/)
 - [Privacy Policy](https://seyble.com/privacy/)
 
