@@ -1,11 +1,11 @@
 {
-  "sha": "e5e8d2607e81",
-  "full": "e5e8d2607e81fb0eab7785d277015ea46508d778",
-  "built": "2026-12-10T20:29:18Z",
-  "pck": "index.e5e8d2607e81.pck",
+  "sha": "d664f8a8d736",
+  "full": "d664f8a8d7367ba1e6789327d35a625714b8dbc3",
+  "built": "2026-12-11T03:43:21Z",
+  "pck": "index.d664f8a8d736.pck",
   "wasm": "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm",
   "js": "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js",
-  "voice": "index.e5e8d2607e81.voice.js",
+  "voice": "index.d664f8a8d736.voice.js",
   "runtime": "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1",
   "runtimeFiles": [
     "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js",
@@ -34,9 +34,9 @@
       "sha256": "4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd",
       "kind": "engine"
     },
-    "index.e5e8d2607e81.pck": {
-      "bytes": 25574484,
-      "sha256": "92c2bae08f22cf1de5e743359168aac2e24b494f473267dd3e0eb8199c4be83d",
+    "index.d664f8a8d736.pck": {
+      "bytes": 25627756,
+      "sha256": "1c39e3884268f3ad65910e9e59f24729574b9fc4428e91684237c6c1e8df27b4",
       "kind": "game"
     }
   }
