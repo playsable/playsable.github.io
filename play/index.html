@@ -13,9 +13,9 @@
 		<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.stripe.com https://*.link.com; frame-src https://*.stripe.com https://*.link.com; connect-src 'self' https: wss: blob: http://localhost:* http://127.0.0.1:* ws:">
 		<title>Seyble</title>
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693,"index.41bf10816c64.pck":25705468},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.41bf10816c64.pck"};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693,"index.dfd2d8281466.pck":26116112},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.dfd2d8281466.pck"};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {"schema":1,"gameRevision":"41bf10816c64","mainPack":"index.41bf10816c64.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.41bf10816c64.pck":{"bytes":25705468,"sha256":"5de8c75a2b8ecf8efd4f8c3d067201a2fbe3b6fcaf8d3b5f315b7477f908149a","kind":"game"}}};
+const SEYBLE_BOOT = {"schema":1,"gameRevision":"dfd2d8281466","mainPack":"index.dfd2d8281466.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.dfd2d8281466.pck":{"bytes":26116112,"sha256":"66771b59fab5c6c4abec3515abab9f5506fe139d6a1c0f0855945c4b011ddf78","kind":"game"}}};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -1383,7 +1383,7 @@ function startGameWithCachedPack(config) {
 		</script>
 	
 		<script>
-const SABLE_BUILD = "41bf10816c64";
+const SABLE_BUILD = "dfd2d8281466";
 (function () {
 	// Recovery for stale/broken loads. Each recovery reload happens at most once per tab session.
 	function bust(sha, why) {
