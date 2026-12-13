@@ -1,0 +1,16 @@
+.document { padding-block: clamp(24px, 4vw, 54px); }
+.document header { text-align: center; }
+.document h1 { font-size: clamp(2.25rem, 5vw, 3.65rem); text-wrap: balance; margin-bottom: 1.5rem; }
+.document figure, .document video { margin-bottom: 1.7rem; }
+.document img, .document video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px #735732, 0 15px 45px #08060e88;
+}
+.document figcaption { font: .875rem/1.5 var(--ui); color: var(--quiet); margin-top: 1rem; }
+.document .doc-wrap { font-size: clamp(1.16rem, 2vw, 1.32rem); }
+.document a, .document strong { color: var(--brass-hi); }
+.document a:hover { color: white; }
+.document .start { margin-top: 2em; text-align: center; }
+.document .start a { display: inline-block; padding: .9rem 1.1rem; color: #241b12; background: var(--brass); font: 700 1rem/1.4 var(--ui); text-decoration: none; box-shadow: inset 0 -3px #b48f55; }
+.document .start a:hover { background: var(--brass-hi); }

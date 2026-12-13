@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Seyble: Pixel-Art Dark-Fantasy MMORPG, Currently Free to Play</title>
-  <meta name="description" content="Your soul was stolen. Learn spells and find out who took it in Seyble, a pixel-art dark-fantasy MMORPG. Open beta, currently free to play in your browser.">
+  <title>Seyble | Free Pixel Art MMORPG in Your Browser</title>
+  <meta name="description" content="Play Seyble free in your browser. Hunt the Gloam Wraith, build a farm or crew a ship with friends in a dark fantasy MMORPG. No download required.">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#0d0c11">
   <meta name="color-scheme" content="dark">
   <meta name="business-profile-verification" content="KCWs4TFIgmhbVGxb_vxZ4ywv5PmFnDB9CfneHR9a0pI">
@@ -12,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seyble">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Seyble: Pixel-Art Dark-Fantasy MMORPG, Currently Free to Play">
+  <meta property="og:title" content="Seyble | Free Pixel Art MMORPG in Your Browser">
   <meta property="og:description" content="Seyble is a pixel-art dark-fantasy MMORPG in open beta, currently free to play. Cosmetics only, no paid advantage. Play in your browser, or on Windows and Mac.">
   <meta property="og:url" content="https://seyble.com/">
   <meta property="og:image" content="https://seyble.com/assets/ob/og-card-bright.jpg">
@@ -25,7 +26,7 @@
   <meta property="og:video:height" content="1080">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@playseyble">
-  <meta name="twitter:title" content="Seyble: Pixel-Art Dark-Fantasy MMORPG, Currently Free to Play">
+  <meta name="twitter:title" content="Seyble | Free Pixel Art MMORPG in Your Browser">
   <meta name="twitter:description" content="Seyble is a pixel-art dark-fantasy MMORPG in open beta, currently free to play. Cosmetics only, no paid advantage. Play in your browser, or on Windows and Mac.">
   <meta name="twitter:image" content="https://seyble.com/assets/ob/og-card-bright.jpg">
   <meta name="twitter:image:alt" content="Seyble wordmark over the Cinderwatch market at dusk, with villagers by the well. Open beta. Play in your browser.">
@@ -33,8 +34,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" media="(min-width: 960px)" href="/assets/ob/hero-cinderwatch-lumen.webp" imagesrcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" imagesizes="88vw" fetchpriority="high">
-  <link rel="preload" as="image" media="(width < 960px)" href="/assets/ob/hero-poster-1920.webp" imagesrcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/ob/hero-cinderwatch-lumen.webp" imagesrcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" imagesizes="(max-width: 760px) 164vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=9">
   <link rel="stylesheet" href="/css/home.css?v=8">
   <link rel="stylesheet" href="/css/overlook.css?v=3">
@@ -96,11 +96,11 @@
           "macOS",
           "Mobile web browser"
         ],
-        "applicationCategory": "Game",
+        "applicationCategory": "GameApplication",
         "operatingSystem": "Web browser, Windows, macOS",
         "playMode": [
-          "MultiPlayer",
-          "SinglePlayer"
+          "https://schema.org/MultiPlayer",
+          "https://schema.org/SinglePlayer"
         ],
         "inLanguage": "en",
         "author": {
@@ -137,7 +137,7 @@
         "uploadDate": "2026-11-24T00:52:46-06:00",
         "duration": "PT1M5S",
         "contentUrl": "https://seyble.com/assets/trailer/seyble-trailer.mp4",
-        "embedUrl": "https://seyble.com/#trailer"
+        "url": "https://seyble.com/trailer/"
       },
       {
         "@type": "FAQPage",
@@ -250,7 +250,7 @@
           <p class="intro">Lumen kept you alive. Follow her light out of the dark and find the ones who took your soul.</p>
           <div class="hero-actions" id="access">
             <a class="btn btn-play" href="/play/">Play free in browser <span aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-ghost" href="/assets/trailer/seyble-trailer.mp4" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch trailer</a>
+            <a class="btn btn-ghost" href="/trailer/" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch trailer</a>
           </div>
           <p class="hero-aside">
             <a href="#downloads"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Windows &amp; Mac</a>
@@ -275,7 +275,7 @@
 
     <section class="features section-wrap" id="world" aria-labelledby="world-title">
       <header class="section-head reveal">
-        <p class="eyebrow">Explore Seyble</p>
+        <p class="eyebrow">A dark fantasy MMORPG in pixel art</p>
         <h2 id="world-title">Beyond the gates of Cinderwatch</h2>
       </header>
 
@@ -295,6 +295,7 @@
           <p class="feature-num"><span>01</span> The Gloamwood</p>
           <h3>Follow Lumen into Gloamwood</h3>
           <p>When the forest gets dark, Lumen lights the way. Watch for the old waystones on your travels. Once you discover one, you can find your way back to it from the map.</p>
+          <p class="feature-link"><a href="/wiki/guides/getting-started/">Getting started in Seyble &rarr;</a></p>
         </div>
       </article>
 
@@ -307,7 +308,7 @@
           <p class="feature-num"><span>02</span> Combat</p>
           <h3>Send their spell back</h3>
           <p>A bolt is coming straight at you. Catch it with Stillwater Ward to absorb the hit, or raise Mirror Ward and send it back at the caster.</p>
-          <p>Build your spell wheel from the magic you find in tomes, at arcana pools, and on quests.</p>
+          <p>Build your spell wheel from the <a href="/wiki/magic/">spells</a> you find in tomes, at arcana pools, and on quests.</p>
           <p class="feature-link"><a href="#sky">Look into the Skill Sky <span aria-hidden="true">&darr;</span></a></p>
         </div>
       </article>
@@ -321,6 +322,7 @@
           <p class="feature-num"><span>03</span> Horses</p>
           <h3>Ride out past the falls</h3>
           <p>Saddle up at the east gate. The road forks here. One branch climbs toward the castle, the other crosses the falls. Stop at the spyglass on the bridge for a look downriver.</p>
+          <p class="feature-link"><a href="/wiki/quests/a-horse-of-your-own/">How to earn your first horse &rarr;</a></p>
         </div>
       </article>
 
@@ -333,6 +335,7 @@
           <p class="feature-num"><span>04</span> Farming &amp; survival</p>
           <h3>Bake what you grow</h3>
           <p>Plant your wheat close to water and it ripens faster. Three wheat and a campfire make a loaf. Eat some on the road and pass the rest to a friend.</p>
+          <p class="feature-link"><a href="/guides/farming-and-housing/">Start a farm and claim a home &rarr;</a></p>
         </div>
       </article>
 
@@ -344,6 +347,7 @@
           <p class="feature-num"><span>05</span> Sailing with friends</p>
           <h3>One ship for the whole crew</h3>
           <p>Meet in Cinderwatch&rsquo;s market and head for Lantern Cape. Board the same ship, stow your gear below deck and give a friend the helm. Sedgecrown and Cinder Skerry lie offshore.</p>
+          <p class="feature-link"><a href="/guides/play-with-friends/">How to play with friends &rarr;</a></p>
         </div>
       </article>
 
@@ -355,6 +359,7 @@
           <p class="feature-num"><span>06</span> Dungeons</p>
           <h3>Wake the Gloam Wraith</h3>
           <p>Deep in Gloam Barrow, three unlit torches surround the mound. Light the last one and the Wraith rises. When the flames turn teal, aim a Cinderbolt at a torch to break its hold on the creature.</p>
+          <p class="feature-link"><a href="/wiki/monsters/gloam-wraith/">Gloam Wraith boss guide &rarr;</a></p>
         </div>
       </article>
 
@@ -568,7 +573,7 @@
           <p>Seyble is made by Seyble Studios, a small indie studio, and is owned by Barrier Holdings LLC. Follow @playseyble on X and Instagram, or join the Seyble Discord, for news.</p>
         </details>
       </div>
-      <p class="faq-more">Want the details on each update? <a href="/patch-notes/">Read the Seyble patch notes</a>.</p>
+      <p class="faq-more">Ready to start? <a href="/guides/play-with-friends/">Meet up with friends</a>, <a href="/guides/farming-and-housing/">plan your first farm</a> or <a href="/wiki/guides/controls/">check the controls</a>.</p>
     </section>
 
     <section class="final-cta falls-lookout" aria-labelledby="final-title">
@@ -595,6 +600,7 @@
         <nav aria-label="Play">
           <p class="footer-label">Play</p>
           <a href="/play/">Play in browser</a>
+          <a href="/trailer/">Gameplay trailer</a>
           <a href="/#downloads">Downloads</a>
           <a href="/#ashbound">Ashbound</a>
           <a href="/patch-notes/">Patch notes</a>

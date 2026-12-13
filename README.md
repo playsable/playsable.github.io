@@ -20,6 +20,8 @@ The homepage is `index.html`. The homepage, patch notes and legal pages share `c
 
 ## Publish a game build
 
+Run `python tests/search_test.py` from a checkout containing all site HTML before publishing. It checks the sitemap against the linked pages, metadata, structured data syntax and internal destinations. Keep the metadata in the head of `play/index.html` when replacing an exported game shell. When a page changes substantially, update its date in the corresponding sitemap and that sitemap’s date in `sitemap.xml`.
+
 For web releases, copy the export and its updated `play/version.json` into place, then run `python tools/retain_web_builds.py play` before staging `play/` with `git add -A`. This keeps the current and preceding game packs and the engine files each uses in the same release commit.
 
 ## Layout
