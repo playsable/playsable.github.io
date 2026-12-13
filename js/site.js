@@ -10,6 +10,80 @@ if (header) {
   window.addEventListener("scroll", onScroll, {passive: true});
 }
 
+const menu = header?.querySelector("[data-menu]");
+if (menu) {
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  menu.hidden = false;
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true")));
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) close(); });
+  header.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      close();
+      menu.focus();
+    }
+  });
+  header.addEventListener("focusout", e => { if (e.relatedTarget && !header.contains(e.relatedTarget)) close(); });
+  matchMedia("(max-width: 959px)").addEventListener("change", close);
+}
+
+// Keep every chapter readable without JavaScript, including links to individual chapters.
+const chapters = document.getElementById("world-tabs");
+if (chapters) {
+  const tabs = [...chapters.querySelectorAll("button")];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+  const select = index => {
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = i === index ? 0 : -1;
+      tab.setAttribute("aria-selected", String(i === index));
+      panels[i].hidden = i !== index;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.id = "tab-" + panels[i].id;
+    tab.setAttribute("role", "tab");
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", tab.id);
+    panels[i].tabIndex = 0;
+    panels[i].classList.remove("reveal");
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", event => {
+      const next = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const j = (next + tabs.length) % tabs.length;
+      select(j);
+      tabs[j].focus();
+    });
+  });
+  chapters.hidden = false;
+  const linked = () => panels.findIndex(p => "#" + p.id === location.hash);
+  select(Math.max(0, linked()));
+  window.addEventListener("hashchange", () => {
+    const i = linked();
+    if (i < 0) return;
+    select(i);
+    chapters.scrollIntoView({block:"start"});
+  });
+}
+
+const strip = document.getElementById("region-strip");
+const arrows = document.querySelector(".gallery-arrows");
+if (strip && arrows) {
+  const [prev, next] = arrows.querySelectorAll("button");
+  const update = () => {
+    prev.disabled = strip.scrollLeft < 2;
+    next.disabled = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2;
+  };
+  arrows.hidden = false;
+  [prev, next].forEach((button,i) => button.addEventListener("click", () => {
+    const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+    strip.scrollBy({left:i ? step : -step, behavior:reduceMotion.matches ? "auto" : "smooth"});
+  }));
+  strip.addEventListener("scroll", update, {passive:true});
+  window.addEventListener("resize", update);
+  update();
+}
+
 /* Quiet section entrance. */
 const reveals = document.querySelectorAll(".reveal");
 if (reveals.length) {
@@ -23,7 +97,10 @@ if (reveals.length) {
         revealIo.unobserve(entry.target);
       });
     }, {rootMargin: "0px 0px -8% 0px", threshold: 0.12});
-    reveals.forEach((el) => revealIo.observe(el));
+    reveals.forEach(el => {
+      el.classList.add("reveal-pending");
+      revealIo.observe(el);
+    });
   }
 }
 
@@ -72,7 +149,7 @@ function setLoopPaused(paused) {
   loopToggle.textContent = paused ? "Play background video" : "Pause background video";
 }
 function startLoop() {
-  if (!loop || loop.src || reduceMotion.matches || saveData || window.innerWidth < 761) return;
+  if (!loop || loop.src || reduceMotion.matches || saveData || window.innerWidth < 960) return;
   loop.src = loop.dataset.src;
   loop.addEventListener("playing", () => loop.classList.add("is-playing"), {once: true});
   if (!trailerDialog?.open && !document.hidden) loop.play().catch(() => {});
@@ -90,8 +167,7 @@ function startLoop() {
 }
 function showOpeningArt() {
   if (!loop || reduceMotion.matches || saveData) return;
-  if (window.innerWidth >= 960) window.setTimeout(startLoop, 2400);
-  else startLoop();
+  if (window.innerWidth >= 960) window.setTimeout(startLoop, 6500);
 }
 if (document.readyState === "complete") showOpeningArt(); else window.addEventListener("load", showOpeningArt, {once: true});
 

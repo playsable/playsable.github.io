@@ -36,7 +36,7 @@
   <link rel="preload" as="image" media="(min-width: 960px)" href="/assets/ob/hero-cinderwatch-lumen.webp" imagesrcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" imagesizes="88vw" fetchpriority="high">
   <link rel="preload" as="image" media="(width < 960px)" href="/assets/ob/hero-poster-1920.webp" imagesrcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=9">
-  <link rel="stylesheet" href="/css/home.css?v=7">
+  <link rel="stylesheet" href="/css/home.css?v=8">
   <link rel="stylesheet" href="/css/overlook.css?v=3">
   <link rel="stylesheet" href="/css/ashbound-home.css?v=2">
   <script type="application/ld+json">
@@ -164,7 +164,7 @@
             "name": "Is Seyble pay to win?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Gear, spells and skill all come from playing. The Gods' Emporium in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound members receive 500 Aether each paid month to spend on cosmetics."
+              "text": "No. Gear, spells and skill all come from playing. The Lantern Market in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound members receive 500 Aether each paid month to spend on cosmetics."
             }
           },
           {
@@ -219,7 +219,9 @@
   <header class="site-header" id="top" data-header>
     <div class="nav-wrap">
       <a class="wordmark" href="/"><img src="/assets/ob/wordmark-320.webp" srcset="/assets/ob/wordmark-320.webp 1x, /assets/ob/wordmark-640.webp 2x" width="320" height="103" alt="Seyble home"></a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <a class="compact-play" href="/play/">Play free</a>
+      <button type="button" data-menu hidden aria-controls="navigation" aria-expanded="false"><span aria-hidden="true"></span>Menu</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
         <a class="nav-opt" href="/#world">World</a>
         <a class="nav-opt" href="/#downloads">Downloads</a>
         <a href="/patch-notes/" aria-label="Patch notes"><span class="nav-full" aria-hidden="true">Patch notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
@@ -235,30 +237,28 @@
     <section class="hero" aria-labelledby="hero-title" id="trailer">
       <div class="hero-media" aria-hidden="true">
         <picture>
-          <source media="(min-width: 960px)" srcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" sizes="88vw">
+          <source srcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" sizes="(max-width: 760px) 164vw, 100vw">
           <img class="hero-poster" src="/assets/ob/hero-poster-1920.webp" srcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
         </picture>
         <video class="hero-loop" muted loop playsinline preload="none" width="1920" height="1080" data-src="/assets/ob/hero-loop.mp4" tabindex="-1"></video>
       </div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="beta-badge"><span class="beta-dot" aria-hidden="true"></span>Open beta <span class="beta-sep" aria-hidden="true">&middot;</span> <span class="beta-genre">Dark fantasy MMO</span></p>
+          <p class="beta-badge">Dark fantasy MMO <span aria-hidden="true"></span> Open beta</p>
           <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(min-width: 960px) min(38vw, 520px), (max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"><span class="visually-hidden">: free pixel-art dark-fantasy MMO</span></h1>
           <p class="hero-line">Your soul was stolen. <span>Take it back.</span></p>
-          <p class="intro">Learn spells, build a home, and sail with friends in a shared dark fantasy world. Follow Lumen to find whoever took your soul.</p>
+          <p class="intro">Lumen kept you alive. Follow her light out of the dark and find the ones who took your soul.</p>
           <div class="hero-actions" id="access">
             <a class="btn btn-play" href="/play/">Play free in browser <span aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-ghost" href="/assets/trailer/seyble-trailer.mp4" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch the trailer <span class="btn-meta">1:05</span></a>
+            <a class="btn btn-ghost" href="/assets/trailer/seyble-trailer.mp4" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch trailer</a>
           </div>
           <p class="hero-aside">
-            <a href="#downloads">Windows &amp; Mac launcher</a>
-            <span class="hero-aside-sep" aria-hidden="true">&middot;</span>
-            <a class="hero-discord" href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Discord</a>
-            <span class="hero-aside-sep" aria-hidden="true">&middot;</span>
+            <a href="#downloads"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Windows &amp; Mac</a>
             <span class="world-status" data-server-status role="status"><span class="server-dot" aria-hidden="true"></span><span class="server-label">Checking world status.</span></span>
           </p>
         </div>
       </div>
+      <a class="explore-link" href="#world" aria-label="Explore the world"><span></span></a>
       <div class="hero-foot">
         <p class="hero-credit">Real in-game footage</p>
         <button class="loop-toggle" type="button" data-loop-toggle aria-pressed="false" hidden>Pause background video</button>
@@ -267,19 +267,26 @@
 
     <section class="pillars" aria-label="At a glance">
       <ul class="pillars-list section-wrap">
-        <li class="reveal"><strong>Free to play</strong><span>Looks are optional. Power is earned in the world.</span></li>
-        <li class="reveal"><strong>Play with friends</strong><span>Party up, trade in town, sail one ship, fight side by side.</span></li>
-        <li class="reveal"><strong>Instant in browser</strong><span>No install. Touch controls on phone, launchers for Windows and Mac.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 15 36 20 25 25 20 38 15 25 4 20 15 15ZM20 13 23 20 20 27 17 20Z M6 6l4 4M34 6l-4 4M6 34l4-4M34 34l-4-4"/></svg><strong>Free to play</strong><span>Earn your power in the world.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 3l8 3 19 21-3 3L6 11ZM22 34l12-12M30 30l6 6M23 16 34 5l4-2-2 5-10 11M15 23l-6 7-2-2 6-7M5 23l12 12M10 30l-6 6"/></svg><strong>Play together</strong><span>Share a ship or settle a duel.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 36V17a15 15 0 0 1 30 0v19M11 36V17a9 9 0 0 1 18 0v19M2 36h36M20 14l2 6 4 2-4 2-2 6-2-6-4-2 4-2Z"/></svg><strong>No download needed</strong><span>Play on your phone or computer.</span></li>
       </ul>
     </section>
 
     <section class="features section-wrap" id="world" aria-labelledby="world-title">
       <header class="section-head reveal">
-        <p class="eyebrow">The world</p>
+        <p class="eyebrow">Explore Seyble</p>
         <h2 id="world-title">Beyond the gates of Cinderwatch</h2>
-        <p class="section-lede">The road east runs past a castle and over the falls. Follow it to the coast, or stay near town and make a home along the river.</p>
       </header>
 
+      <div id="world-tabs" hidden aria-label="Gameplay" role="tablist">
+        <button aria-controls="gloamwood">Exploration</button>
+        <button aria-controls="combat">Combat</button>
+        <button aria-controls="horses">Riding</button>
+        <button aria-controls="survival">Farming</button>
+        <button aria-controls="towns">Sailing</button>
+        <button aria-controls="dungeons">Dungeons</button>
+      </div>
       <article class="feature reveal" id="gloamwood">
         <figure class="feature-media">
           <img src="/assets/ob/feat-gloamwood-720.webp" srcset="/assets/ob/feat-gloamwood-360.webp 360w, /assets/ob/feat-gloamwood-720.webp 720w, /assets/ob/feat-gloamwood-1080.webp 1080w" sizes="(min-width: 1240px) 720px, (min-width: 761px) 56vw, calc(100vw - 40px)" width="720" height="406" loading="lazy" decoding="async" alt="A cloaked player walks through grass and wildflowers beneath a great oak in the Gloamwood at golden hour, the fairy glowing beside them.">
@@ -352,7 +359,7 @@
       </article>
 
       <details class="extra" id="sky"><summary>The Skill Sky</summary>
-        <div class="sky-content"><p>Each level earns Starlight. Open Skills in the Tab menu, or press <kbd>K</kbd>, to spend it on the stars along a constellation. Each star you kindle grants a passive perk.</p><video controls poster="/assets/skill-sky-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The skill sky in Seyble"><source src="/assets/skill_sky_full.mp4" type="video/mp4"><a href="/assets/skill_sky_full.mp4">Watch the skill sky</a></video></div>
+        <div class="sky-content"><p>Press <kbd>K</kbd> or open Skills to choose a class. Try Swordwielder, Spellcaster, Spellsword or Warden. Each level earns Starlight to spend on passive perks. You keep your spells and stars when you switch classes.</p><video controls poster="/assets/skill-sky-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="The skill sky in Seyble"><source src="/assets/skill_sky_full.mp4" type="video/mp4"><a href="/assets/skill_sky_full.mp4">Watch the skill sky</a></video></div>
       </details>
     </section>
 
@@ -360,8 +367,12 @@
       <header class="section-head section-wrap">
         <p class="eyebrow">Beyond the Gloamwood</p>
         <h2 id="regions-title">From the mainland to the outer islands</h2>
+        <div class="gallery-arrows" hidden>
+          <button aria-label="Previous scenes" aria-controls="region-strip">&larr;</button>
+          <button aria-label="Next scenes" aria-controls="region-strip">&rarr;</button>
+        </div>
       </header>
-      <ul class="region-strip" role="list">
+      <ul class="region-strip" id="region-strip" role="list">
         <li><a class="shot" href="/assets/ob/regions/cinderwatch-1280.webp"><img src="/assets/ob/regions/cinderwatch-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Cinderwatch's market square and stone well at dusk."></a><span>Cinderwatch</span></li>
         <li><a class="shot" href="/assets/ob/regions/lantern-cape-1280.webp"><img src="/assets/ob/regions/lantern-cape-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A tall sailing ship moored at the Lantern Cape pier beneath the lighthouse."></a><span>Lantern Cape</span></li>
         <li><a class="shot" href="/assets/ob/regions/marsh-1280.webp"><img src="/assets/ob/regions/marsh-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Moonlight on a wooden walkway and a ruined arch in the marsh."></a><span>The marsh</span></li>
@@ -383,13 +394,13 @@
           <a class="btn btn-play" href="/play/">Play free in your browser <span aria-hidden="true">&rarr;</span></a>
           <ul class="free-points">
             <li><strong>Power is earned in the world.</strong> Gear, spells and skill come from playing, never from the shop.</li>
-            <li><strong>The Gods&rsquo; Emporium sells looks only.</strong> Fairies, horse coats and calling cards for Aether. Nothing there makes you stronger.</li>
+            <li><strong>The Lantern Market sells looks only.</strong> Fairies, horse coats and calling cards for Aether. Nothing there makes you stronger.</li>
           </ul>
           <details class="extra" id="pledge"><summary>Purchases and beta progress</summary><p>Seyble is free to play during open beta. The shop sells cosmetics. Character progress may reset during beta; paid cosmetics carry over.</p></details>
         </div>
         <figure class="free-media">
-          <img src="/assets/ob/emporium-960.webp" srcset="/assets/ob/emporium-960.webp 960w, /assets/ob/emporium-1920.webp 1920w" sizes="(min-width: 761px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async" alt="The Gods' Emporium board in game, with framed cosmetic item plates under Featured and Daily.">
-          <figcaption>In game &middot; The Gods&rsquo; Emporium</figcaption>
+          <img src="/assets/ob/lantern-market.webp" width="960" height="540" loading="lazy" decoding="async" alt="A mage trying on the Gloamcourt Jester cap in the Lantern Market.">
+          <figcaption>In game &middot; The Lantern Market</figcaption>
         </figure>
       </div>
     </section>
@@ -492,27 +503,27 @@
       </header>
       <div class="note-grid" data-latest-notes>
         <article class="note-card">
-          <a href="/patch-notes/#when-the-waystones-wake">
-            <img src="/assets/v061-site/east-road-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
-            <p class="note-date"><time datetime="2026-12-07">Dec 7, 2026</time></p>
-            <h3>When the Waystones Wake</h3>
-            <p>Ride a Mossback Stag, raise a fallen beast with Borrowed Bones, and take the spyglass on the east bridge for a look over the falls.</p>
+          <a href="/patch-notes/#skill-sky-classes">
+            <img src="/assets/ob/skill-sky-class.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+            <p class="note-date"><time datetime="2026-12-12">Dec 12, 2026</time></p>
+            <h3>Classes in the Skill Sky</h3>
+            <p>Choose Swordwielder, Spellcaster, Spellsword or Warden. See which spells to learn and which stars to light first.</p>
           </a>
         </article>
         <article class="note-card">
-          <a href="/patch-notes/#wards-and-wilds">
+          <a href="/patch-notes/#the-lantern-market">
+            <img src="/assets/ob/lantern-market.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+            <p class="note-date"><time datetime="2026-12-12">Dec 12, 2026</time></p>
+            <h3>The Lantern Market</h3>
+            <p>Try on a mask or cloak before you spend Aether. Turn your mage around to see how it fits with your armor.</p>
+          </a>
+        </article>
+        <article class="note-card">
+          <a href="/patch-notes/#swordplay-and-parries">
             <img src="/assets/ob/feat-combat-720.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
-            <p class="note-date"><time datetime="2026-12-05">Dec 5, 2026</time></p>
-            <h3>Wards and Wilds</h3>
-            <p>Turn an incoming bolt back on its caster, hold off the cold by a fire, and fish the wetlands for a new catch.</p>
-          </a>
-        </article>
-        <article class="note-card">
-          <a href="/patch-notes/#cultivation-and-midwinter">
-            <img src="/assets/ob/feat-farming-720.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
-            <p class="note-date"><time datetime="2026-12-05">Dec 5, 2026</time></p>
-            <h3>Cultivation and Midwinter</h3>
-            <p>Plant by the river for a faster harvest. Bake your wheat into bread, then take a load of firewood to Cinderwatch for the Christmas quest.</p>
+            <p class="note-date"><time datetime="2026-12-12">Dec 12, 2026</time></p>
+            <h3>Swordplay and parries</h3>
+            <p>Swing your sword and follow with a spell. Time your block to stagger the attacker and recover stamina.</p>
           </a>
         </article>
       </div>
@@ -521,8 +532,7 @@
     <section class="faq section-wrap" id="faq" aria-labelledby="faq-title">
       <header class="section-head reveal">
         <p class="eyebrow">About Seyble</p>
-        <h2 id="faq-title">FAQ</h2>
-        <p class="section-lede">A top-down pixel-art dark-fantasy MMO from Seyble Studios. Open beta, currently free to play, with cosmetics only and no pay to win. Play in your browser, or with the Windows and Mac launcher.</p>
+        <h2 id="faq-title">Before you play</h2>
       </header>
       <div class="faq-list">
         <details class="extra faq-item">
@@ -535,7 +545,7 @@
         </details>
         <details class="extra faq-item">
           <summary><h3>Is Seyble pay to win?</h3></summary>
-          <p>No. Gear, spells and skill all come from playing. The Gods' Emporium in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound members receive 500 Aether each paid month to spend on cosmetics.</p>
+          <p>No. Gear, spells and skill all come from playing. The Lantern Market in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound members receive 500 Aether each paid month to spend on cosmetics.</p>
         </details>
         <details class="extra faq-item">
           <summary><h3>What platforms can I play Seyble on?</h3></summary>
@@ -568,7 +578,7 @@
       </picture>
       <div class="final-inner section-wrap">
         <p class="eyebrow">Open beta &middot; free to play</p>
-        <h2 id="final-title">Your soul is waiting in Gloamwood</h2>
+        <h2 id="final-title">Meet Lumen in the dark</h2>
         <p>Play in your browser now. No install, no subscription, no paid advantage.</p>
         <a class="btn btn-play btn-big" href="/play/">Play Seyble free <span aria-hidden="true">&rarr;</span></a>
       </div>
@@ -662,7 +672,7 @@
       window.addEventListener('hashchange', openLinkedSpecs);
     })();
   </script>
-  <script type="module" src="/js/site.js?v=11"></script>
+  <script type="module" src="/js/site.js?v=12"></script>
   <script type="module" src="/js/play-warmup.js?v=1"></script>
 </body>
 </html>
