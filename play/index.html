@@ -22,9 +22,9 @@
 		<meta property="og:image" content="https://seyble.com/assets/ob/og-card-bright.jpg">
 		<meta name="twitter:card" content="summary_large_image">
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693,"index.7115ec663bc5.pck":26937744},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.7115ec663bc5.pck"};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693,"index.10bfbd84fd4a.pck":27425392},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.10bfbd84fd4a.pck"};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {"schema":1,"gameRevision":"7115ec663bc5","mainPack":"index.7115ec663bc5.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.7115ec663bc5.pck":{"bytes":26937744,"sha256":"bd6ba6af0362291f2cb636db83cd12fafa5c68a621baca3b09b5be1364cd973c","kind":"game"}}};
+const SEYBLE_BOOT = {"schema":1,"gameRevision":"10bfbd84fd4a","mainPack":"index.10bfbd84fd4a.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.10bfbd84fd4a.pck":{"bytes":27425392,"sha256":"8f8d19f4d6784f56ade3b116ed8909354170eb84f1d662ac4b63aeeddf917729","kind":"game"}}};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -65,6 +65,10 @@ function markStartup(name) {
 }
 markStartup('boot-start');
 
+let funnelStartMs = null; // funnel-only
+function funnelLoadProps(ms, bytes, cache_hit) { // funnel-only
+	return { platform:'web', ms, bytes, cache_hit, effectiveType:navigator.connection?.effectiveType ?? null, deviceMemory:navigator.deviceMemory ?? null }; // funnel-only
+} // funnel-only
 const startupAssets = (() => {
 	const runtime = GODOT_CONFIG.executable + '.wasm';
 	const files = new Map([
@@ -185,6 +189,7 @@ const startupAssets = (() => {
 	}
 
 	if (networkFetch && window.WebAssembly && window.WebGL2RenderingContext && window.isSecureContext) {
+		funnelStartMs = Math.round(performance.now()); // funnel-only
 		for (const [file, cacheName] of files) {
 			const request = download(file, cacheName);
 			request.catch(() => {});
@@ -192,6 +197,7 @@ const startupAssets = (() => {
 		}
 	}
 	return {
+		allCached: () => receivedFromCache.size === files.size, // funnel-only
 		take(resource) {
 			const url = new URL(typeof resource === 'string' ? resource : resource.url || resource.href, location.href).href;
 			const request = pending.get(url);
@@ -546,6 +552,7 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <script src="index.d664f8a8d736.voice.js"></script>
 			<script src="/js/funnel.js"></script>
+			<script>if (funnelStartMs !== null) window.seyFunnel?.event('download_start', funnelLoadProps(funnelStartMs, 0, null));</script><!-- funnel-only -->
 			<script>window.SABLE_SERVER="wss://51-81-86-210.sslip.io/ws";</script>
 	</head>
 	<body>
@@ -1354,6 +1361,7 @@ function startGameWithCachedPack(config) {
 		function restoreAlert() {
 			if (window.alert === startupAlert) window.alert = nativeAlert;
 		}
+		if (funnelStartMs === null) window.seyFunnel?.event('download_start', funnelLoadProps(Math.round(performance.now()), 0, null)); // funnel-only
 		startGameWithCachedPack({
 			mainPack: SEYBLE_BOOT.mainPack,
 			'onProgress': function (current, total) {
@@ -1380,7 +1388,7 @@ function startGameWithCachedPack(config) {
 			pct.textContent = 'Opening the title screen…';
 			if (titlePainted) setStatusMode('hidden');
 			else fallback = setTimeout(() => setStatusMode('hidden'), 5000); // Cached older packs have no painted signal.
-			try { if (window.seyFunnel) window.seyFunnel.event('load_complete', { platform: 'web' }); } catch (e) {}
+			try { if (window.seyFunnel) window.seyFunnel.event('load_complete', funnelLoadProps(Math.round(performance.now()), (GODOT_CONFIG.fileSizes[SEYBLE_BOOT.mainPack] || 0) + (GODOT_CONFIG.fileSizes[GODOT_CONFIG.executable + '.wasm'] || 0), startupAssets.allCached())); } catch (e) {} // funnel-only
 		}, err => {
 			restoreAlert();
 			if (graphics.isXbox && (!initializing || graphics.contextLost)) return;
@@ -1392,7 +1400,7 @@ function startGameWithCachedPack(config) {
 		</script>
 	
 		<script>
-const SABLE_BUILD = "7115ec663bc5";
+const SABLE_BUILD = "10bfbd84fd4a";
 (function () {
 	// Recovery for stale/broken loads. Each recovery reload happens at most once per tab session.
 	function bust(sha, why) {
