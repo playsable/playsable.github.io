@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gameRevision": "ab3c61c064ea",
-  "mainPack": "index.ab3c61c064ea.pck",
+  "gameRevision": "438d7c6028ec",
+  "mainPack": "index.438d7c6028ec.pck",
   "runtime": "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1",
   "assets": {
     "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js": {
@@ -24,9 +24,9 @@
       "sha256": "4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd",
       "kind": "engine"
     },
-    "index.ab3c61c064ea.pck": {
-      "bytes": 28057636,
-      "sha256": "55c2df84b37ca012d26c6425488603c394b4297f3a746321ff03809480501f66",
+    "index.438d7c6028ec.pck": {
+      "bytes": 28066696,
+      "sha256": "9f6b014335aaa4229bab63a5e45ca38e06f3a61d2e3e326c328aa0a84a1cb301",
       "kind": "game"
     }
   }
