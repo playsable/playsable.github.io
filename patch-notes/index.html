@@ -29,6 +29,27 @@
   <link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/site.css?v=8" />
   <style>
+    .document .patch-release { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin: 0 0 .45rem; }
+    .patch-release strong { color: var(--brass); font: 700 1.05rem/1.4 var(--reading); letter-spacing: .045em; }
+    .document article .patch-changes { margin: 1em 0; padding-left: 1.15em; }
+    .patch-changes li { padding-left: .22em; }
+    .patch-changes li::marker { color: var(--brass); }
+    .patch-changes strong { color: var(--brass-hi); font-weight: 650; }
+    .doc-wrap > p:first-of-type { margin-bottom: 1.35rem; }
+    @media (max-width: 560px) {
+      .nav-full { display: none; }
+      .nav-short { display: inline; }
+      .site-nav { gap: 10px; }
+      .nav-wrap { padding-inline: 12px; }
+      .wordmark img { width: 76px; }
+    }
+    @media (max-width: 390px) {
+      .site-nav [aria-current="page"] { display: none; }
+      .site-nav { gap: clamp(7px, 3vw, 12px); }
+      .site-nav .nav-play { padding-inline: 9px; }
+      .nav-wrap { gap: 6px; }
+      .wordmark img { width: clamp(60px, 19vw, 74px); }
+    }
     .document .patch-history-shot { margin: 1.1rem 0 1.5rem; }
     .document .patch-history-shot .shot { border: 1px solid var(--line); border-radius: .25rem; overflow: hidden; }
     .document .patch-history-shot .shot:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
@@ -100,29 +121,45 @@
       <h1>Seyble patch notes</h1>
       <p>New to Seyble? <a href="/guides/play-with-friends/">Start a party</a> or <a href="/wiki/guides/progression/">choose a class in the Skill Sky</a>.</p>
       <article class="patch-entry" id="break-the-ward">
-        <p class="patch-date"><time datetime="2026-12-17">Dec 17, 2026</time></p>
+        <p class="patch-date patch-release"><strong>SEYBLE <span data-source-commit="928b66bec0eea4e6d9dcc488b40478227adf7f68">v0.8.18</span></strong><time datetime="2026-12-17">Dec 17, 2026</time></p>
         <h2>Break the ward</h2>
-        <p>You can clip the edge of a raised ward with Hush Sigil now. Watch the shield split where you hit it, then get your next spell through the gap.</p>
+        <p>You can finally hit the actual ward with Hush Sigil. Even if you barely clip the edge, the whole thing comes apart.</p>
         <figure class="patch-history-shot"><a class="shot" href="/patch-notes/hush-sigil.png"><img src="/patch-notes/hush-sigil.png" width="640" height="288" loading="lazy" alt="Hush Sigil splits a violet Mirror Ward between two mages in a clearing." /></a></figure>
-        <p>It works on Stillwater and Mirror Ward. Mirror won’t send the sigil back at you. Hush itself deals no damage and still costs 16 Arcana, with six seconds between casts.</p>
-        <p>We saw a lot of you head north out of the Rootstair. The trail east is clearer now, and a little arrow points you back if you miss the turn. If you cast Magelight down in the cave, it counts for Out of the Storm. You can read the memory in your Chronicle without it covering the path.</p>
-        <p>There are five new cuts in Appearance. Try Ribbon tails, Crown braid, Sea curls, Petal bun or Pixie. We took out the extra layer of hair showing under each cut and lined up both eyes when your mage faces you.</p>
-        <p>You can pick from 16 languages for the menus and the opening stretch of the story. Seyble remembers your choice. Lines we haven’t translated yet stay in English.</p>
-        <p class="patch-date" data-source-commit="928b66bec0eea4e6d9dcc488b40478227adf7f68">v0.8.18</p>
+        <ul class="patch-changes">
+          <li><strong>Hush Sigil</strong> breaks both Stillwater and Mirror Ward on contact. Mirror won’t send it back at you.</li>
+          <li>Added a new animation. The ward splits where you hit it, then dissolves.</li>
+          <li>Hush still costs 16 Arcana and deals no damage. You’ve got 6 seconds before you can cast it again, so have that next spell ready.</li>
+          <li>Added <strong>5 new hairstyles</strong>, bringing us to 15. You’ll find Ribbon tails, Crown braid, Sea curls, Petal bun and Pixie in Appearance.</li>
+          <li>Got rid of that weird layer underneath every hairstyle that made it look like you had a mop on your head.</li>
+          <li>Fixed the eyes when you’re looking straight at your character.</li>
+          <li>Made the trail east out of the Rootstair easier to spot. If you went north, I don’t blame you. I would’ve gone north too.</li>
+          <li>Added a little arrow if you miss the turn and moved the quest prompts off the trail marker.</li>
+          <li>If you already cast <strong>Magelight</strong> in the cave, it counts toward Out of the Storm. You don’t have to cast it twice.</li>
+          <li>Removed “You shelter the light from the rain” from the middle of your screen. The memory’s still in your Chronicle.</li>
+          <li>You can pick from <strong>16 languages</strong> for the menus and the opening stretch of the story. Seyble remembers your pick. Anything we haven’t translated yet stays in English.</li>
+        </ul>
+        <p>Still a lot I want to do with character customization and combat. Appreciate everyone who keeps pointing out the little things that drive you insane. They drive me insane too.</p>
       </article>
       <article class="patch-entry" id="the-lantern-trail">
-        <p class="patch-date"><time datetime="2026-12-17">Dec 17, 2026</time></p>
+        <p class="patch-date patch-release"><strong>SEYBLE <span data-source-commit="d77623e2767b8db1dfb6629c161dda34715e5788">v0.8.17</span></strong><time datetime="2026-12-17">Dec 17, 2026</time></p>
         <h2>The Lantern Trail</h2>
         <p>The rain still comes down hard when you leave the Rootstair. It should be a much smoother run through Firefly Hollow, especially on a phone.</p>
-        <p>A sapling could grow right across the trail. In some worlds you’d get past it and find a stretch of open water where the boards should be. We cleared the route and put the planks back at Puddlemere. Your claims and campfires stay put.</p>
-        <p class="patch-date" data-source-commit="d77623e2767b8db1dfb6629c161dda34715e5788">v0.8.17</p>
+        <ul class="patch-changes">
+          <li>Fixed the slowdown during that first run through the rain.</li>
+          <li>Stopped saplings from growing right in the middle of the Lantern Trail.</li>
+          <li>Put the missing planks back at <strong>Puddlemere</strong>. Some of you got all the way out there and the trail just ended in open water.</li>
+        </ul>
+        <p>If you’ve already built out there, your claims and campfires are right where you left them.</p>
       </article>
       <article class="patch-entry" id="hold-the-line">
-        <p class="patch-date"><time datetime="2026-12-16">Dec 16, 2026</time></p>
+        <p class="patch-date patch-release"><strong>SEYBLE <span data-source-commit="902641fb756414624deb5755cb6ee04c01ff88b0">v0.8.16</span></strong><time datetime="2026-12-16">Dec 16, 2026</time></p>
         <h2>Hold the line</h2>
         <p>If you saw lightning land through a ward you’d just raised, you were right. The beam now stops at the shield as soon as it goes up.</p>
-        <p>We fixed the little step your mage took after you stopped moving to cast. We also brought Profile and character editing onto the night sky at the main menu. Your calling card stays steady while you try on a different look.</p>
-        <p class="patch-date" data-source-commit="902641fb756414624deb5755cb6ee04c01ff88b0">v0.8.16</p>
+        <ul class="patch-changes">
+          <li>Fixed that little extra step your mage took after you stopped moving to cast.</li>
+          <li>Brought the night sky from the main menu into <strong>Profile</strong> and character editing.</li>
+          <li>Kept your calling card in place while you try on a different look.</li>
+        </ul>
       </article>
       <article class="patch-entry" id="a-mark-of-your-own">
         <p class="patch-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
