@@ -37,8 +37,8 @@ ENTRIES = []   # list of dicts
 
 SITE = 'https://seyble.com'
 TWIN_HOST = 'https://wiki.seyble.com'
-OG_IMAGE = SITE + '/assets/ob/og-card-bright.jpg'
-OG_ALT = 'Seyble wordmark over the Cinderwatch market at dusk, with villagers by the well. Open beta. Play in your browser.'
+OG_IMAGE = SITE + '/assets/ob/seyble-moonbridge.jpg'
+OG_ALT = 'Seyble. A silver-haired mage follows Lumen across a moonlit bridge toward Cinderwatch.'
 
 # The same pages also live on the Miraheze wiki at wiki.seyble.com. These mirror the import that built it
 # (collision rule and category names), so every page here can link to its twin. Titles come from the
