@@ -33,6 +33,6 @@ For web releases, copy the export and its updated `play/version.json` into place
 - `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` — site icons from the wordmark S
 - `assets/fonts/` — Alegreya (SIL Open Font License)
 - `assets/skill_sky_full.mp4` — player-controlled film in the schools of magic section
-- `assets/ob/` — open-beta homepage art: background loop (`hero-loop.mp4`, cut from the launch trailer), 720p trailer, posters, feature crops, region art, wordmark and share card. Gameplay crops come from native 1920x1080 captures and are exported at integer art-pixel scales; keep `image-rendering: pixelated` on them.
+- `assets/ob/` contains the silent homepage loop (`hero-waking-0819.mp4`, recorded in Godot at 1280×720), the separate trailer, posters, feature crops, region art, wordmark and share card. Keep `image-rendering: pixelated` on the gameplay crops.
 - `assets/trailer/` — launch trailer (`seyble-trailer.mp4` plays on the homepage, `seyble-trailer-full.mp4` is the full-quality download)
 - `assets/fonts/Alegreya-Variable.woff2` — compressed Alegreya, preloaded on every page (the TTF stays as a fallback)
