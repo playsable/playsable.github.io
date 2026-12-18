@@ -48,7 +48,7 @@
   </script>
   <link rel="preload" href="/assets/ashbound/Jacquard24-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css?v=8">
-  <link rel="stylesheet" href="ashbound.css?v=2">
+  <link rel="stylesheet" href="ashbound.css?v=4">
   <script src="/js/funnel.js" defer></script>
 </head>
 <body class="ash">
@@ -65,6 +65,18 @@
       <h1>Ashbound</h1>
       <p class="lede">Get 500 Aether each paid month to spend in the Emporium. Wear the red-flame cape and earn more cosmetics as you play.</p>
       <figure class="card hero-card glow"><img src="/assets/ashbound/card-ashbound.png" width="300" height="128" alt="The Ashbound red-flame animated calling card"></figure>
+      <form class="winter-pass" id="ash-christmas" aria-labelledby="ash-christmas-title" hidden autocomplete="off">
+        <p class="kicker">Christmas in Seyble</p>
+        <h2 id="ash-christmas-title">Three months for $5</h2>
+        <p>Pay <strong>$5 USD total</strong> plus applicable tax today for your first three months. Get <strong>500 Aether each month</strong> and no menu banner ads.</p>
+        <label for="ash-renew">
+          <input type="checkbox" id="ash-renew" required>
+          <span>I agree to automatic renewal at <strong>$4.99 USD per month</strong> plus applicable tax starting <time id="ash-renew-date"></time> and continuing until I cancel.</span>
+        </label>
+        <p class="winter-note">We’ll email you a reminder 7 days before the first $4.99 charge. <a href="/refunds/">How to manage or cancel</a></p>
+        <button type="submit" class="join" id="ash-christmas-join" disabled>Join for $5 today</button>
+        <p class="ash-status" id="ash-christmas-status" role="status" aria-live="polite"></p>
+      </form>
       <div class="price glow"><span class="amt">$4.99</span><span class="per">per month</span>
         <button type="button" class="join" id="ash-join">Join Ashbound &middot; $4.99/mo</button>
         <p class="soon">Renews monthly &middot; cancel anytime &middot; secure checkout by Stripe</p>
@@ -128,7 +140,7 @@
       <button type="button" class="linkish" id="ash-success-close">Close</button>
     </div>
   </div>
-  <script src="ashbound.js?v=1" defer></script>
+  <script src="ashbound.js?v=3" defer></script>
   <footer class="site-footer"><div class="footer-wrap"><p>© 2026 Barrier Holdings LLC. All rights reserved.<br>Seyble is owned by Barrier Holdings LLC and developed by Seyble Studios.</p><nav aria-label="Footer"><a href="/">Home</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a><a href="mailto:support@seyble.com">support@seyble.com</a><a href="/#faq">FAQ</a><a href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener">Join our Discord</a><a href="https://www.twitch.tv/tipzy">Twitch</a><a href="https://www.youtube.com/@topsyy">Music on YouTube</a><a href="/press/">Press kit</a><a href="/press/#seyble-ip">Seyble IP</a></nav></div></footer>
 </body>
 </html>

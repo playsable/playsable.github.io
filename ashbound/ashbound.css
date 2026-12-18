@@ -5,6 +5,10 @@
 body.ash { background: #050304; }
 .ash img { image-rendering: pixelated; image-rendering: crisp-edges; }
 .ash-main { position: relative; overflow: hidden; padding: 56px var(--gutter) 80px; display: grid; gap: 28px; justify-items: center; isolation: isolate; }
+/* A missing 600px card image must not set the minimum width of the whole page. */
+.ash-main, .ash-main .hero, .ash-main .month, .ash-main .price, .ash-main .winter-pass { grid-template-columns: minmax(0, 1fr); }
+.ash-main .card, .ash-main .price, .ash-main .gifts figure { min-width: 0; max-width: 100%; }
+.ash-main .price, .ash-main .winter-pass { overflow-wrap: anywhere; }
 .sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #050304; }
 .sky .l { position: absolute; inset: 0; background-repeat: repeat; background-size: 1280px 720px; image-rendering: pixelated; }
 .sky .nebula { background-image: url(/assets/ashbound/sky_nebula.png); filter: sepia(1) saturate(4) hue-rotate(-28deg) brightness(.75); opacity: .85; }
@@ -21,7 +25,7 @@ body.ash { background: #050304; }
 .hero { text-align: center; display: grid; gap: 18px; justify-items: center; }
 .kicker, .badge, .tag, .soon, .sub, .track, .included em, .included small, .gifts figcaption, .price .per, .title-chip { font-family: FusionPixel, monospace; letter-spacing: .06em; }
 .kicker { color: var(--flame-hi); text-transform: uppercase; font-size: 15px; margin: 0; }
-.hero h1 { font-family: Jacquard, serif; font-weight: 400; font-size: clamp(72px, 13vw, 136px); line-height: .9; margin: 0; color: #ffe2c2;
+.hero h1 { font-family: Jacquard, serif; font-weight: 400; font-size: clamp(min(20vw, 72px), 13vw, 136px); line-height: .9; margin: 0; color: #ffe2c2;
   text-shadow: 0 0 4px #ff7a3a, 0 0 18px rgba(255,74,32,.85), 0 0 48px rgba(255,40,20,.55), 3px 3px 0 #1a0605; animation: breathe var(--pulse) ease-in-out infinite; }
 .lede { max-width: 560px; color: var(--quiet); font-size: 1.15rem; margin: 0; }
 @keyframes breathe { 50% { filter: brightness(1.25) drop-shadow(0 0 10px rgba(255,90,42,.6)); } }
@@ -38,6 +42,28 @@ body.ash { background: #050304; }
 .price { display: grid; justify-items: center; gap: 6px; padding: 18px 28px; background: linear-gradient(#1b0d0c, #0e0607); }
 .price .amt { font-family: Jacquard, serif; font-size: 64px; line-height: 1; color: #fff0dc; text-shadow: 0 0 12px rgba(255,90,42,.9); }
 .price .per { color: var(--flame-hi); text-transform: uppercase; }
+.winter-pass:not([hidden]) {
+  display: grid; justify-items: center; gap: 13px; width: min(100%, 520px);
+  padding: 24px clamp(15px, 4vw, 32px); margin-bottom: 12px;
+  background: radial-gradient(ellipse at top, #1d4044c9, transparent 74%),
+    url(/assets/ashbound/sky_stars_dim.png), #0d1119;
+  border: 2px solid #a2865d; outline: 1px solid #69472e; outline-offset: -7px;
+  box-shadow: inset 0 0 32px #05040b, 0 0 24px #05040b;
+  color: #f3e7d7; font-size: 1rem; line-height: 1.45;
+}
+.winter-pass p, .winter-pass h2, .winter-pass .join { margin: 0; }
+.winter-pass .kicker { color: #bce7d9; }
+.winter-pass .kicker::before, .winter-pass .kicker::after { content: "✦"; margin: 0 10px; color: #ffc877; }
+.winter-pass h2 { font: 400 clamp(34px, 6vw, 48px)/1 Jacquard, serif; text-wrap: balance; color: #ffdfab; text-shadow: 0 2px 0 #2b1113, 0 0 20px #ffa34552; }
+.winter-pass .join { padding-inline: clamp(12px, 4vw, 26px); }
+.winter-pass strong, .winter-pass time { color: #ffdfa9; font-weight: 700; }
+.winter-pass label { display: flex; gap: 12px; align-items: flex-start; text-align: left; background: #070c12b8; border-block: 1px solid #725639; padding: 14px 10px; cursor: pointer; }
+.winter-pass input { flex: none; height: 22px; width: 22px; margin: 1px 0 0; accent-color: #ffb37a; }
+.winter-pass .winter-note { color: #cedbd7; font-size: .94rem; }
+.winter-pass a { color: #ffcd95; text-decoration: underline; }
+.winter-pass .ash-status:empty { display: none; }
+.winter-pass .join:disabled { opacity: .7; box-shadow: none; filter: saturate(.4); }
+.winter-pass:not([hidden]) + .price { width: min(100%, 520px); }
 .join { margin-top: 10px; font: 400 26px Jacquard, serif; letter-spacing: .03em; padding: 10px 26px; color: #ffe2c2; background: linear-gradient(#5a1a10, #2b0b08); border: 2px solid #ff7a3a; border-radius: 0;
   box-shadow: inset 0 0 0 2px #1a0605, 0 0 16px rgba(255,74,32,.6); cursor: not-allowed; }
 .join:disabled { opacity: .78; filter: saturate(.75); }

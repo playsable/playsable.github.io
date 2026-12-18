@@ -11,11 +11,16 @@ const $ = (s) => document.querySelector(s);
 const store = window.sessionStorage;
 let session = null;
 try { session = JSON.parse(store.getItem("seyble_session") || "null"); } catch (e) { session = null; }
-if (session && session.expires_at * 1000 < Date.now() + 60000) session = null;
+if (session && (!session.access_token || !(session.expires_at * 1000 > Date.now() + 60000))) session = null;
 
 const dlg = $("#ash-signin"), emailIn = $("#ash-email"), codeIn = $("#ash-code"), msg = $("#ash-signin-msg");
 const status = $("#ash-status"), who = $("#ash-who");
+const winter = $("#ash-christmas"), optIn = $("#ash-renew"), winterJoin = $("#ash-christmas-join");
+const winterStatus = $("#ash-christmas-status"), renewalDate = $("#ash-renew-date");
+const join = $("#ash-join"), starter = $("#ash-starter"), portal = $("#ash-manage"), out = $("#ash-signout");
 let pending = null; // product to buy after sign-in
+let renewal = null, busy = false, state = {}, statusVersion = 0;
+const requests = new Map();
 
 function say(el, text, bad) { if (!el) return; el.textContent = text; el.classList.toggle("bad", !!bad); }
 async function auth(path, body) {
@@ -24,27 +29,57 @@ async function auth(path, body) {
   return { ok: r.ok, status: r.status, data };
 }
 async function fn(body, extra) {
+  const owner = session;
   const r = await fetch(FN, { method: "POST", headers: Object.assign({ "content-type": "application/json", apikey: ANON, authorization: "Bearer " + session.access_token }, extra || {}), body: JSON.stringify(body) });
   let data = null; try { data = await r.json(); } catch (e) {}
-  if (r.status === 401) signOut();
+  if (r.status === 401 && owner === session) signOut();
   return { ok: r.ok, status: r.status, data: data || {} };
 }
-function signOut() { session = null; store.removeItem("seyble_session"); render({}); }
+function signOut() {
+  session = null;
+  pending = null;
+  requests.clear();
+  store.removeItem("seyble_session");
+  render({});
+}
+function controls() {
+  join.disabled = busy || !LIVE || !!state.member;
+  starter.disabled = busy || !LIVE || !!state.starter_owned;
+  portal.disabled = out.disabled = busy;
+  optIn.disabled = busy;
+  winterJoin.disabled = busy || winter.hidden || !optIn.checked;
+}
 function render(st) {
+  state = st;
   const signed = !!session;
   document.body.classList.toggle("signed-in", signed);
   if (who) who.textContent = signed ? "Signed in as " + (session.email || "your Seyble account") : "";
-  const join = $("#ash-join"), starter = $("#ash-starter"), manage = $("#ash-manage"), out = $("#ash-signout");
-  if (out) out.hidden = !signed;
-  if (join) { join.disabled = !LIVE || !!st.member; join.textContent = st.member ? "You're Ashbound" : "Join Ashbound \u00b7 $4.99/mo"; }
-  if (starter) { starter.disabled = !LIVE || !!st.starter_owned; starter.textContent = st.starter_owned ? "Starter pack owned" : "Get the Ember Starter Pack \u00b7 $0.99"; }
-  if (manage) manage.hidden = !(signed && st.has_billing);
+  out.hidden = !signed;
+  join.textContent = st.member ? "You're Ashbound" : "Join Ashbound \u00b7 $4.99/mo";
+  starter.textContent = st.starter_owned ? "Starter pack owned" : "Get the Ember Starter Pack \u00b7 $0.99";
+  portal.hidden = !(signed && st.has_billing);
+  const offer = st.christmas_intro;
+  const seconds = offer?.renewal_at;
+  const date = new Date(seconds * 1000);
+  renewal = LIVE && signed && !st.member && st.ok !== false && offer?.available === true &&
+    Number.isSafeInteger(seconds) && date.getTime() > Date.now() && date.getUTCFullYear() < 10000 ? seconds : null;
+  winter.hidden = renewal === null;
+  optIn.checked = false;
+  say(winterStatus, "");
+  if (renewal) {
+    renewalDate.dateTime = date.toISOString();
+    renewalDate.textContent = date.toLocaleString("en-US", {
+      year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+    });
+  }
+  controls();
   if (st.member && st.cancel_at_period_end && st.current_period_end) say(status, "Your membership ends on " + new Date(st.current_period_end).toLocaleDateString() + ". You keep everything you've earned.");
 }
 async function refresh() {
+  const version = ++statusVersion, owner = session;
   if (!session) { render({}); return; }
-  const r = await fn({ action: "status" });
-  render(r.ok ? r.data : {});
+  const r = await fn({ action: "status" }, { "x-seyble-return": "ashbound" }).catch(() => null);
+  if (version === statusVersion && owner === session) render(r?.ok ? r.data : {});
 }
 function openSignIn(product) {
   pending = product || null;
@@ -74,25 +109,77 @@ async function verify(e) {
   store.setItem("seyble_session", JSON.stringify(session));
   dlg.close ? dlg.close() : dlg.removeAttribute("open");
   await refresh();
-  if (pending) { const p = pending; pending = null; buy(p); }
+  if (pending) {
+    const p = pending;
+    pending = null;
+    // A newly eligible player gets both choices before leaving for Stripe.
+    if (p === "ashbound_monthly" && renewal) optIn.focus();
+    else buy(p);
+  }
 }
-async function buy(product) {
-  if (!LIVE) return;
-  if (!session) return openSignIn(product);
-  say(status, "Opening secure checkout\u2026");
-  const r = await fn({ product_id: product, request_id: crypto.randomUUID() }, { "x-seyble-return": "ashbound" });
-  if (r.ok && /^https:\/\/checkout\.stripe\.com\//.test(r.data.url || "")) { window.location.href = r.data.url; return; }
-  const err = r.data.error || "";
-  if (err === "already_owned") say(status, product === "ashbound_monthly" ? "You're already Ashbound on this account." : "You already own the Ember Starter Pack.", true);
-  else if (err === "sign_in_required") { openSignIn(product); say(status, ""); }
-  else if (err === "profile_required") say(status, "Finish making your character in the game first, then come back.", true);
-  else if (err === "account_frozen") say(status, "Purchases are paused on this account.", true);
-  else say(status, "Checkout isn't available right now. Nothing was charged. Try again in a minute.", true);
+async function buy(product, intro = false) {
+  if (!LIVE || busy) return;
+  if (!session) return openSignIn(intro ? null : product);
+  if (product === "ashbound_monthly" ? state.member : state.starter_owned) return;
+  if (intro && (!renewal || !optIn.checked || winter.hidden)) return;
+  const owner = session;
+  const notice = intro ? winterStatus : status;
+  // Reuse a request after a lost response, never across plans, dates or sign-ins.
+  const key = intro ? "christmas_3m:" + renewal : product;
+  busy = true;
+  controls();
+  let leaving = false;
+  try {
+    if (owner.expires_at * 1000 <= Date.now()) {
+      signOut();
+      return openSignIn(null);
+    }
+    if (intro && renewal * 1000 <= Date.now()) {
+      await refresh();
+      return say(winter.hidden ? status : winterStatus, "Please check the current offer before continuing.", true);
+    }
+    if (!requests.has(key)) requests.set(key, crypto.randomUUID());
+    const body = { product_id: product, request_id: requests.get(key) };
+    if (intro) Object.assign(body, { offer: "christmas_3m", renewal_opt_in: true, renewal_at: renewal });
+    say(notice, "Opening secure checkout\u2026");
+    const r = await fn(body, { "x-seyble-return": "ashbound" });
+    if (session !== owner) {
+      if (!session) openSignIn(null);
+      return;
+    }
+    if (r.ok && /^https:\/\/checkout\.stripe\.com\//.test(r.data.url || "")) {
+      window.location.href = r.data.url;
+      leaving = true;
+      return;
+    }
+    const err = r.data.error || "";
+    if (err === "offer_changed" || err === "offer_unavailable") {
+      requests.delete(key);
+      await refresh();
+      say(winter.hidden ? status : winterStatus, winter.hidden ? "The Christmas offer is no longer available." : "The offer changed. Check your renewal date before you agree again.", true);
+    } else if (err === "already_owned") say(notice, product === "ashbound_monthly" ? "You're already Ashbound on this account." : "You already own the Ember Starter Pack.", true);
+    else if (err === "sign_in_required") { signOut(); openSignIn(null); }
+    else if (err === "profile_required") say(notice, "Finish making your character in the game first, then come back.", true);
+    else if (err === "account_frozen") say(notice, "Purchases are paused on this account.", true);
+    else say(notice, "Checkout isn't available right now. Try again in a minute.", true);
+  } catch {
+    say(notice, "Couldn't reach checkout. Check your connection and try again.", true);
+  } finally {
+    busy = leaving;
+    controls();
+  }
 }
 async function manage() {
-  const r = await fn({ action: "portal" });
-  if (r.ok && /^https:\/\/billing\.stripe\.com\//.test(r.data.url || "")) window.location.href = r.data.url;
-  else say(status, "Couldn't open billing right now. Try again in a minute.", true);
+  if (busy || !session) return;
+  busy = true;
+  controls();
+  const r = await fn({ action: "portal" }).catch(() => null);
+  if (r?.ok && /^https:\/\/billing\.stripe\.com\//.test(r.data.url || "")) window.location.href = r.data.url;
+  else {
+    busy = false;
+    controls();
+    say(status, "Couldn't open billing right now. Try again in a minute.", true);
+  }
 }
 // Success page: the reveal + sound play from the player's click (browsers block autoplay sound).
 function success(requestId) {
@@ -116,10 +203,20 @@ function success(requestId) {
   };
   poll();
 }
-$("#ash-join") && $("#ash-join").addEventListener("click", () => buy("ashbound_monthly"));
-$("#ash-starter") && $("#ash-starter").addEventListener("click", () => buy("ember_starter_pack"));
-$("#ash-manage") && $("#ash-manage").addEventListener("click", manage);
-$("#ash-signout") && $("#ash-signout").addEventListener("click", signOut);
+join.addEventListener("click", () => buy("ashbound_monthly"));
+starter.addEventListener("click", () => buy("ember_starter_pack"));
+portal.addEventListener("click", manage);
+out.addEventListener("click", signOut);
+optIn.addEventListener("change", controls);
+winter.addEventListener("submit", e => { e.preventDefault(); buy("ashbound_monthly", true); });
+window.addEventListener("pageshow", e => {
+  if (e.persisted) {
+    busy = false;
+    say(status, "");
+    render({});
+    refresh();
+  }
+});
 $("#ash-signin-link") && $("#ash-signin-link").addEventListener("click", () => openSignIn(null));
 $("#ash-form-email").addEventListener("submit", sendCode);
 $("#ash-form-code").addEventListener("submit", verify);
