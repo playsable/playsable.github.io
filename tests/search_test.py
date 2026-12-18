@@ -99,7 +99,7 @@ def check():
                 continue
             target = SITE + parts.path
             if target not in pages:
-                if parts.path.lstrip("/") not in files and parts.path not in ("/affiliates/", "/refund-policy/"):
+                if parts.path.lstrip("/") not in files and parts.path not in ("/creators/", "/refund-policy/"):
                     errors.add(f"Broken link to {parts.path} from {url}")
                 continue
             if parts.fragment and unquote(parts.fragment) not in pages[target].ids:
