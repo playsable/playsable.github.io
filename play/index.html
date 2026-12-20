@@ -13,9 +13,9 @@
 		<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://pagead2.googlesyndication.com https://*.stripe.com https://*.link.com; frame-src https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.stripe.com https://*.link.com; connect-src 'self' https: wss: blob: http://localhost:* http://127.0.0.1:* ws:">
 		<title>Seyble</title>
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"index.21af22cc3aa6.pck":29295772,"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.21af22cc3aa6.pck"};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"index.0592a56d80b0.pck":29358848,"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.0592a56d80b0.pck"};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {"schema":1,"gameRevision":"21af22cc3aa6","mainPack":"index.21af22cc3aa6.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.21af22cc3aa6.pck":{"bytes":29295772,"sha256":"4362eb178af1e0d200136e9b94518314110b6f512f16ec2df651b96b4d0eed37","kind":"game"}}};
+const SEYBLE_BOOT = {"schema":1,"gameRevision":"0592a56d80b0","mainPack":"index.0592a56d80b0.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.0592a56d80b0.pck":{"bytes":29358848,"sha256":"c1893032c0f5282d8057023e55db6b5b2a86931b942fc4aedb581d4aeb2638b8","kind":"game"}}};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -210,7 +210,7 @@ const startupAssets = (() => {
 		<style>
 @font-face {
 	font-family: 'SeybleTitle';
-	src: url('index.21af22cc3aa6.title.ttf') format('truetype');
+	src: url('index.0592a56d80b0.title.ttf') format('truetype');
 	font-display: swap;
 }
 
@@ -238,6 +238,16 @@ body {
 
 #canvas:focus {
 	outline: none;
+}
+
+/* Godot places its invisible keyboard inputs immediately before the canvas.
+   Keep Safari from zooming a small field or panning to a full-canvas caret. */
+body > input, body > textarea {
+	font-size: 16px;
+	position: fixed !important;
+	inset: 0 auto auto 0 !important;
+	width: 1px !important;
+	height: 1px !important;
 }
 
 /* seyble-menu-banner:start */
@@ -399,6 +409,31 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 #seyble-mobile-account button:disabled { opacity: .58; }
 #seyble-mobile-account :focus-visible { outline: 2px solid #e5c887; outline-offset: 1px; }
 #seyble-mobile-account [role=status] { color: #aed9df; }
+#seyble-mobile-account [data-email-note] { font-size: .93rem; color: #dad1c3; }
+#seyble-mobile-account [data-news]:not([hidden]) { display: flex; align-items: center; gap: .7rem; min-height: 44px; cursor: pointer; color: #f1d5a0; }
+#seyble-mobile-account label[data-news] input[type=checkbox] {
+	width: 21px; height: 21px; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: #f1c57d;
+}
+#seyble-mobile-account.homecoming {
+	background: transparent; border: 0; color: #fff0d8;
+	font-family: SeybleTitle, Georgia, serif;
+}
+#seyble-mobile-account.homecoming::backdrop {
+	background: linear-gradient(to bottom, #0e0b19b0, #100d1bef 29%, #0a0913f7);
+}
+#seyble-mobile-account.homecoming form::before {
+	display: block; content: "✧   L U M E N   ✧"; color: #efbd72;
+	letter-spacing: .18em; text-align: center; margin-bottom: .65rem;
+}
+#seyble-mobile-account.homecoming h1 { text-align:center; color:#ffefd5; }
+#seyble-mobile-account.homecoming input {
+	border: 0; border-bottom: 1px solid #ac885c; background: #28203393;
+}
+#seyble-mobile-account.homecoming button[type=button] { background:transparent; border:0; color:#efd3aa; }
+#seyble-mobile-account.homecoming button[type=submit] {
+	background: linear-gradient(90deg,#8f6641,#ffd991 42%,#ffd991 58%,#8f6641);
+	color: #1c1020; clip-path: polygon(0 50%,5% 0,95% 0,100% 50%,95% 100%,5% 100%);
+}
 
 #status {
 	position: absolute;
@@ -599,7 +634,7 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script src="index.21af22cc3aa6.voice.js"></script>
+<script src="index.0592a56d80b0.voice.js"></script>
 			<script src="/js/funnel.js"></script>
 			<script>if (funnelStartMs !== null) window.seyFunnel?.event('download_start', funnelLoadProps(funnelStartMs, 0, null));</script><!-- funnel-only -->
 			<script>window.SABLE_SERVER="wss://51-81-86-210.sslip.io/ws";</script>
@@ -760,7 +795,9 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 				<h1 id="seyble-account-title" tabindex="-1" autofocus></h1>
 				<p data-account-reason></p>
 				<label><span></span><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="17"></label>
-				<label><span></span><input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></label>
+				<label><span></span><input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="seyble-email-note"></label>
+				<div id="seyble-email-note" data-email-note hidden></div>
+				<label data-news hidden><input name="news" type="checkbox" autocomplete="off"><span></span></label>
 				<label><span></span><input name="phone" type="tel" autocomplete="tel" maxlength="16"></label>
 				<label><span></span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
 				<label><span></span><input name="birth_year" type="text" inputmode="numeric" autocomplete="off" maxlength="4"></label>
@@ -887,6 +924,9 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 	const dialog = document.getElementById('seyble-mobile-account');
 	const form = dialog.querySelector('form');
 	const buttons = form.querySelectorAll('[data-action]');
+	const news = form.elements.namedItem('news');
+	const note = form.querySelector('[data-email-note]');
+	form.elements.namedItem('email').addEventListener('input', () => { news.checked = false; });
 	let handleAction = null;
 	let phase = '';
 	function fitKeyboard() {
@@ -904,7 +944,7 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 		if (!handleAction || !dialog.open) return;
 		const values = {};
 		for (const input of form.querySelectorAll('input')) {
-			if (!input.parentElement.hidden) values[input.name] = input.value;
+			if (!input.parentElement.hidden) values[input.name] = input === news ? news.checked : input.value;
 		}
 		handleAction(action, JSON.stringify(values));
 	}
@@ -922,13 +962,21 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 		},
 		present(payload, callback) {
 			const state = JSON.parse(payload);
+			dialog.classList.toggle('homecoming', state.homecoming === true);
 			handleAction = callback;
 			form.querySelector('h1').textContent = state.heading;
 			form.querySelector('[data-account-reason]').textContent = state.reason;
 			const message = form.querySelector('[role=status]');
 			message.textContent = state.message;
 			message.hidden = !state.message;
+			const showNews = !!state.fields.email && !!state.newsLabel;
+			note.hidden = news.parentElement.hidden = !showNews;
+			note.textContent = state.emailNote || '';
+			news.parentElement.querySelector('span').textContent = state.newsLabel || '';
+			news.disabled = !showNews || state.busy;
+			news.checked = showNews && state.newsChecked === true;
 			for (const input of form.querySelectorAll('input')) {
+				if (input === news) continue;
 				const field = state.fields[input.name];
 				const label = input.parentElement;
 				label.hidden = !field;
@@ -1121,6 +1169,48 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 		reset
 	};
 	window.addEventListener('pagehide', () => window.SeybleHostedCheckout.reset());
+})();
+		</script>
+		<script id="seyble-touch-keyboard">
+(() => {
+	const canvas = document.getElementById('canvas');
+	const viewport = window.visualViewport;
+	let keyboard = null;
+	let releaseTimer;
+	function release(dismissed) {
+		if (!keyboard) return;
+		clearTimeout(releaseTimer);
+		canvas.style.height = keyboard.previous;
+		keyboard = null;
+		if (dismissed) window.dispatchEvent(new Event('seyble-keyboard-closed'));
+	}
+	// Preserve the pre-keyboard aspect ratio used by the portrait camera.
+	document.addEventListener('focusin', event => {
+		if (!event.target.matches('body > input, body > textarea') || !navigator.maxTouchPoints) return;
+		clearTimeout(releaseTimer);
+		if (!keyboard) {
+			keyboard = {width: innerWidth, height: viewport?.height || innerHeight,
+				previous: canvas.style.height, reduced: false};
+			canvas.style.height = canvas.clientHeight + 'px';
+		}
+		keyboard.field = event.target;
+	});
+	document.addEventListener('focusout', event => {
+		if (keyboard?.field !== event.target) return;
+		// Allow a focus transfer or the keyboard closing animation to finish.
+		releaseTimer = setTimeout(() => release(false), 400);
+	});
+	function resized() {
+		if (!keyboard) return;
+		if (Math.abs(innerWidth - keyboard.width) > 32) return release(false);
+		const drop = keyboard.height - (viewport?.height || innerHeight);
+		if (drop > 100) keyboard.reduced = true;
+		// Android Back can hide the keyboard without blurring the input.
+		if (keyboard.reduced && drop < 48) release(true);
+	}
+	viewport?.addEventListener('resize', resized);
+	window.addEventListener('resize', resized);
+	window.addEventListener('orientationchange', () => release(false));
 })();
 		</script>
 		<script id="seyble-graphics">
@@ -1589,7 +1679,7 @@ function startGameWithCachedPack(config) {
 		</script>
 	
 		<script>
-const SABLE_BUILD = "21af22cc3aa6";
+const SABLE_BUILD = "0592a56d80b0";
 (function () {
 	// Recovery for stale/broken loads. Each recovery reload happens at most once per tab session.
 	function bust(sha, why) {
