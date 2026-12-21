@@ -13,9 +13,9 @@
 		<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://pagead2.googlesyndication.com https://*.stripe.com https://*.link.com; frame-src https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.stripe.com https://*.link.com; connect-src 'self' https: wss: blob: http://localhost:* http://127.0.0.1:* ws:">
 		<title>Seyble</title>
 		<script id="seyble-boot-assets">
-const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"index.b514c3323c87.pck":7216028,"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.b514c3323c87.pck"};
+const GODOT_CONFIG = {"args":["--audio-output-latency","190"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","experimentalVK":false,"fileSizes":{"index.f0e15f6ae12c.pck":7217116,"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":28744693},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.f0e15f6ae12c.pck"};
 // The release script stamps the pack filename. Direct exports can have a custom name.
-const SEYBLE_BOOT = {"schema":1,"gameRevision":"b514c3323c87","mainPack":"index.b514c3323c87.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.b514c3323c87.pck":{"bytes":7216028,"sha256":"aa851bb4a64ceb2c2bf7e4f9339cdbd54423be402349970284ab97eec1fdab22","kind":"game"}},"worldPack":{"bytes":22627336,"sha256":"5fa32763277b8ce101a2834aec2924983735f7a57c8575d445891ac4a5c369f7","kind":"game","name":"index.b514c3323c87.world.pck"}};
+const SEYBLE_BOOT = {"schema":1,"gameRevision":"f0e15f6ae12c","mainPack":"index.f0e15f6ae12c.pck","runtime":"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1","assets":{"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js":{"bytes":2973,"sha256":"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.worklet.js":{"bytes":7298,"sha256":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.js":{"bytes":103392,"sha256":"5e58a03885747c3f5dc14b407a3f52edb99814a67c96ded60365743bfa279f02","kind":"engine"},"engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.wasm":{"bytes":28744693,"sha256":"4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd","kind":"engine"},"index.f0e15f6ae12c.pck":{"bytes":7217116,"sha256":"19009caee1895f97706ba6f980aa4327e70e984ebaf2f7b93dc9ed6000e4f817","kind":"game"}},"worldPack":{"bytes":22627864,"sha256":"bdb916441e086fc502e4d199530ef2d21ff8ac08c3c67db98de21f50001b1824","kind":"game","name":"index.f0e15f6ae12c.world.pck"}};
 if (!(SEYBLE_BOOT.mainPack in GODOT_CONFIG.fileSizes)) {
 	SEYBLE_BOOT.mainPack = GODOT_CONFIG.executable + '.pck';
 }
@@ -24,6 +24,13 @@ loaderPreload.rel = 'preload';
 loaderPreload.as = 'script';
 loaderPreload.href = GODOT_CONFIG.executable + '.js';
 document.head.appendChild(loaderPreload);
+// The analytics script must not be the first request made after the engine downloads.
+const funnelPreload = document.createElement('link');
+funnelPreload.rel = 'preload';
+funnelPreload.as = 'script';
+funnelPreload.href = '/js/funnel.js';
+funnelPreload.fetchPriority = 'low';
+document.head.appendChild(funnelPreload);
 // Migrate existing players once, outside the startup download path.
 if (window.isSecureContext && 'caches' in window) {
     caches.has('sable-play-game-packs-v1').then(async present => {
@@ -202,6 +209,32 @@ const startupAssets = (() => {
 	};
 })();
 
+// Warm only the public heartbeat. No guest, ticket or socket until Godot
+// has checked the local saves and confirmed this is the official world.
+let earlyWorldResponse;
+if (SEYBLE_BOOT.worldPack && location.origin === 'https://seyble.com' &&
+		location.pathname.startsWith('/play/') && self === top && typeof fetch === 'function') {
+	const query = new URLSearchParams(location.search);
+	let returning = false;
+	try { returning = localStorage.getItem('seyble-world-loaded') === '1'; } catch (_) {}
+	if (returning && !navigator.connection?.saveData && window.AbortSignal?.timeout) {
+		// Overlap the returning player's world transfer with engine startup.
+		// Do not mount bytes or allocate a second copy before the engine is ready.
+		earlyWorldResponse = fetch(SEYBLE_BOOT.worldPack.name, {
+			cache:'force-cache', redirect:'error', priority:'low', signal:AbortSignal.timeout(90000)
+		}).catch(() => null);
+	} else if (!['ref','invite','connect','server','probe','solo','creative','netlog'].some(k => query.has(k))) {
+		const began = performance.now();
+		fetch('https://51-81-86-210.sslip.io/status?t=' + Date.now(), {
+			cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
+		}).then(r => r.ok ? r.json() : null).then(data => {
+			if (data?.online && data.private_homes && Number.isFinite(data.updated)) {
+				window.seybleEarlyStatus = () => performance.now()-began < 12000 &&
+					Math.abs(Date.now()/1000-data.updated) < 25 ? JSON.stringify(data) : '';
+			}
+		}).catch(() => {});
+	}
+}
 		</script>
 		<!-- Seyble web shell (export preset html/custom_html_shell). No Godot branding: dark starry
 		     loader with the Gloamwood title art, a thin progress bar and a percentage. Keeps the
@@ -210,7 +243,7 @@ const startupAssets = (() => {
 		<style>
 @font-face {
 	font-family: 'SeybleTitle';
-	src: url('index.b514c3323c87.title.ttf') format('truetype');
+	src: url('index.f0e15f6ae12c.title.ttf') format('truetype');
 	font-display: swap;
 }
 
@@ -634,7 +667,7 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script src="index.b514c3323c87.voice.js"></script>
+<script src="index.f0e15f6ae12c.voice.js"></script>
 			<script src="/js/funnel.js"></script>
 			<script>if (funnelStartMs !== null) window.seyFunnel?.event('download_start', funnelLoadProps(funnelStartMs, 0, null));</script><!-- funnel-only -->
 			<script>window.SABLE_SERVER="wss://51-81-86-210.sslip.io/ws";</script>
@@ -1477,7 +1510,9 @@ const engine = new Engine(GODOT_CONFIG);
 if (SEYBLE_BOOT.worldPack) {
 	const meta = SEYBLE_BOOT.worldPack;
 	async function getWorld(attempt) {
-		const response = await fetch(meta.name, {
+		const prefetched = earlyWorldResponse;
+		earlyWorldResponse = null;
+		const response = (await prefetched) || await fetch(meta.name, {
 			cache: attempt ? 'reload' : 'force-cache', redirect: 'error',
 			signal: AbortSignal.timeout(90000)
 		});
@@ -1488,6 +1523,7 @@ if (SEYBLE_BOOT.worldPack) {
 		if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== meta.sha256)
 			throw new Error('Wrong world revision');
 		engine.copyToFS('/tmp/seyble-world.pck', bytes);
+		try { localStorage.setItem('seyble-world-loaded','1'); } catch (_) {}
 	}
 	window.seybleWorldPack = {
 		state: 'idle',
@@ -1732,7 +1768,7 @@ function startGameWithCachedPack(config) {
 		</script>
 	
 		<script>
-const SABLE_BUILD = "b514c3323c87";
+const SABLE_BUILD = "f0e15f6ae12c";
 (function () {
 	// Recovery for stale/broken loads. Each recovery reload happens at most once per tab session.
 	function bust(sha, why) {
