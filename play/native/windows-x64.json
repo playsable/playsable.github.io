@@ -1,9 +1,9 @@
 {
   "format": 1,
   "version": "v0.9.2",
-  "full": "b514c3323c87346339f15efabaf21bfab9cb044f",
-  "built": "2026-12-21T10:32:51Z",
+  "full": "da4d4b4209cf35fc32a6bb8d0968dc38a2411a9b",
+  "built": "2026-12-22T00:16:30Z",
   "engine_sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-  "pack_bytes": 74135952,
-  "pack_sha256": "8edfbb42e4ab0cd5b6da2bf5056b72e3623216e0566c3a2a6ab70a0dbd0e54d8"
+  "pack_bytes": 74160680,
+  "pack_sha256": "c7daa06be3fe547477fde0b63861c9319bd1f4a314d62ac29a1b0fbf9af595c3"
 }

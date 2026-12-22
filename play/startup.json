@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gameRevision": "f0e15f6ae12c",
-  "mainPack": "index.f0e15f6ae12c.pck",
+  "gameRevision": "da4d4b4209cf",
+  "mainPack": "index.da4d4b4209cf.pck",
   "runtime": "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1",
   "assets": {
     "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js": {
@@ -24,16 +24,16 @@
       "sha256": "4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd",
       "kind": "engine"
     },
-    "index.f0e15f6ae12c.pck": {
-      "bytes": 7217116,
-      "sha256": "19009caee1895f97706ba6f980aa4327e70e984ebaf2f7b93dc9ed6000e4f817",
+    "index.da4d4b4209cf.pck": {
+      "bytes": 7238660,
+      "sha256": "458d592cada5b6b0e4ebefe6b6231f86ed9fd66ef00e140a0ee918d78181f7aa",
       "kind": "game"
     }
   },
   "worldPack": {
-    "bytes": 22627864,
-    "sha256": "bdb916441e086fc502e4d199530ef2d21ff8ac08c3c67db98de21f50001b1824",
+    "bytes": 22629432,
+    "sha256": "c7c3b371413a7e0a6a68bfa95ec125d5a2ee217381fc71196b4cca285c64dc64",
     "kind": "game",
-    "name": "index.f0e15f6ae12c.world.pck"
+    "name": "index.da4d4b4209cf.world.pck"
   }
 }
