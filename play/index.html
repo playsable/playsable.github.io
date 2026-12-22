@@ -1372,6 +1372,7 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 	}
 
 	window.SeybleGraphics = {
+		mobile,
 		isXbox,
 		safeMode,
 		get contextLost() { return contextLost; },
@@ -1468,6 +1469,71 @@ const canvas = document.getElementById('canvas');
 // The WebGL export reads SCISSOR_TEST before the final blit. Chrome can block
 // the main thread until the GPU catches up to answer this boolean. This canvas
 // belongs to Godot, so remember its own enable/disable calls on this context.
+
+// Sample WebGL frame activity only after Godot presents the world.
+function monitorWorld(gl) {
+	if (!window.seyFunnel || window.seyFunnel.off || !window.SeybleGraphics) return;
+	const graphics = window.SeybleGraphics;
+	const device_kind = graphics.isXbox ? 'xbox' : graphics.mobile ? 'mobile' : 'desktop';
+	const status = new URL('/status', window.SABLE_SERVER);
+	status.protocol = 'https:';
+	const options = {credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'};
+	let rendered = false, started = null, last = null, frames = 0, gaps = 0, epoch = 0;
+	for (const key of ['clear','clearBufferfv']) {
+		const original = gl[key];
+		if (typeof original !== 'function') continue;
+		gl[key] = function(...args) {
+			rendered = true;
+			return original.apply(this, args);
+		};
+	}
+	async function report(frame_rate, slow_frames, generation) {
+		const controller = new AbortController();
+		const timer = setTimeout(() => controller.abort(), 5000);
+		let http_ms = null;
+		try {
+			const before = performance.now();
+			const response = await fetch(status, {...options,signal:controller.signal});
+			if (response.ok) http_ms = Math.round(performance.now()-before);
+		} catch {} finally { clearTimeout(timer); }
+		if (generation !== epoch || document.hidden || gameGL !== gl || graphics.contextLost) return;
+		await fetch('https://cbabwpvvwerumifvbema.supabase.co/rest/v1/rpc/seyble_render_sample?apikey=sb_publishable_m7B1dfuXOznfW40swEe-xg_Q6Zqc643', {...options, method:'POST',
+			headers:{'Content-Type':'application/json'},
+			body:JSON.stringify({device_kind, frame_rate, slow_frames, http_ms})});
+	}
+	function reset() {
+		started = last = null;
+		rendered = false;
+		frames = gaps = 0;
+		epoch++;
+	}
+	document.addEventListener('visibilitychange', reset);
+	function tick(now) {
+		if (gameGL !== gl) {
+			document.removeEventListener('visibilitychange', reset);
+			return;
+		}
+		requestAnimationFrame(tick);
+		if (document.hidden || graphics.contextLost) { reset(); return; }
+		if (!rendered) return;
+		rendered = false;
+		if (started === null) {
+			if (!performance.getEntriesByName('seyble-world-presented','mark').length) return;
+			started = last = now;
+			return;
+		}
+		if (now-last > 100) gaps++;
+		last = now;
+		frames++;
+		if (now-started >= 15000) {
+			report(Math.round(frames*1000/(now-started)), gaps, epoch).catch(()=>{});
+			started = now;
+			frames = gaps = 0;
+		}
+	}
+	requestAnimationFrame(tick);
+}
+
 const getCanvasContext = canvas.getContext;
 let gameGL = null;
 let gameGLRequested = false;
@@ -1476,6 +1542,7 @@ canvas.getContext = function (kind, ...options) {
 	const gl = getCanvasContext.call(this, kind, ...options);
 	if (kind !== 'webgl2' || !gl || gl === gameGL) return gl;
 	gameGL = gl;
+	try { monitorWorld(gl); } catch {}
 	let scissorEnabled;
 	const getParameter = gl.getParameter;
 	const enable = gl.enable;
