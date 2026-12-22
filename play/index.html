@@ -1273,10 +1273,12 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 		}
 	}
 
-	// Bound console GPU allocations without changing CSS size, aspect or input coordinates.
-	// Other devices keep their native backing resolution.
-	const maxEdge = safeMode ? 1280 : 1920;
-	const maxPixels = safeMode ? 1280 * 720 : 1920 * 1080;
+	// Limit the backing buffer only. CSS and touch coordinates stay in viewport units.
+	const mobile = !isXbox && (navigator.userAgentData?.mobile === true ||
+		/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+		(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+	const maxEdge = mobile || safeMode ? 1280 : 1920;
+	const maxPixels = mobile || safeMode ? 1280 * 720 : 1920 * 1080;
 	let resizeTimer = 0;
 	let densityWatch;
 	let contextLost = false;
@@ -1288,7 +1290,7 @@ body:not(.seyble-ad-layout) #seyble-ad-choices { bottom: max(64px, 6vh); }
 		const density = window.devicePixelRatio || 1;
 		let pixelWidth = Math.max(1, Math.round(width * density));
 		let pixelHeight = Math.max(1, Math.round(height * density));
-		if (isXbox && (pixelWidth > maxEdge || pixelHeight > maxEdge || pixelWidth * pixelHeight > maxPixels)) {
+		if ((mobile || isXbox) && (pixelWidth > maxEdge || pixelHeight > maxEdge || pixelWidth * pixelHeight > maxPixels)) {
 			const scale = Math.min(maxEdge / Math.max(width, height), Math.sqrt(maxPixels / (width * height)));
 			pixelWidth = Math.max(1, Math.floor(width * scale));
 			pixelHeight = Math.max(1, Math.floor(height * scale));
