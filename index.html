@@ -17,10 +17,10 @@
   <meta property="og:title" content="Seyble | Free Pixel Art MMORPG in Your Browser">
   <meta property="og:description" content="Seyble is a pixel-art dark-fantasy MMORPG in open beta, currently free to play. Cosmetics only, no paid advantage. Play in your browser, or on Windows and Mac.">
   <meta property="og:url" content="https://seyble.com/">
-  <meta property="og:image" content="https://seyble.com/assets/ob/seyble-moonbridge.jpg">
+  <meta property="og:image" content="https://seyble.com/assets/home-095-78ffe775/mirrorwell-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Seyble. A silver-haired mage follows Lumen across a moonlit bridge toward Cinderwatch.">
+  <meta property="og:image:alt" content="Seyble gameplay: a silver-haired mage and Lumen beside the glowing Mirrorwell at sunset.">
   <meta property="og:video" content="https://seyble.com/assets/trailer/seyble-trailer.mp4">
   <meta property="og:video:type" content="video/mp4">
   <meta property="og:video:width" content="1920">
@@ -29,15 +29,16 @@
   <meta name="twitter:site" content="@playseyble">
   <meta name="twitter:title" content="Seyble | Free Pixel Art MMORPG in Your Browser">
   <meta name="twitter:description" content="Seyble is a pixel-art dark-fantasy MMORPG in open beta, currently free to play. Cosmetics only, no paid advantage. Play in your browser, or on Windows and Mac.">
-  <meta name="twitter:image" content="https://seyble.com/assets/ob/seyble-moonbridge.jpg">
-  <meta name="twitter:image:alt" content="Seyble. A silver-haired mage follows Lumen across a moonlit bridge toward Cinderwatch.">
+  <meta name="twitter:image" content="https://seyble.com/assets/home-095-78ffe775/mirrorwell-share.jpg">
+  <meta name="twitter:image:alt" content="Seyble gameplay: a silver-haired mage and Lumen beside the glowing Mirrorwell at sunset.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/ob/hero-cinderwatch-lumen.webp" imagesrcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" imagesizes="(max-width: 760px) 164vw, 100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/home-095-78ffe775/mirrorwell-hero-1280.webp" imagesrcset="/assets/home-095-78ffe775/mirrorwell-hero-640.webp 640w, /assets/home-095-78ffe775/mirrorwell-hero-1280.webp 1280w" imagesizes="(max-width: 760px) 164vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=9">
   <link rel="stylesheet" href="/css/home.css?v=8">
+  <style>.hero-live-photo::before,.hero-live-photo::after{display:none}</style>
   <link rel="stylesheet" href="/css/overlook.css?v=3">
   <link rel="stylesheet" href="/css/ashbound-home.css?v=2">
   <script type="application/ld+json">
@@ -84,7 +85,7 @@
         "name": "Seyble",
         "url": "https://seyble.com/",
         "description": "A top-down pixel-art dark-fantasy MMORPG in open beta. Free to play, cosmetics only, no pay to win. Play in the browser or with the Windows and Mac launcher.",
-        "image": "https://seyble.com/assets/ob/seyble-moonbridge.jpg",
+        "image": "https://seyble.com/assets/home-095-78ffe775/mirrorwell-share.jpg",
         "genre": [
           "MMORPG",
           "Role-playing game",
@@ -236,12 +237,11 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title" id="trailer">
-      <div class="hero-media" aria-hidden="true">
+      <div class="hero-media hero-live-photo" aria-hidden="true">
         <picture>
-          <source srcset="/assets/ob/hero-cinderwatch-lumen-1152.webp 1152w, /assets/ob/hero-cinderwatch-lumen.webp 1672w" sizes="(max-width: 760px) 164vw, 100vw">
-          <img class="hero-poster" src="/assets/ob/hero-poster-1920.webp" srcset="/assets/ob/hero-poster-640.webp 640w, /assets/ob/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+          <source srcset="/assets/home-095-78ffe775/mirrorwell-hero-640.webp 640w, /assets/home-095-78ffe775/mirrorwell-hero-1280.webp 1280w" sizes="(max-width: 760px) 164vw, 100vw">
+          <img class="hero-poster" src="/assets/home-095-78ffe775/mirrorwell-hero-1280.webp" srcset="/assets/home-095-78ffe775/mirrorwell-hero-640.webp 640w, /assets/home-095-78ffe775/mirrorwell-hero-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
         </picture>
-        <video class="hero-loop" muted loop playsinline preload="none" width="1280" height="720" data-src="/assets/ob/hero-waking-0819.mp4" tabindex="-1"></video>
       </div>
       <div class="hero-inner">
         <div class="hero-copy">
@@ -261,8 +261,7 @@
       </div>
       <a class="explore-link" href="#world" aria-label="Explore the world"><span></span></a>
       <div class="hero-foot">
-        <p class="hero-credit">Real in-game footage</p>
-        <button class="loop-toggle" type="button" data-loop-toggle aria-pressed="false" hidden>Pause background video</button>
+        <p class="hero-credit">Real in-game screenshot</p>
       </div>
     </section>
 
@@ -302,8 +301,8 @@
 
       <article class="feature feature-flip reveal" id="combat">
         <figure class="feature-media">
-          <img src="/assets/d664f8a8d736-wards/mirror-ward-512.webp" srcset="/assets/d664f8a8d736-wards/mirror-ward-512.webp 512w, /assets/d664f8a8d736-wards/mirror-ward-1024.webp 1024w" sizes="(min-width: 1240px) 720px, (min-width: 761px) 56vw, calc(100vw - 40px)" width="1024" height="576" loading="lazy" decoding="async" alt="A violet Mirror Ward sends a bolt back across the grass at its caster.">
-          <img class="feature-inset" src="/assets/d664f8a8d736-wards/stillwater-ward-360.webp" srcset="/assets/d664f8a8d736-wards/stillwater-ward-360.webp 360w, /assets/d664f8a8d736-wards/stillwater-ward-720.webp 720w" sizes="(min-width: 761px) 180px, 140px" width="360" height="203" loading="lazy" decoding="async" alt="A teal Stillwater Ward absorbs the incoming spell.">
+          <img src="/assets/home-095-78ffe775/mirror-ward-512.webp" srcset="/assets/home-095-78ffe775/mirror-ward-512.webp 512w, /assets/home-095-78ffe775/mirror-ward-1024.webp 1024w" sizes="(min-width: 1240px) 720px, (min-width: 761px) 56vw, calc(100vw - 40px)" width="1024" height="576" loading="lazy" decoding="async" alt="A mage raises a violet crystalline Mirror Ward in Moonleaf Ruin.">
+          <img class="feature-inset" src="/assets/home-095-78ffe775/stillwater-ward-360.webp" srcset="/assets/home-095-78ffe775/stillwater-ward-360.webp 360w, /assets/home-095-78ffe775/stillwater-ward-640.webp 640w" sizes="(min-width: 761px) 180px, 140px" width="360" height="203" loading="lazy" decoding="async" alt="A mage raises a teal Stillwater Ward in Moonleaf Ruin.">
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>02</span> Combat</p>
@@ -317,7 +316,7 @@
       <article class="feature reveal" id="horses">
         <figure class="feature-media">
           <img src="/assets/d664f8a8d736-site/falls-sunset-960.webp" srcset="/assets/d664f8a8d736-site/falls-sunset-640.webp 640w, /assets/d664f8a8d736-site/falls-sunset-960.webp 960w" sizes="(min-width: 761px) 54vw, calc(100vw - 40px)" width="960" height="540" loading="lazy" decoding="async" alt="A mage on horseback at sunset near Cinderwatch Falls.">
-          <img class="feature-inset" src="/assets/v061-site/east-road-960.webp" srcset="/assets/v061-site/east-road-640.webp 640w, /assets/v061-site/east-road-960.webp 960w" sizes="(min-width: 761px) 180px, 140px" width="960" height="540" loading="lazy" decoding="async" alt="The player and Lumen at Cinderwatch&rsquo;s east gate beside the signs for the keep and bridge.">
+          <img class="feature-inset" src="/assets/home-095-78ffe775/east-road-960.webp" srcset="/assets/home-095-78ffe775/east-road-640.webp 640w, /assets/home-095-78ffe775/east-road-960.webp 960w" sizes="(min-width: 761px) 180px, 140px" width="960" height="540" loading="lazy" decoding="async" alt="The player and Lumen at Cinderwatch&rsquo;s east gate beside the signs for the keep and bridge.">
         </figure>
         <div class="feature-copy">
           <p class="feature-num"><span>03</span> Horses</p>
@@ -379,16 +378,16 @@
         </div>
       </header>
       <ul class="region-strip" id="region-strip" role="list">
-        <li><a class="shot" href="/assets/ob/regions/cinderwatch-1280.webp"><img src="/assets/ob/regions/cinderwatch-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Cinderwatch's market square and stone well at dusk."></a><span>Cinderwatch</span></li>
-        <li><a class="shot" href="/assets/ob/regions/lantern-cape-1280.webp"><img src="/assets/ob/regions/lantern-cape-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A tall sailing ship moored at the Lantern Cape pier beneath the lighthouse."></a><span>Lantern Cape</span></li>
-        <li><a class="shot" href="/assets/ob/regions/marsh-1280.webp"><img src="/assets/ob/regions/marsh-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Moonlight on a wooden walkway and a ruined arch in the marsh."></a><span>The marsh</span></li>
-        <li><a class="shot" href="/assets/ob/regions/mine-1280.webp"><img src="/assets/ob/regions/mine-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A lantern and violet crystals light a cavern stairway."></a><span>The mines</span></li>
-        <li><a class="shot" href="/assets/ob/regions/cinder-skerry-1280.webp"><img src="/assets/ob/regions/cinder-skerry-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A sea arch glows against the sunset off Cinder Skerry."></a><span>Cinder Skerry</span></li>
-        <li><a class="shot" href="/assets/ob/regions/waygate-1280.webp"><img src="/assets/ob/regions/waygate-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A lantern-lit stone waygate overgrown with ivy above a misty valley."></a><span>The waygate</span></li>
-        <li><a class="shot" href="/assets/ob/regions/dawn-1280.webp"><img src="/assets/ob/regions/dawn-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A traveler approaches a standing stone between giant trees at dawn."></a><span>Dawn</span></li>
-        <li><a class="shot" href="/assets/ob/regions/storm-1280.webp"><img src="/assets/ob/regions/storm-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Rain beyond the window of a candlelit hall."></a><span>Storm</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/cinderwatch-1280.webp"><img src="/assets/home-095-78ffe775/cinderwatch-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Cinderwatch market street at dusk with lanterns, townsfolk, the player and Lumen."></a><span>Cinderwatch</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/lantern-cape-1280.webp"><img src="/assets/home-095-78ffe775/lantern-cape-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="The mage and Lumen on Lantern Cape’s wooden harbor pier beside a beacon."></a><span>Lantern Cape</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/blackreed-marsh-1280.webp"><img src="/assets/home-095-78ffe775/blackreed-marsh-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="The player crosses lantern-lit wooden walkways over Blackreed Swamp."></a><span>The marsh</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/mines-1280.webp"><img src="/assets/home-095-78ffe775/mines-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Magelight illuminates crystal deposits and mining stairs in a dark cavern."></a><span>The mines</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/cinder-skerry-1280.webp"><img src="/assets/home-095-78ffe775/cinder-skerry-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="The mage arrives at Cinder Skerry on a boardwalk between the ocean and the ash-colored coast."></a><span>Cinder Skerry</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/waystone-1280.webp"><img src="/assets/home-095-78ffe775/waystone-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A mage and Lumen near Cinderwatch’s marked waystone and a campfire."></a><span>The waystone</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/moonleaf-dawn-1280.webp"><img src="/assets/home-095-78ffe775/moonleaf-dawn-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Morning light over Moonleaf Ruin’s weathered stone archways."></a><span>Dawn</span></li>
+        <li><a class="shot" href="/assets/home-095-78ffe775/southbank-1280.webp"><img src="/assets/home-095-78ffe775/southbank-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="The mage and Lumen among the warm-lit homes and workshop streets of Southbank."></a><span>Southbank</span></li>
       </ul>
-      <p class="regions-note section-wrap">Loading-screen and title art from the game.</p>
+      <p class="regions-note section-wrap">Real in-game screenshots from Seyble v0.9.5.</p>
     </section>
 
     <section class="free" id="free" aria-labelledby="free-title">
