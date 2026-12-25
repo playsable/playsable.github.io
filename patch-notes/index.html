@@ -50,6 +50,12 @@
       .nav-wrap { gap: 6px; }
       .wordmark img { width: clamp(60px, 19vw, 74px); }
     }
+    .document .patch-upcoming { margin: 1.4rem 0 2rem; padding: clamp(1rem, 4vw, 1.65rem); border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: .25rem; background: rgba(139, 106, 62, .07); }
+    .document .patch-upcoming h2 { margin-top: .35rem; }
+    .document .patch-upcoming .patch-release span { color: var(--quiet); font-size: .9rem; }
+    .document .patch-upcoming .patch-changes { margin: 1em 0; padding-left: 1.15em; }
+    .document .patch-upcoming .upcoming-disclaimer { font-size: .93rem; color: var(--quiet); }
+    .document .patch-upcoming .upcoming-live { margin-bottom: 0; }
     .document .patch-history-shot { margin: 1.1rem 0 1.5rem; }
     .document .patch-history-shot .shot { border: 1px solid var(--line); border-radius: .25rem; overflow: hidden; }
     .document .patch-history-shot .shot:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
@@ -63,7 +69,7 @@
     {
       "@type": "CollectionPage",
       "@id": "https://seyble.com/patch-notes/#page",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-24",
       "name": "Seyble patch notes",
       "url": "https://seyble.com/patch-notes/",
       "description": "Every Seyble update in one place: new spells, regions, mounts, quests and fixes for the open beta of the pixel-art dark-fantasy MMO.",
@@ -120,6 +126,21 @@
     <div class="doc-wrap">
       <h1>Seyble patch notes</h1>
       <p>New to Seyble? <a href="/guides/play-with-friends/">Start a party</a> or <a href="/wiki/guides/progression/">choose a class in the Skill Sky</a>.</p>
+      <section class="patch-upcoming" id="upcoming" aria-labelledby="upcoming-title">
+        <p class="patch-date patch-release"><strong>IN DEVELOPMENT</strong><span>Preview &middot; Not live yet</span></p>
+        <h2 id="upcoming-title">What I&rsquo;m working on next</h2>
+        <p>The world took your soul. I want the opening of Seyble to make you feel what that means, without making the rest of the game any less yours to explore.</p>
+        <ul class="patch-changes">
+          <li><strong>The Unweaving.</strong> Ancient ruins begin to unravel behind you as you climb toward daylight. Fractured edges fall into an abyss of colorful, flickering arcane threads.</li>
+          <li><strong>Lumen&rsquo;s rescue.</strong> The opening keeps your crawl, then your character rises, stumbles, slows down and braces against the hallway walls. Lumen can restore your strength, but something is still missing.</li>
+          <li><strong>A new cinematic atmosphere.</strong> I&rsquo;m refining the black-screen transition and main-menu loading sequence with the PS1-inspired dither treatment, keeping the distortion deliberate and the world readable.</li>
+          <li><strong>Magic you can feel.</strong> New visual effects for Threadburst, Sunburst, Dawnwell, Hush and Iron Skin, along with a sharper Oathsteel sword trail, are being tested.</li>
+          <li><strong>An easier first visit.</strong> I&rsquo;m polishing the homepage with real gameplay footage and a clearer browser play button, and adding a spoiler-light starter guide to the wiki.</li>
+        </ul>
+        <p class="upcoming-disclaimer">These are work-in-progress previews, not released patch notes. Features may change during testing; there is no announced release date.</p>
+        <p class="upcoming-live"><a href="#soul-shards">Read the latest live patch notes &darr;</a></p>
+      </section>
+
       <article class="patch-entry" id="soul-shards">
         <p class="patch-date patch-release"><strong>SEYBLE <span data-source-commit="e345ec9e775d7b9cb03aa724477401787521a207">v0.9.5</span></strong><time datetime="2026-12-22">Dec 22, 2026</time></p>
         <h2>Pieces of you</h2>
