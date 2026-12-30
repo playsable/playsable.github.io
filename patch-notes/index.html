@@ -50,6 +50,12 @@
       .nav-wrap { gap: 6px; }
       .wordmark img { width: clamp(60px, 19vw, 74px); }
     }
+    #the-last-note h3 { display: flex; align-items: center; gap: .7em; margin: 1.3em 0 .5em; color: var(--brass-hi); font: 620 clamp(1.35rem, 3.5vw, 1.65rem)/1.15 var(--reading); text-wrap: balance; }
+    #the-last-note h3::after { content: ""; flex: 1 0 1.4rem; height: 1px; background: linear-gradient(90deg, var(--brass), transparent); }
+    #the-last-note kbd { padding: .05em .38em; border: 1px solid #816647; border-bottom-width: 2px; border-radius: .22rem; background: var(--panel-2); color: var(--brass-hi); font: 600 .79em/1.6 var(--ui); }
+    #the-last-note .shot { border-color: #67523e; box-shadow: 0 6px 24px #0005; }
+    #the-last-note figcaption { position: relative; margin-top: .85rem; padding: 0 0 0 1.15rem; line-height: 1.4; }
+    #the-last-note figcaption::before { content: ""; position: absolute; left: .15rem; top: .5em; width: .42em; height: .42em; background: var(--brass-hi); transform: rotate(45deg); box-shadow: 0 0 10px var(--ember); }
     .document .patch-upcoming { margin: 1.4rem 0 2rem; padding: clamp(1rem, 4vw, 1.65rem); border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: .25rem; background: rgba(139, 106, 62, .07); }
     .document .patch-upcoming h2 { margin-top: .35rem; }
     .document .patch-upcoming .patch-release span { color: var(--quiet); font-size: .9rem; }
@@ -69,7 +75,7 @@
     {
       "@type": "CollectionPage",
       "@id": "https://seyble.com/patch-notes/#page",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-29",
       "name": "Seyble patch notes",
       "url": "https://seyble.com/patch-notes/",
       "description": "Every Seyble update in one place: new spells, regions, mounts, quests and fixes for the open beta of the pixel-art dark-fantasy MMO.",
@@ -126,19 +132,62 @@
     <div class="doc-wrap">
       <h1>Seyble patch notes</h1>
       <p>New to Seyble? <a href="/guides/play-with-friends/">Start a party</a> or <a href="/wiki/guides/progression/">choose a class in the Skill Sky</a>.</p>
-      <section class="patch-upcoming" id="upcoming" aria-labelledby="upcoming-title">
-        <p class="patch-date patch-release"><strong>IN DEVELOPMENT</strong><span>Preview &middot; Not live yet</span></p>
-        <h2 id="upcoming-title">What I&rsquo;m working on next</h2>
-        <p>The world took your soul. I want the opening of Seyble to make you feel what that means, without making the rest of the game any less yours to explore.</p>
+      <article class="patch-entry" id="the-last-note">
+        <p class="patch-date patch-release" id="upcoming"><strong>SEYBLE <span data-source-commit="90cea85c220e2d788d7253107a382f323f58531a">v0.10.0</span></strong><time datetime="2026-12-29">Dec 29, 2026</time></p>
+        <h2 id="upcoming-title">The Last Note</h2>
+        <p>Lumen keeps leaving one note out of that song. I can finally show you why.</p>
+        <figure class="patch-history-shot">
+          <a class="shot" href="/patch-notes/last-note.png"><img src="/patch-notes/last-note.png" width="1280" height="720" loading="lazy" decoding="async" alt="A view across the valley after leaving the Rootstair in first person." /></a>
+          <figcaption>First person in Solo Adventure on the <a href="/#downloads">Windows launcher</a>. The browser and Online stay top-down.</figcaption>
+        </figure>
+
+        <h3>Solo on Windows and in your browser</h3>
         <ul class="patch-changes">
-          <li><strong>The Unweaving.</strong> Ancient ruins begin to unravel behind you as you climb toward daylight. Fractured edges fall into an abyss of colorful, flickering arcane threads.</li>
-          <li><strong>Lumen&rsquo;s rescue.</strong> The opening keeps your crawl, then your character rises, stumbles, slows down and braces against the hallway walls. Lumen can restore your strength, but something is still missing.</li>
-          <li><strong>A new cinematic atmosphere.</strong> I&rsquo;m refining the black-screen transition and main-menu loading sequence with the PS1-inspired dither treatment, keeping the distortion deliberate and the world readable.</li>
-          <li><strong>Magic you can feel.</strong> New visual effects for Threadburst, Sunburst, Dawnwell, Hush and Iron Skin, along with a sharper Oathsteel sword trail, are being tested.</li>
-          <li><strong>An easier first visit.</strong> I&rsquo;m polishing the homepage with real gameplay footage and a clearer browser play button, and adding a spoiler-light starter guide to the wiki.</li>
+          <li><strong>Find a lit campfire.</strong> Once you’ve finished The Grey Lamplighter, sit down and pick <em>Talk to Lumen</em>. Whistle the last note. When she asks you to stay, choose <em>Remember with her</em>. That’s as much as I’m telling you.</li>
+          <li><strong>Already heard the whole song?</strong> Talk to her again by the fire. Pick <em>See it from above</em> for the 2D version or <em>See through my eyes</em> for first person. In the browser, the film only loads when you ask for it.</li>
+          <li><strong>One of the boars is named Tin Ear.</strong> Once you’re Unbound and the Veil is down, look for a dark thread wrapped around a Duskhowl or a Mossback Boar. Win the fight and the thread snaps. The animal lives.</li>
+          <li>You’ll get up to six health back. No pelt, no kill credit. You can go back to that patch of woods tomorrow and find the same little guy wandering around.</li>
         </ul>
-        <p class="upcoming-disclaimer">These are work-in-progress previews, not released patch notes. Features may change during testing; there is no announced release date.</p>
-        <p class="upcoming-live"><a href="#soul-shards">Read the latest live patch notes &darr;</a></p>
+        <figure class="patch-history-shot">
+          <a class="shot" href="/patch-notes/soul-thread.png"><img src="/patch-notes/soul-thread.png" width="1280" height="720" loading="lazy" decoding="async" alt="Acorn, a Mossback Boar, shaking off the last gold sparks of a broken thread in the forest." /></a>
+          <figcaption>This is Acorn. About two seconds ago he was trying to kill me.</figcaption>
+        </figure>
+
+        <h3>First person on the Windows launcher</h3>
+        <p>Pick <strong>Play Solo</strong> with a mouse and keyboard. If you’ve got a save, choose <strong>Continue Adventure</strong>. You can switch views on that character. <strong>New Adventure</strong> replaces your save.</p>
+        <ul class="patch-changes">
+          <li><strong>Press <kbd>V</kbd> to switch views.</strong> Press it again to pull the camera back up. Use <kbd>Shift</kbd> + <kbd>V</kbd> to change your zoom from above.</li>
+          <li><strong>The Unweaving.</strong> On a fresh run, you’ll see Lumen reach you on the mine floor. Once she’s taught you Restoration, start up the passage. When you see <em>Look back</em>, hit <kbd>V</kbd>. The walls behind you are coming apart, stone by stone.</li>
+          <li><strong>Give it a second at the top of the Rootstair.</strong> Watch the two birds fly out over the valley. I’ve wanted you to be able to see past the treetops for a long damn time.</li>
+          <li>Your empty hand drops out of the way between fights and comes up to cast. I tied the camera and the sound of your boots to the same stride.</li>
+          <li>Go watch Odo walk on his hands in Cinderwatch. Switch views halfway through. He’s still on his hands. I went through the townsfolk so their feet (and Odo’s hands) stay put when the camera moves.</li>
+        </ul>
+
+        <h3>Beneath the East Baths</h3>
+        <p>You can get a free ride to Aurel Vesta now. You’re in the back of a prison wagon.</p>
+        <figure class="patch-history-shot">
+          <a class="shot" href="/patch-notes/aurel-vesta.png"><img src="/patch-notes/aurel-vesta.png" width="1280" height="720" loading="lazy" decoding="async" alt="A horse pulls a prison wagon through Aurel Vesta past the stone arches." /></a>
+          <figcaption>The road to Aurel Vesta in 2D, from the Windows Solo story.</figcaption>
+        </figure>
+        <ul class="patch-changes">
+          <li><strong>Walk south from the Mirrorwell</strong> after you make your choice on Windows. A guard stops you to count your pulse. He gets two.</li>
+          <li>If you close the game right there, you can pick up where you left off. Walk back to the well on foot once you’re out of combat. If you’d already made your choice before this update, the guards will leave that save alone.</li>
+          <li><strong>Pull the gold seam in your cuff.</strong> Send Lumen’s Double down the hall and wait for the guards to turn. There’s a book with your names in it if you’re willing to take the detour.</li>
+          <li><strong>If you stay in town, look up.</strong> Find Calla Fen in the East Baths, then find her again on the ceiling. I put some familiar faces up in the Senate Basilica, the House of Records and the Temple of the First Flame too.</li>
+          <li><strong>Prefer the view from above?</strong> Turn on <em>2D story scenes</em> in Settings under Gameplay. It covers the Mirrorwell, the ride to Vesta and The Last Note. You can still switch views while you play.</li>
+        </ul>
+        <h3>A couple things that drove me nuts</h3>
+        <ul class="patch-changes">
+          <li>In first person, the ground could swallow a wolf halfway through a fight. I softened the banks where the hills meet a road or a beach and got all four paws back on the ground.</li>
+          <li>If you go to close the game during a memory and change your mind, hit <em>Stay</em>. The scene waits for you, even if you’d already paused it.</li>
+        </ul>
+        <p>I put the view from <a href="/#first-person">Lantern Cape</a> on the front page. If you’re reading this on your phone, you can see the camera drop all the way down to the pier.</p>
+      </article>
+
+      <section class="patch-upcoming" id="work-in-progress" aria-labelledby="work-title">
+        <p class="patch-date patch-release"><strong>IN DEVELOPMENT</strong><span>Outside this release</span></p>
+        <h2 id="work-title">Still on my desk</h2>
+        <p>I’m still working on the dither in the loading sequence, the Oathsteel trail and the effects for Threadburst, Sunburst, Dawnwell, Hush and Iron Skin. I also want the starter guide to get you out of the mine without giving away what happens to Lumen.</p>
       </section>
 
       <article class="patch-entry" id="soul-shards">

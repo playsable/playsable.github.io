@@ -41,6 +41,8 @@
   <style>.hero-live-photo::before,.hero-live-photo::after{display:none}</style>
   <link rel="stylesheet" href="/css/overlook.css?v=3">
   <link rel="stylesheet" href="/css/ashbound-home.css?v=2">
+  <link rel="stylesheet" href="/css/first-sight.css?v=1">
+  <link rel="stylesheet" href="/css/skylight.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,7 +86,7 @@
         "@id": "https://seyble.com/#game",
         "name": "Seyble",
         "url": "https://seyble.com/",
-        "description": "A top-down pixel-art dark-fantasy MMORPG in open beta. Free to play, cosmetics only, no pay to win. Play in the browser or with the Windows and Mac launcher.",
+        "description": "A pixel-art dark-fantasy MMORPG in open beta. Play Online from above or switch to first person in Solo Adventure on Windows. Free to play, cosmetics only, no pay to win. Play in the browser or with the Windows and Mac launcher.",
         "image": "https://seyble.com/assets/home-095-78ffe775/mirrorwell-share.jpg",
         "genre": [
           "MMORPG",
@@ -150,7 +152,7 @@
             "name": "What is Seyble?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Seyble is a pixel-art dark-fantasy MMORPG made by the indie studio Seyble Studios. You wake in the Gloamwood with your soul stolen and a little sprite named Lumen at your side. From there you learn spells, craft gear, farm, build a home, ride horses and sail with friends in a shared online world, all from a top-down view. Seyble is in open beta now."
+              "text": "Seyble is a pixel-art dark fantasy MMORPG in open beta. Your soul’s been stolen. Lumen can get you out of the mine, but the two of you have a long walk ahead."
             }
           },
           {
@@ -158,7 +160,7 @@
             "name": "Is Seyble free to play?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Seyble is currently free to play during the open beta, and you don't need a subscription to play. Anything you can buy is cosmetic."
+              "text": "Yes. During open beta you can play Solo or Online for free. You don’t need a subscription."
             }
           },
           {
@@ -166,7 +168,7 @@
             "name": "Is Seyble pay to win?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Gear, spells and skill all come from playing. The Lantern Market in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound members receive 500 Aether each paid month to spend on cosmetics."
+              "text": "No. The Lantern Market sells cosmetics such as fairies, horse coats and calling cards. Ashbound members get 500 Aether each paid month to spend on cosmetics. None of it makes you stronger."
             }
           },
           {
@@ -174,7 +176,7 @@
             "name": "What platforms can I play Seyble on?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can play in a web browser on a computer, phone or tablet, or download the Seyble Launcher for Windows or Mac (Apple silicon and Intel). Xbox controllers are supported, and every button can be rebound. Every version uses one account and connects to the same world."
+              "text": "Play in a browser on your computer, phone or tablet, or download the launcher for Windows or Mac. Browser play and Online are top-down. On Windows, press V in Solo Adventure to switch to first person."
             }
           },
           {
@@ -182,7 +184,7 @@
             "name": "How do I play Seyble in my browser?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Go to seyble.com/play in an up-to-date browser with hardware acceleration turned on. There is nothing to install. On a phone or tablet, turn it sideways for touch controls. Sign in with your email to play online."
+              "text": "Open seyble.com/play in a current browser with hardware acceleration on. You can start Solo without an account. Sign in with your email to play Online."
             }
           },
           {
@@ -190,7 +192,7 @@
             "name": "Does Seyble have multiplayer and parties?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Seyble is an online multiplayer game with a shared world. You can invite other players to a party from their nameplate, talk with nearby players or your party over voice chat, trade, duel, and crew the same ship together. You can also play a solo world."
+              "text": "Yes. Sign in to Online, click or tap a friend’s nameplate and invite them to your party. You can talk over voice chat, trade gear and sail the same ship."
             }
           },
           {
@@ -206,7 +208,7 @@
             "name": "Who makes Seyble?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Seyble is made by Seyble Studios, a small indie studio, and is owned by Barrier Holdings LLC. Follow @playseyble on X and Instagram, or join the Seyble Discord, for news."
+              "text": "Seyble Studios makes the game. We’re a small indie studio. Barrier Holdings LLC owns Seyble."
             }
           }
         ]
@@ -215,16 +217,18 @@
   }
   </script>
   <script src="/js/funnel.js" defer></script>
+  <link rel="stylesheet" href="/css/lantern-road.css?v=1">
 </head>
 <body class="homepage">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="top" data-header>
     <div class="nav-wrap">
-      <a class="wordmark" href="/"><img src="/assets/ob/wordmark-320.webp" srcset="/assets/ob/wordmark-320.webp 1x, /assets/ob/wordmark-640.webp 2x" width="320" height="103" alt="Seyble home"></a>
+      <a class="wordmark" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 60" width="30" height="44" class="well-seal" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 0v40l20 17 20-17V0" fill="#25202f" stroke="#ae8855"/><path d="M5 0v38l16 14 16-14V0" stroke="#6f4e3e"/><path d="M21 5v8m0 22v9M9 24h4m16 0h4M11 30l10 9 10-9M11 18l10-9 10 9"/><path d="m21 13 3 8 6 3-6 3-3 8-3-8-6-3 6-3Z" fill="#edc06d"/><path d="M21 21v6" stroke="#fff4c4" stroke-width="2"/></svg><img src="/assets/ob/wordmark-320.webp" srcset="/assets/ob/wordmark-320.webp 1x, /assets/ob/wordmark-640.webp 2x" width="320" height="103" alt="Seyble home"></a>
       <a class="compact-play" href="/play/">Play free</a>
       <button type="button" data-menu hidden aria-controls="navigation" aria-expanded="false"><span aria-hidden="true"></span>Menu</button>
       <nav id="navigation" class="site-nav" aria-label="Main navigation">
         <a class="nav-opt" href="/#world">World</a>
+        <a class="nav-eye" href="#first-person">First person</a>
         <a class="nav-opt" href="/#downloads">Downloads</a>
         <a href="/patch-notes/" aria-label="Patch notes"><span class="nav-full" aria-hidden="true">Patch notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
         <a class="nav-discord" href="https://discord.gg/6zd7WXVFGQ" target="_blank" rel="noopener" aria-label="Join our Discord"><svg class="discord-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg><span class="nav-full">Discord</span></a>
@@ -236,21 +240,25 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title" id="trailer">
+    <section class="hero" data-view="well" aria-labelledby="hero-title" id="trailer">
       <div class="hero-media hero-live-photo" aria-hidden="true">
         <picture>
           <source srcset="/assets/home-095-78ffe775/mirrorwell-hero-640.webp 640w, /assets/home-095-78ffe775/mirrorwell-hero-1280.webp 1280w" sizes="(max-width: 760px) 164vw, 100vw">
           <img class="hero-poster" src="/assets/home-095-78ffe775/mirrorwell-hero-1280.webp" srcset="/assets/home-095-78ffe775/mirrorwell-hero-640.webp 640w, /assets/home-095-78ffe775/mirrorwell-hero-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
         </picture>
+        <span class="landscape" data-shot="cape"></span>
+        <span class="landscape" data-shot="temple"></span>
+        <span class="well-breath"></span>
+        <span class="drift"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="beta-badge">Dark fantasy MMO <span aria-hidden="true"></span> Open beta</p>
           <h1 id="hero-title"><img src="/assets/ob/wordmark-640.webp" srcset="/assets/ob/wordmark-640.webp 640w, /assets/ob/wordmark-1280.webp 1280w" sizes="(min-width: 960px) min(38vw, 520px), (max-width: 760px) 78vw, 560px" width="640" height="207" alt="Seyble"><span class="visually-hidden">: free pixel-art dark-fantasy MMO</span></h1>
           <p class="hero-line">Your soul was stolen. <span>Take it back.</span></p>
-          <p class="intro">Lumen kept you alive. Follow her light out of the mine. Play solo without an account, or sign in to meet friends online.</p>
+          <p class="intro">The only light in the mine knows your name. Follow Lumen out. Play solo without an account or sign in to meet friends online.</p>
           <div class="hero-actions" id="access">
-            <a class="btn btn-play" href="/play/">Play free in browser <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-play" href="/play/">Play free in browser <svg viewBox="0 0 28 18" aria-hidden="true" width="24" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 9h22M14 4l7 5-7 5M5 6l3 3-3 3"/><path fill="currentColor" d="m23 7 2 2-2 2-2-2Z"/></svg></a>
             <a class="btn btn-ghost" href="/trailer/" data-trailer><span class="play-tri" aria-hidden="true"></span>Watch trailer</a>
           </div>
           <p class="hero-aside">
@@ -259,18 +267,62 @@
           </p>
         </div>
       </div>
-      <a class="explore-link" href="#world" aria-label="Explore the world"><span></span></a>
-      <div class="hero-foot">
-        <p class="hero-credit">Real in-game screenshot</p>
+      <a class="explore-link" href="#first-person" aria-label="See first-person gameplay"><span></span></a>
+      <div class="atlas" hidden>
+        <div class="plate" aria-live="polite" aria-atomic="true"><small>From above</small><strong>Mirrorwell</strong></div>
+        <div class="views" role="group" aria-label="Game screenshots">
+          <button type="button" data-place="well" data-mode="From above" aria-label="Mirrorwell" aria-pressed="true"><img width="102" height="66" src="/assets/skylight/mirrorwell.webp" alt="" fetchpriority="low"></button>
+          <button type="button" data-place="cape" data-mode="First person · Windows" data-file="/assets/first-person/through-lumens-eyes-v1.webp" aria-label="Lantern Cape" aria-pressed="false"><img width="102" height="66" src="/assets/skylight/lantern-cape.webp" alt="" fetchpriority="low"></button>
+          <button type="button" data-place="temple" data-mode="First person · Windows" data-file="/assets/skylight/keepers.webp" aria-label="Aurel Vesta" aria-pressed="false"><img width="102" height="66" src="/assets/skylight/aurel-vesta.webp" alt="" fetchpriority="low"></button>
+        </div>
       </div>
     </section>
 
     <section class="pillars" aria-label="At a glance">
       <ul class="pillars-list section-wrap">
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 15 36 20 25 25 20 38 15 25 4 20 15 15ZM20 13 23 20 20 27 17 20Z M6 6l4 4M34 6l-4 4M6 34l4-4M34 34l-4-4"/></svg><strong>Free to play</strong><span>Earn your power in the world.</span></li>
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 3l8 3 19 21-3 3L6 11ZM22 34l12-12M30 30l6 6M23 16 34 5l4-2-2 5-10 11M15 23l-6 7-2-2 6-7M5 23l12 12M10 30l-6 6"/></svg><strong>Play together</strong><span>Share a ship or settle a duel.</span></li>
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 36V17a15 15 0 0 1 30 0v19M11 36V17a9 9 0 0 1 18 0v19M2 36h36M20 14l2 6 4 2-4 2-2 6-2-6-4-2 4-2Z"/></svg><strong>No download needed</strong><span>Play on your phone or computer.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 15 36 20 25 25 20 38 15 25 4 20 15 15ZM20 13 23 20 20 27 17 20Z M6 6l4 4M34 6l-4 4M6 34l4-4M34 34l-4-4"/></svg><strong>Play free</strong><span>Start solo without an account.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 3l8 3 19 21-3 3L6 11ZM22 34l12-12M30 30l6 6M23 16 34 5l4-2-2 5-10 11M15 23l-6 7-2-2 6-7M5 23l12 12M10 30l-6 6"/></svg><strong>Bring friends</strong><span>Share a ship or settle a duel.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 36V17a15 15 0 0 1 30 0v19M11 36V17a9 9 0 0 1 18 0v19M2 36h36M20 14l2 6 4 2-4 2-2 6-2-6-4-2 4-2Z"/></svg><strong>In your browser</strong><span>On your phone or computer.</span></li>
       </ul>
+    </section>
+
+    <section class="first-sight" id="first-person" aria-labelledby="first-sight-title">
+      <div class="section-wrap sight-grid">
+        <header class="sight-heading">
+          <p class="eyebrow">First person <span aria-hidden="true"></span> Windows PC</p>
+          <h2 id="first-sight-title">The sky over <em>Lantern Cape</em></h2>
+        </header>
+        <figure class="sight-film">
+          <div class="sight-frame">
+            <div class="sight-corners" aria-hidden="true"></div>
+            <video id="first-sight-film" controls playsinline preload="none" poster="/assets/first-person/through-lumens-eyes-v1.webp" width="1280" height="720" aria-label="From the view above the pier to first person beneath the northern lights in Seyble" aria-describedby="first-sight-description">
+              <source src="/assets/first-person/through-lumens-eyes-v1.mp4" type="video/mp4">
+              <a href="/assets/first-person/through-lumens-eyes-v1.mp4">Watch the first-person gameplay clip</a>
+            </video>
+            <button type="button" class="sight-start" hidden aria-controls="first-sight-film" aria-label="Watch the view change from top-down to first person in Seyble">
+              <svg viewBox="0 0 104 104" fill="none" aria-hidden="true" focusable="false">
+                <path d="M52 3 61 14 79 17 85 24 90 43 101 52 90 61 86 80 79 87 60 90 52 101 44 90 25 87 18 80 14 61 3 52 14 43 18 24 25 17 43 14Z" fill="#161320" fill-opacity=".83" stroke="#daa573"/>
+                <circle cx="52" cy="52" r="35" stroke="#f8d79b" stroke-width="1.5"/>
+                <path d="M52 8V21M8 52H21M52 83V96M83 52H96M26 26 29 29M75 75 78 78M78 26 75 29M26 78 29 75" stroke="#fff0bf" stroke-width="2"/>
+                <path d="M45 37 68 52 45 67Z" fill="#ffe8b6" stroke="#ffefc3" stroke-width="1.5"/>
+              </svg>
+              <span>Watch the view change</span>
+            </button>
+          </div>
+          <figcaption id="first-sight-description">Lastlight Causeway <span aria-hidden="true"></span> 13 seconds in game</figcaption>
+          <p class="sight-error" hidden role="status">Can’t play the clip? <a href="/assets/first-person/through-lumens-eyes-v1.mp4">Open the video</a>.</p>
+        </figure>
+        <div class="sight-details">
+          <p>Follow the lighthouse down to the pier. Just before you reach the ships, look up.</p>
+          <p class="sight-key"><kbd>V</kbd> <span>Switch between first person and the view from above.</span></p>
+          <a class="btn btn-play" href="https://github.com/playsable/playsable.github.io/releases/download/native-e5e8d2607e81fb0eab7785d277015ea46508d778/Seyble-Launcher-Windows-x64.zip" aria-label="Download for Windows, Seyble Launcher x64 ZIP">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="m1 3 6.5-.88v6.1H1zm7.6-1L17 1v7.2H8.6zM1 9.3h6.5v6.2L1 14.6zm7.6 0H17V17l-8.4-1.3z"/></svg>
+            Download for Windows
+            <span aria-hidden="true">&darr;</span>
+          </a>
+          <p class="sight-hint">Choose <strong>Play Solo</strong>, then <strong>Adventure</strong>.<br>First person uses a mouse and keyboard.<br>Browser play and Online stay top-down.</p>
+        </div>
+      </div>
     </section>
 
     <section class="features section-wrap" id="world" aria-labelledby="world-title">
@@ -280,12 +332,12 @@
       </header>
 
       <div id="world-tabs" hidden aria-label="Gameplay" role="tablist">
-        <button aria-controls="gloamwood">Exploration</button>
-        <button aria-controls="combat">Combat</button>
-        <button aria-controls="horses">Riding</button>
-        <button aria-controls="survival">Farming</button>
-        <button aria-controls="towns">Sailing</button>
-        <button aria-controls="dungeons">Dungeons</button>
+        <button aria-controls="gloamwood"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><path d="M16 2 29 15 16 30 3 15ZM16 5v4m0 12v5M6 15h4m12 0h4M22 9l-4 8-8 5 4-9Z"/></svg>Exploration</button>
+        <button aria-controls="combat"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><path d="m6 4 5 2 14 17-2 2L6 9ZM22 26l5 4M17 26l10-9M10 18 4 24m1-6 9 9m2-16 6-6 5-1-1 5-7 6m-9 8-6 6"/></svg>Combat</button>
+        <button aria-controls="horses"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><path d="M9 28v-4l7-6 1-5-5 3-4 3-4-4 6-9-1-4 6 3 4-2v4l6 2-2 2 4 3-2 1 2 5-3 1v5H9ZM11 10h2m6 1 2 5-5 7"/></svg>Riding</button>
+        <button aria-controls="survival"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><path d="M15 28V10l1-7 3 4-2 6m-2 4-5-3-2-6 5 3 2 6 6-6 4-1-2 5-8 5m-1 3-6-3-2-5 6 3 2 5m-9 6 5-2h11l6 2m-11-4 7-2 2-5-6 2-3 5"/></svg>Farming</button>
+        <button aria-controls="towns"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><path d="M5 21h22l-4 5H10ZM16 21V3l5 2-5 2M13 8 5 18h8ZM19 10l6 8h-6ZM3 28q4-2 7 0t6 0q3-2 6 0t7 0"/></svg>Sailing</button>
+        <button aria-controls="dungeons"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><path d="M6 27V14a10 10 0 1 1 20 0v13M11 27V14a5 5 0 1 1 10 0v13M2 27h28M5 17h7m8 0h7M14 4l1 5h2l1-5ZM9 7l3 4m11-4-3 4m-7 13h6m-5-3h4"/></svg>Dungeons</button>
       </div>
       <article class="feature reveal" id="gloamwood">
         <figure class="feature-media">
@@ -395,17 +447,14 @@
         <div class="free-copy">
           <p class="eyebrow">Open beta</p>
           <h2 id="free-title">Free to play</h2>
-          <p>Learn spells, build a home, and explore with friends. No subscription. No pay to win.</p>
+          <p class="market-lead">Our jester hat comes with little brass bells. That’s about as much help as the shop will give you in a fight.</p>
+          <p>You earn your spells and gear by playing. Aether buys cosmetics in the Lantern Market. You can play with friends without a subscription.</p>
           <a class="btn btn-play" href="/play/">Play free in your browser <span aria-hidden="true">&rarr;</span></a>
-          <ul class="free-points">
-            <li><strong>Power is earned in the world.</strong> Gear, spells and skill come from playing, never from the shop.</li>
-            <li><strong>The Lantern Market sells looks only.</strong> Fairies, horse coats and calling cards for Aether. Nothing there makes you stronger.</li>
-          </ul>
           <details class="extra" id="pledge"><summary>Purchases and beta progress</summary><p>Seyble is free to play during open beta. The shop sells cosmetics. Character progress may reset during beta; paid cosmetics carry over.</p></details>
         </div>
         <figure class="free-media">
           <img src="/assets/ob/lantern-market.webp" width="960" height="540" loading="lazy" decoding="async" alt="A mage trying on the Gloamcourt Jester cap in the Lantern Market.">
-          <figcaption>In game &middot; The Lantern Market</figcaption>
+          <figcaption>Gloamcourt Jester <span aria-hidden="true"></span> The Lantern Market</figcaption>
         </figure>
       </div>
     </section>
@@ -436,36 +485,36 @@
 
     <section class="downloads section-wrap" id="downloads" aria-labelledby="download-title">
       <header class="section-head">
-        <p class="eyebrow">Platforms</p>
-        <h2 id="download-title">Play it your way</h2>
-        <p class="section-lede">Your online character follows your account. Solo saves stay on this device.</p>
+        <p class="eyebrow">Downloads</p>
+        <h2 id="download-title">Where will you play?</h2>
+        <p class="section-lede">Solo saves stay on your device. Sign in to take your Online character between devices.</p>
       </header>
       <div class="platform-grid">
         <article class="platform platform-primary">
-          <h3>Browser</h3>
-          <p>No install. Play at seyble.com/play in a modern desktop or mobile browser.</p>
+          <h3><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#925e45" d="M5 4h14v1h2v2h1v12h-2v1H4v-1H2V7h1V5h2z"/><path fill="#e9b871" d="M4 4h16v1h1v13H3V5h1z"/><path fill="#3f394b" d="M4 8h16v9H4zM6 5h1v1H6zm3 0h1v1H9z"/><path fill="#675678" d="M5 9h13v1H5zm0 1h7v1H5zm0 1h5v1H5zm0 1h3v1H5z"/><path fill="#fff1c1" d="M4 4h16v1H4zm10 1h5v1h-5zm-3 6h1v1h2v1h2v1h2v1h-3v1h1v1h1v2h-2v-2h-1v-1h-1v1h-1v1h-1z"/></svg><span>Browser</span></h3>
+          <p>Play from above on your computer or phone. Start Solo without an account.</p>
           <a class="btn btn-play" href="/play/">Play in browser <span aria-hidden="true">&rarr;</span></a>
         </article>
         <article class="platform">
-          <h3>Windows</h3>
-          <p>Extract the ZIP, open Seyble Launcher, and press Play. The launcher updates the native Windows game for you.</p>
+          <h3><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#925e45" d="M3 7h8v13H3zm10-2h8v17h-8z"/><path fill="#e9b871" d="M3 6h4V5h4v6H3zm10-2h5V3h3v8h-8zM3 13h8v6H7v-1H3zm10 0h8v8h-3v-1h-5z"/><path fill="#fff1c1" d="M3 6h4V5h4v1H7v1H4v4H3zm10-2h5V3h3v1h-3v1h-4v6h-1zM3 13h8v1H3zm10 0h8v1h-8z"/></svg><span>Windows</span></h3>
+          <p>For first person, choose <strong>Play Solo</strong>, then <strong>Adventure</strong>. Press <kbd>V</kbd> to change views.</p>
           <div class="platforms"><a href="https://github.com/playsable/playsable.github.io/releases/download/native-e5e8d2607e81fb0eab7785d277015ea46508d778/Seyble-Launcher-Windows-x64.zip" data-os="win"><span>Windows <small>x64</small></span><span class="file-kind">ZIP <b aria-hidden="true">&darr;</b></span></a></div>
         </article>
         <article class="platform">
-          <h3>Mac</h3>
-          <p>Desktop launcher v1.1.1. Pick your Mac&rsquo;s chip.</p>
+          <h3><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#925e45" d="M5 9h14v1h-2v3h1v2h2v2h-1v2h-2v2h-4v-1h-3v1H7v-2H5v-2H4v-6h1z"/><path fill="#e9b871" d="M5 8h2V7h3v1h4V7h3v1h2v1h-1v1h-2v4h1v1h2v2h-1v2h-2v1h-3v-1h-3v1H8v-1H6v-2H5v-2H4v-5h1zM12 6V4h1V3h1V2h3v2h-1v1h-1v1z"/><path fill="#fff1c1" d="M7 7h3v1H7v1H6v2H5V8h2zm7 0h3v1h-3zm-2-1V4h1V3h1V2h3v1h-2v1h-1v1h-1v1z"/></svg><span>Mac</span></h3>
+          <p>Check <strong>About This Mac</strong> for your chip, then grab the matching launcher.</p>
           <div class="platforms"><a href="https://github.com/playsable/playsable.github.io/releases/download/launcher-v1.1.1/Seyble-Launcher-Mac-Apple-Silicon.zip" data-os="mac-arm"><span>Mac <small>Apple silicon</small></span><span class="file-kind">ZIP <b aria-hidden="true">&darr;</b></span></a><a href="https://github.com/playsable/playsable.github.io/releases/download/launcher-v1.1.1/Seyble-Launcher-Mac-Intel.zip" data-os="mac-intel"><span>Mac <small>Intel</small></span><span class="file-kind">ZIP <b aria-hidden="true">&darr;</b></span></a></div>
         </article>
         <article class="platform">
-          <h3>Phone &amp; tablet</h3>
-          <p>Open <a href="/play/">seyble.com/play</a> in your browser and turn sideways for touch controls.</p>
+          <h3><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e9b871" d="M3 5h18v1h1v12h-1v1H3v-1H2V6h1z"/><path fill="#312735" d="M4 7h14v10H4zm15 4h2v2h-2z"/><path fill="#fff1c1" d="M5 8h5v1H6v1H5zm14 3h1v1h-1zM3 5h18v1H3z"/></svg><span>Phone &amp; tablet</span></h3>
+          <p>Open <a href="/play/">seyble.com/play</a> and turn your phone sideways for more room to move.</p>
         </article>
         <article class="platform">
-          <h3>Xbox controller</h3>
-          <p>Plug one in. Left stick walks, right stick aims, triggers cast. Rebind every button and find the controller guide in Settings.</p>
+          <h3><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e9b871" d="M5 6h5v1h4V6h5v1h1v2h1v3h1v6h-1v1h-3v-1h-1v-1h-1v-2H8v2H7v1H6v1H3v-1H2v-6h1V9h1V7h1z"/><path fill="#3d3446" d="M6 9h2v2h2v1H8v2H6v-2H4v-1h2zm10 0h2v2h-2zm2 3h2v2h-2zm-4 0h2v2h-2z"/><path fill="#fff1c1" d="M5 6h5v1H5zm9 0h5v1h-5zm-3 5h2v2h-2z"/></svg><span>Xbox controller</span></h3>
+          <p>Move with the left stick, aim with the right and cast with RT. Change your bindings in Settings.</p>
         </article>
       </div>
-      <p class="install-note">The launcher needs an internet connection. Extract the ZIP, then open the launcher. On Mac, the unsigned app may need approval in Privacy &amp; Security. <a href="https://support.apple.com/en-us/102445">Mac install help</a></p>
+      <p class="install-note">Extract the ZIP and open Seyble Launcher while connected to the internet. On Mac, the unsigned app may need approval in Privacy &amp; Security. <a href="https://support.apple.com/en-us/102445">Mac install help</a></p>
       <details class="sys-reqs" id="system-requirements">
         <summary>System requirements</summary>
         <table class="sys-table" aria-label="Estimated minimum and recommended hardware">
@@ -503,10 +552,18 @@
 
     <section class="latest section-wrap" id="latest" aria-labelledby="latest-title">
       <header class="section-head section-head-row reveal">
-        <div><p class="eyebrow">Open beta updates</p><h2 id="latest-title">From the patch notes</h2></div>
+        <div><p class="eyebrow">Patch notes</p><h2 id="latest-title">What’s changed</h2></div>
         <a class="text-link" href="/patch-notes/">All patch notes <span aria-hidden="true">&rarr;</span></a>
       </header>
       <div class="note-grid" data-latest-notes>
+        <article class="note-card">
+          <a href="/patch-notes/#the-last-note">
+            <img src="/patch-notes/last-note.png" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <p class="note-date"><time datetime="2026-12-29">Dec 29, 2026</time></p>
+            <h3>The Last Note</h3>
+            <p>Lumen keeps leaving one note out of that song. I can finally show you why.</p>
+          </a>
+        </article>
         <article class="note-card">
           <a href="/patch-notes/#soul-shards">
             <img src="/patch-notes/soul-shards.png" width="1280" height="720" loading="lazy" decoding="async" alt="">
@@ -523,14 +580,6 @@
             <p>If you’ve been walking past the smithy in Cinderwatch for weeks, go around back. I put a whole damn neighborhood down there.</p>
           </a>
         </article>
-        <article class="note-card">
-          <a href="/patch-notes/#over-the-fence">
-            <img src="/patch-notes/over-the-fence.png" width="720" height="440" loading="lazy" decoding="async" alt="">
-            <p class="note-date"><time datetime="2026-12-21">Dec 21, 2026</time></p>
-            <h3>Just jump the damn fence</h3>
-            <p>You can cast lightning out of your hands but you had to walk all the way around a little wooden fence. That bothered me. You can jump it now.</p>
-          </a>
-        </article>
 
 
       </div>
@@ -538,33 +587,38 @@
 
     <section class="faq section-wrap" id="faq" aria-labelledby="faq-title">
       <header class="section-head reveal">
-        <p class="eyebrow">About Seyble</p>
+        <p class="eyebrow">Questions &amp; guides</p>
         <h2 id="faq-title">Before you play</h2>
+        <nav class="guide-index" aria-label="Player guides">
+          <a href="/guides/play-with-friends/"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e9b871" d="M9 8h6v6H9zM7 16h10v1h1v4H6v-4h1zM2 6h5v5H2zm15 0h5v5h-5zM1 13h6v2H5v2H1zm16 0h6v4h-4v-2h-2z"/><path fill="#fff1c1" d="M9 8h6v1H9zm-7-2h5v1H2zm15 0h5v1h-5zM7 16h10v1H7z"/></svg>Meet up with friends<span aria-hidden="true">&rarr;</span></a>
+          <a href="/guides/farming-and-housing/"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e9b871" d="M3 4h6v1h1v1h1v4H7V9H5V8H4V6H3zm9 9V8h1V6h2V5h6v3h-1v2h-1v2h-2v1h-3v1h-1v3h4v1h3v2H4v-2h3v-1h4v-6h1z"/><path fill="#fff1c1" d="M4 4h5v1H4zm11 1h6v1h-6zm-2 2h2v1h-2zm-3 10h5v1h-5z"/></svg>Plant your first farm<span aria-hidden="true">&rarr;</span></a>
+          <a href="/wiki/guides/controls/"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e9b871" d="M2 6h20v13H2z"/><path fill="#382d3c" d="M3 7h18v10H3z"/><path fill="#fff1c1" d="M5 9h2v2H5zm4 0h2v2H9zm4 0h2v2h-2zm4 0h2v2h-2zM5 13h2v2H5zm4 0h6v2H9zm8 0h2v2h-2zM2 6h20v1H2z"/></svg>Check the controls<span aria-hidden="true">&rarr;</span></a>
+        </nav>
       </header>
       <div class="faq-list">
         <details class="extra faq-item">
           <summary><h3>What is Seyble?</h3></summary>
-          <p>Seyble is a pixel-art dark-fantasy MMORPG made by the indie studio Seyble Studios. You wake in the Gloamwood with your soul stolen and a little sprite named Lumen at your side. From there you learn spells, craft gear, farm, build a home, ride horses and sail with friends in a shared online world, all from a top-down view. Seyble is in open beta now.</p>
+          <p>Seyble is a pixel-art dark fantasy MMORPG in open beta. Your soul’s been stolen. Lumen can get you out of the mine, but the two of you have a long walk ahead.</p>
         </details>
         <details class="extra faq-item">
           <summary><h3>Is Seyble free to play?</h3></summary>
-          <p>Yes. Seyble is currently free to play during the open beta, and you don't need a subscription to play. Anything you can buy is cosmetic.</p>
+          <p>Yes. During open beta you can play Solo or Online for free. You don’t need a subscription.</p>
         </details>
         <details class="extra faq-item">
           <summary><h3>Is Seyble pay to win?</h3></summary>
-          <p>No. Gear, spells and skill all come from playing. The Lantern Market in game sells looks only, such as fairies, horse coats and calling cards, and nothing in it makes you stronger. Ashbound members receive 500 Aether each paid month to spend on cosmetics.</p>
+          <p>No. The Lantern Market sells cosmetics such as fairies, horse coats and calling cards. Ashbound members get 500 Aether each paid month to spend on cosmetics. None of it makes you stronger.</p>
         </details>
         <details class="extra faq-item">
           <summary><h3>What platforms can I play Seyble on?</h3></summary>
-          <p>You can play in a web browser on a computer, phone or tablet, or download the Seyble Launcher for Windows or Mac (Apple silicon and Intel). Xbox controllers are supported, and every button can be rebound. Every version uses one account and connects to the same world.</p>
+          <p>Play in a browser on your computer, phone or tablet, or download the launcher for Windows or Mac. Browser play and Online are top-down. On Windows, press V in Solo Adventure to switch to first person.</p>
         </details>
         <details class="extra faq-item">
           <summary><h3>How do I play Seyble in my browser?</h3></summary>
-          <p>Go to <a href="/play/">seyble.com/play</a> in an up-to-date browser with hardware acceleration turned on. There is nothing to install. On a phone or tablet, turn it sideways for touch controls. Sign in with your email to play online.</p>
+          <p>Open <a href="/play/">seyble.com/play</a> in a current browser with hardware acceleration on. You can start Solo without an account. Sign in with your email to play Online.</p>
         </details>
         <details class="extra faq-item">
           <summary><h3>Does Seyble have multiplayer and parties?</h3></summary>
-          <p>Yes. Seyble is an online multiplayer game with a shared world. You can invite other players to a party from their nameplate, talk with nearby players or your party over voice chat, trade, duel, and crew the same ship together. You can also play a solo world.</p>
+          <p>Yes. Sign in to Online, click or tap a friend’s nameplate and invite them to your party. You can talk over voice chat, trade gear and sail the same ship.</p>
         </details>
         <details class="extra faq-item">
           <summary><h3>Will I keep my cosmetics after the beta?</h3></summary>
@@ -572,10 +626,9 @@
         </details>
         <details class="extra faq-item">
           <summary><h3>Who makes Seyble?</h3></summary>
-          <p>Seyble is made by Seyble Studios, a small indie studio, and is owned by Barrier Holdings LLC. Follow @playseyble on X and Instagram, or join the Seyble Discord, for news.</p>
+          <p>Seyble Studios makes the game. We’re a small indie studio. Barrier Holdings LLC owns Seyble.</p>
         </details>
       </div>
-      <p class="faq-more">Ready to start? <a href="/guides/play-with-friends/">Meet up with friends</a>, <a href="/guides/farming-and-housing/">plan your first farm</a> or <a href="/wiki/guides/controls/">check the controls</a>.</p>
     </section>
 
     <section class="final-cta falls-lookout" aria-labelledby="final-title">
@@ -585,14 +638,38 @@
       </picture>
       <div class="final-inner section-wrap">
         <p class="eyebrow">Open beta &middot; free to play</p>
-        <h2 id="final-title">Meet Lumen in the dark</h2>
-        <p>Play in your browser now. No install, no subscription, no paid advantage.</p>
+        <h2 id="final-title">Meet me at the falls</h2>
+        <p>Take the east road out of Cinderwatch. Halfway across the bridge, look through the little brass spyglass.</p>
         <a class="btn btn-play btn-big" href="/play/">Play Seyble free <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <section id="contact" class="contact-hearth" aria-labelledby="contact-title">
+      <div class="contact-book" id="community">
+        <div class="contact-leaf">
+          <img class="contact-lantern" src="/assets/v061-site/oil-lantern.png" alt="" width="64" height="64" loading="lazy">
+          <h2 id="contact-title">Contact us</h2>
+          <p>Trouble signing in or missing a purchase? Email <a href="mailto:support@seyble.com">support@seyble.com</a>.</p>
+        </div>
+        <div class="contact-leaf contact-addresses">
+          <a href="https://www.instagram.com/playseyble/" rel="me"><span>Message the studio</span><small>Instagram &middot; @playseyble</small></a>
+          <a href="https://discord.gg/6zd7WXVFGQ" rel="noopener" target="_blank"><span>Join the Discord</span><small>Ask a question or find someone to play with</small></a>
+          <p>Found a bug? Open the in-game pause menu and choose <strong>Report a bug</strong>.</p>
+        </div>
+      </div>
+    </section>
+    <section id="careers" class="studio-brief section-wrap" aria-labelledby="careers-title">
+      <div>
+        <p class="eyebrow">Careers</p>
+        <h2 id="careers-title">Work on Seyble</h2>
+      </div>
+      <div>
+        <p>We’re looking for pixel artists, animators and developers who work on games, multiplayer or the web. If you use Godot or GDScript, let us know.</p>
+        <a href="https://www.instagram.com/playseyble/" rel="me">Send your portfolio or GitHub to @playseyble <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
     <div class="footer-wrap footer-rich">
       <div class="footer-brand">
         <a class="wordmark" href="/"><img src="/assets/ob/wordmark-320.webp" width="320" height="103" loading="lazy" alt="Seyble home"></a>
@@ -632,33 +709,6 @@
         </nav>
       </div>
     </div>
-    <section id="contact" class="contact-hearth" aria-labelledby="contact-title">
-      <div class="contact-book" id="community">
-        <div class="contact-leaf">
-          <img class="contact-lantern" src="/assets/v061-site/oil-lantern.png" alt="" width="64" height="64" loading="lazy">
-          <h2 id="contact-title">Contact us</h2>
-          <p>Need help with your account or a purchase? Email <a href="mailto:support@seyble.com">support@seyble.com</a>.</p>
-        </div>
-        <div class="contact-leaf contact-addresses">
-          <a href="https://www.instagram.com/playseyble/" rel="me"><span>Send a private message</span><small>Instagram &middot; @playseyble</small></a>
-          <a href="https://discord.gg/6zd7WXVFGQ" rel="noopener" target="_blank"><span>Join the Discord</span><small>Questions, feedback and other players</small></a>
-          <p>Found a bug? Open the in-game pause menu and choose <strong>Report a bug</strong>.</p>
-        </div>
-      </div>
-    </section>
-    <section id="careers" class="contact-hearth" aria-labelledby="careers-title">
-      <div class="contact-book">
-        <div class="contact-leaf">
-          <h2 id="careers-title">Careers at Seyble Studios</h2>
-          <p>We're looking for developers and artists to help build Seyble. If you love pixel art, dark fantasy and online worlds, we'd like to see your work.</p>
-        </div>
-        <div class="contact-leaf contact-addresses">
-          <p><strong>Developers</strong><br>Game, multiplayer and web developers. Godot and GDScript experience is a plus.</p>
-          <p><strong>Artists</strong><br>Pixel artists and animators for characters, creatures, spells and environments.</p>
-          <a href="https://www.instagram.com/playseyble/" rel="me"><span>Apply with a private message</span><small>Instagram &middot; @playseyble &middot; include your portfolio or GitHub</small></a>
-        </div>
-      </div>
-    </section>
   </footer>
 
   <dialog id="lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-top"><p id="lightbox-caption"></p><form method="dialog"><button type="submit" aria-label="Close image">Close <span aria-hidden="true">&times;</span></button></form></div><img id="lightbox-img" alt=""></dialog>
@@ -681,6 +731,8 @@
     })();
   </script>
   <script type="module" src="/js/site.js?v=12"></script>
+  <script type="module" src="/js/first-sight.js?v=1"></script>
+  <script type="module" src="/js/skylight.js?v=1"></script>
   <script type="module" src="/js/play-warmup.js?v=1"></script>
 </body>
 </html>

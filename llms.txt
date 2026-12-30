@@ -1,10 +1,10 @@
 # Seyble
 
-> Seyble is a top-down pixel-art dark-fantasy MMORPG by the indie studio Seyble Studios (owned by Barrier Holdings LLC). It is in open beta and currently free to play. Everything you can buy is cosmetic, so there is no pay to win. Play it in a web browser, or with the launcher for Windows and Mac.
+> Seyble is a pixel-art dark-fantasy MMORPG by the indie studio Seyble Studios (owned by Barrier Holdings LLC). It is in open beta and currently free to play. Everything you can buy is cosmetic, so there is no pay to win. Play it in a web browser, or with the launcher for Windows and Mac.
 
 ## Key facts
 
-- Genre: pixel-art, dark-fantasy MMORPG, top-down 2D view, made in Godot.
+- Genre: pixel-art, dark-fantasy MMORPG made in Godot. The browser and Online use a top-down view. Solo Adventure on the Windows launcher also supports first person with a mouse and keyboard.
 - Status: open beta. Seyble is currently free to play; no subscription is needed to play.
 - Monetization: cosmetics only (for example fairies, horse coats and calling cards in the Lantern Market). Ashbound is optional and includes 500 Aether each paid month to spend on cosmetics.
 - Platforms: web browser on desktop, phone and tablet; Windows launcher; Mac launcher (Apple silicon and Intel). Xbox controller support. One account works on every version.

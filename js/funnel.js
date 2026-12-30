@@ -111,7 +111,7 @@
     const web = isPlay(u);
     if (!web && !/\/Seyble-Launcher[^/]*\.zip$/i.test(u.pathname)) return;
     const slots = [["footer","footer"],["header","navigation"],[".hero","hero"],[".final-cta","final"],
-      ["#free","free"],["#downloads","downloads"],["details","faq"]];
+      ["#free","free"],["#downloads","downloads"],["#first-person","downloads"],["details","faq"]];
     const place = (slots.find(pair => a.closest(pair[0])) || [null,"body"])[1];
     if (!state.placement) state.placement = place;
     record("play_clicked",{page,target:web ? "web" : "launcher"});

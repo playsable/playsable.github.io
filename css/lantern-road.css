@@ -1,0 +1,191 @@
+/* The market window. The screenshot stays a complete, uncropped frame. */
+#free {
+  padding-block: clamp(56px,7vw,104px);
+  background: radial-gradient(ellipse at 73% 49%,#5c3041a1,transparent 47%),linear-gradient(#100f17,#1d1421 52%,#0d0a12);
+}
+#free .free-inner { grid-template-columns: .85fr 1.15fr; gap: clamp(44px,6.5vw,90px); }
+#free .free-copy { min-width: 0; }
+#free .market-lead { font: 530 clamp(1.32rem,1.85vw,1.66rem)/1.33 var(--reading); color: #ffe6bf; margin-bottom: 14px; }
+#free .free-copy .btn { margin-block: 24px; }
+#free .free-media {
+  position: relative; min-width: 0; padding: 0; border: 1px solid #cb9159; background: #110c14;
+  box-shadow: 0 0 0 4px #17101a,0 0 0 5px #9c705889,0 24px 66px -20px #040007;
+}
+#free .free-media::before, #free .free-media::after {
+  content: ""; position: absolute; inset: -9px -9px auto; height: 18px;
+  background: linear-gradient(90deg, #efc887 18px, transparent 18px calc(100% - 18px), #efc887 calc(100% - 18px));
+  clip-path: polygon(0 0,100% 0,100% 100%,calc(100% - 3px) 100%,calc(100% - 3px) 7px,calc(100% - 7px) 7px,calc(100% - 7px) 3px,7px 3px,7px 7px,3px 7px,3px 100%,0 100%);
+}
+#free .free-media::after { top: auto; bottom: -9px; transform: scaleY(-1); }
+#free .free-media figcaption {
+  display: flex; align-items: center; justify-content: center; gap: 12px; color: #f5d7ac;
+  padding: 10px 4px; border-top: 1px solid #584333; font: 530 clamp(.85rem,1.3vw,1.02rem)/1.4 var(--reading);
+}
+#free figcaption span { width: 6px; height: 6px; background: #ffd486; transform: rotate(45deg); box-shadow: 0 0 8px #f67e34; }
+#free .extra { border-color: #67515c; }
+#free .extra summary { color: #ffe0b4; }
+
+/* Downloads. Inventory tabs above a single equipment ledger. */
+#downloads {
+  padding-block: clamp(54px,6vw,96px) clamp(48px,5vw,76px);
+  background: radial-gradient(ellipse at 50% 25%,#35253e73,transparent 62%);
+}
+#downloads .section-head .eyebrow::after {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 1px 1px 13px;
+  background: #ffdb90; box-shadow: 0 0 12px #ffb357aa; transform: rotate(45deg);
+}
+#downloads .section-lede { max-width: 44ch; text-wrap: balance; }
+#downloads .platform-grid { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 20px; }
+#downloads .platform { min-width: 0; grid-column: span 2; padding: clamp(18px,2vw,30px); gap: 14px; }
+#downloads .platform:nth-child(-n+3) {
+  --haze: #214154; --rim: #719398;
+  position: relative; isolation: isolate; border: 0; background: linear-gradient(115deg,var(--rim),#342536 45%,#866951);
+  clip-path: var(--cut); box-shadow: none;
+}
+#downloads .platform:nth-child(2) { --haze: #382b52; --rim: #ad91c2; }
+#downloads .platform:nth-child(3) { --haze: #52353b; --rim: #c89763; }
+#downloads .platform:nth-child(-n+3)::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1; clip-path:var(--cut);
+  background: radial-gradient(ellipse at 0 0,var(--haze),transparent 85%),#17151f;
+}
+#downloads .platform:nth-child(-n+3)::after {
+  content: ""; position: absolute; inset: 2px; z-index: -1; opacity: .55;
+  background: url(/assets/ashbound/sky_stars_dim.png) top right / 780px auto;
+  mask-image: linear-gradient(170deg,black 4%,transparent 52%);
+}
+#downloads .platform h3 { display: flex; align-items: center; gap: 14px; color: #fff2d3; font-size: clamp(1.65rem,2.4vw,2.1rem); }
+#downloads .platform svg { width: 42px; height: 42px; filter: drop-shadow(0 2px 0 #0b0711) drop-shadow(0 0 9px #ffbc633a); }
+#downloads .platform p { color: #ded7cb; font-size: 1.08rem; line-height: 1.45; }
+#downloads .platform strong { font-weight: 600; color: #fff1da; }
+#downloads kbd { padding: 0 .28em; border: 1px solid #a79383; border-bottom-width: 2px; color: #ffe9be; }
+#downloads .platforms a { min-height: 48px; padding: 9px 14px; color: #ffe5b5; background: #0b0913ad; }
+#downloads .platforms a:focus-visible, #downloads .btn:focus-visible, #free .btn:focus-visible,
+.falls-lookout .btn:focus-visible { outline-offset: -4px; }
+#downloads .btn:focus-visible, #free .btn:focus-visible, .falls-lookout .btn:focus-visible { outline-color: #462717; }
+#downloads .platforms a.is-mine, #downloads .platforms a:hover { background: #3a2930; box-shadow: inset 0 0 0 1px #ffc879; }
+#downloads .platforms small { color: #e3d9cb; }
+#downloads .platform:nth-child(n+4) { grid-column: span 3; gap: 3px; padding: 6px 22px; }
+#downloads .platform:nth-child(n+4) h3 { font-size: 1.36rem; gap: 12px; color: #ffdfac; }
+#downloads .platform:nth-child(n+4) p { margin-left: 42px; color: #ccc3b7; }
+#downloads .platform:nth-child(n+4) svg { width: 30px; height: 30px; }
+#downloads .install-note, #downloads .sys-notes { font-size: .875rem; color: #bdb4ac; }
+#downloads .install-note a { color: var(--brass-hi); }
+#downloads .sys-reqs { border-block: 1px solid #63513c; }
+#downloads .sys-reqs[open] { padding-bottom: 14px; }
+#downloads .sys-reqs summary { font: 570 1.32rem/1.3 var(--reading); padding-block: 15px; color: #ffe3af; }
+#downloads .sys-table { color: #d2cace; }
+#downloads .sys-table :is(td,th) { padding: 10px; }
+#downloads .sys-table thead { background: #312732; }
+#downloads .sys-table tbody tr:nth-child(odd) { background: #1b1823; }
+#downloads .sys-table tbody th { color: #fff1d9; }
+
+/* The journal. Lead with the complete current patch image and opening paragraph. */
+#latest { padding-block: clamp(32px,4vw,60px) clamp(46px,6vw,78px); }
+#latest .section-head { margin-bottom: 30px; }
+#latest .note-grid { display: grid; grid-template-columns: 1.14fr 1fr; gap: 0 clamp(24px,3.4vw,54px); }
+#latest .note-card { min-width: 0; }
+#latest .note-card a { background: none; border: 0; box-shadow: none; }
+#latest .note-card a:is(:focus-visible,:hover) h3 { color: #fff3db; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+#latest .note-date { margin: 0 0 6px; color: #edc17d; font: 600 .78rem/1.4 var(--ui); letter-spacing: .07em; text-transform: uppercase; }
+#latest .note-card h3 { margin: 0 0 8px; font-size: clamp(1.44rem,2.2vw,1.9rem); }
+#latest .note-card p:last-child { margin: 0; display: block; overflow: visible; font: 450 1.075rem/1.42 var(--reading); color: #d4c9bd; }
+#latest .note-card img { border: 1px solid #826948; }
+#latest .note-card a:is(:focus-visible,:hover) img { border-color: #ffd08c; }
+#latest .note-card:first-child { grid-row: span 2; }
+#latest .note-card:first-child h3 { font-size: clamp(1.8rem,3.35vw,2.8rem); }
+#latest .note-card:first-child img { margin-bottom: 16px; }
+#latest .note-card + .note-card { padding-block: 16px; border-top: 1px solid #594839; }
+#latest .note-card + .note-card a {
+  display: grid; grid-template-columns: 35% 1fr; grid-template-rows: auto auto 1fr; align-items: start; column-gap: 20px;
+}
+#latest .note-card + .note-card img { grid-row: span 3; }
+
+/* The brass guide index belongs to the questions beside it. */
+#faq { padding-block: clamp(42px,6vw,88px); }
+#faq .guide-index { display: grid; margin-top: 28px; max-width: 340px; }
+#faq .guide-index a { display: flex; align-items: center; gap: 14px; padding: 11px 0; text-decoration: none; color: #ebca94; }
+#faq .guide-index a:is(:hover,:focus-visible) { color: #fff2c7; text-decoration: underline; }
+#faq .guide-index span { margin-left: auto; color: #e2ae6b; }
+#faq .guide-index svg { width: 28px; height: 28px; }
+#faq summary { color: #f4e8d7; line-height: 1.24; font-weight: 530; padding-block: 18px; }
+#faq summary::after { font: 430 1.45rem/1 var(--ui); }
+#faq summary:focus-visible, #pledge summary:focus-visible { outline-width: 2px; outline-offset: 1px; }
+#faq summary:hover, #faq details[open] summary { color: #ffda99; }
+#faq details[open] { background: linear-gradient(90deg,transparent,#36253d66,transparent); }
+#faq details p { padding: 8px 18px 21px 2px; line-height: 1.45; color: #d7cdbd; }
+#faq details a { color: #ffe4ac; }
+
+/* A look through the spyglass, then the studio ledger and colophon. */
+.falls-lookout { border-block: 1px solid #624b35; }
+.falls-lookout::before { background: linear-gradient(90deg,#0d0a15ec,#100d1ac2 34%,#16101b1c 78%),linear-gradient(0deg,#120e19a3,transparent 42%); }
+.falls-lookout .final-inner h2 { max-width: 11ch; margin-bottom: 18px; text-wrap: balance; }
+.falls-lookout .final-inner p:not(.eyebrow) { max-width: 34ch; line-height: 1.44; text-shadow: 0 1px 5px #170903; }
+#contact { background: radial-gradient(ellipse at 52% 12%,#5837476e,transparent 68%),linear-gradient(#161020,#0a090d); }
+#contact .contact-lantern { filter: drop-shadow(0 0 9px #de7319a8); }
+#contact .contact-book { min-height: 378px; }
+#contact .contact-addresses small { color: #584331; }
+#careers {
+  padding-block: 10px 54px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); align-items: start;
+  gap: 20px 42px; max-width: 1140px;
+}
+#careers h2 { margin-top: 7px; color: #fff0ce; font: 560 clamp(2rem,3.4vw,2.8rem)/1.1 var(--reading); }
+#careers p:not(.eyebrow) { color: #d6cbbb; font: 1.14rem/1.5 var(--reading); }
+#careers a { display: inline-block; padding-block: 10px; font: 600 1.08rem/1.5 var(--reading); color: #f4ca87; }
+#careers .eyebrow { color: #eec382; }
+.homepage .footer-rich { border-top: 1px solid #463626; padding-block: 42px 50px; }
+.homepage .footer-rich a { font-size: .9rem; overflow-wrap: anywhere; }
+.homepage .footer-rich .wordmark img { width: 160px; }
+.homepage .footer-rich .footer-cols nav { align-items: start; gap: 6px; }
+.homepage .footer-rich .footer-brand p { line-height: 1.7; max-width: 31ch; }
+
+@media (max-width: 1100px) {
+  #latest .note-grid { grid-template-columns: 1fr 1fr; }
+  #latest .note-card + .note-card a { grid-template-columns: 34% 1fr; grid-template-rows: auto auto; gap: 8px 15px; }
+  #latest .note-card + .note-card img { grid-row: span 2; }
+  #latest .note-card + .note-card p:last-child { grid-column: 1/-1; }
+  #latest .note-card + .note-card h3 { margin: 0; }
+  #downloads .platform h3 { gap: 10px; }
+  #downloads .platform:nth-child(n+4) { padding-inline: 12px; }
+}
+@media (max-width: 940px) {
+  #downloads .platform { grid-column: span 3; }
+  #downloads .platform-primary { grid-column: 1/-1; }
+  #downloads .platform-primary p { max-width: 40ch; }
+  #downloads .platform-primary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; }
+  #downloads .platform-primary a { grid-column: 2; grid-row: 1/3; align-self: center; margin-top: 0; }
+}
+@media (max-width: 760px) {
+  #free .free-inner { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  #free .free-media { margin-inline: 6px; }
+  #free .free-media figcaption { gap: 9px; }
+  #latest .note-grid { grid-template-columns: minmax(0,1fr); }
+  #latest .note-card:first-child { padding-bottom: 22px; }
+  #latest .text-link { padding-block: 7px; }
+  #faq .guide-index { margin-top: 14px; max-width: none; }
+  #faq .section-head { margin: 0 0 22px; }
+  #faq summary { font-size: 1.18rem; }
+  .falls-lookout .final-inner { padding-block: 125px 48px; }
+  .falls-lookout .final-inner p:not(.eyebrow) { text-wrap: pretty; }
+  .falls-lookout::before { background: linear-gradient(0deg,#100c19f0 8%,#100c198a 68%,#160d140d); }
+  #contact .contact-book { min-height: 0; }
+  #careers { grid-template-columns: 1fr; gap: 15px; padding-bottom: 30px; }
+  .homepage .footer-rich .footer-cols { gap: 22px; grid-template-columns: 1fr 1fr; }
+  .homepage .footer-rich .footer-cols a { min-height: 34px; display: flex; align-items: center; }
+  .homepage .footer-rich .footer-cols nav:last-child { grid-column: 1/-1; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+  .homepage .footer-rich .footer-cols nav:last-child p { grid-column: 1/-1; }
+}
+@media (max-width: 620px) {
+  #downloads .platform-grid { display: flex; flex-direction: column; gap: 14px; }
+  #downloads .platform-primary { display: flex; align-items: stretch; gap: 14px; }
+  #downloads .platform-primary a { align-self: start; }
+  #downloads .platform:nth-child(n+4) { padding-inline: 0; }
+  #downloads .sys-table :is(td,th) { padding: 9px 4px; }
+}
+@media (max-width: 400px) {
+  #downloads .sys-table thead { font-size: .78rem; }
+  #downloads .sys-col-part { width: 25%; }
+  #downloads .sys-col-min { width: 34%; }
+  #downloads .sys-table tbody th { font-size: .82rem; }
+  .homepage .footer-rich .footer-cols nav:last-child { grid-template-columns: 1fr; }
+  .homepage .footer-rich .footer-cols nav:last-child a { min-height: 37px; }
+}
