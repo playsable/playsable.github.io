@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gameRevision": "90cea85c220e",
-  "mainPack": "index.90cea85c220e.pck",
+  "gameRevision": "b0e215f2940e",
+  "mainPack": "index.b0e215f2940e.pck",
   "runtime": "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1",
   "assets": {
     "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js": {
@@ -24,16 +24,53 @@
       "sha256": "4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd",
       "kind": "engine"
     },
-    "index.90cea85c220e.pck": {
-      "bytes": 7435652,
-      "sha256": "92bfeb669da7aed7e17d35ecdbcec45f7d9651a19a7defbbf13e9bab78329e11",
+    "index.b0e215f2940e.pck": {
+      "bytes": 7435732,
+      "sha256": "e411ad30d4b30cf2507140e25b823ba083b8716553afe41709f1c0f9fe7d7bcb",
       "kind": "game"
     }
   },
   "worldPack": {
-    "bytes": 23549500,
-    "sha256": "18edb0a4d450ddc1f1348cbc5e902df98a3de95919e8332300ca1d444311d3b1",
+    "bytes": 23550740,
+    "sha256": "2519736051038130d6ea7d8beabb10c4486ee42d364a3de695b56e54d098f2c7",
     "kind": "game",
-    "name": "index.90cea85c220e.world.pck"
+    "name": "index.b0e215f2940e.world.pck"
+  },
+  "desktopLens": {
+    "runtime": "engine.0d043f92991e6246d920df795572e76638d0bcc9156c485ff46fa08a6e0b0520",
+    "mainPack": "index.b0e215f2940e.lens.pck",
+    "assets": {
+      "engine.0d043f92991e6246d920df795572e76638d0bcc9156c485ff46fa08a6e0b0520.audio.position.worklet.js": {
+        "bytes": 2973,
+        "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+        "kind": "engine"
+      },
+      "engine.0d043f92991e6246d920df795572e76638d0bcc9156c485ff46fa08a6e0b0520.audio.worklet.js": {
+        "bytes": 7298,
+        "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+        "kind": "engine"
+      },
+      "engine.0d043f92991e6246d920df795572e76638d0bcc9156c485ff46fa08a6e0b0520.js": {
+        "bytes": 279815,
+        "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+        "kind": "engine"
+      },
+      "engine.0d043f92991e6246d920df795572e76638d0bcc9156c485ff46fa08a6e0b0520.wasm": {
+        "bytes": 39514754,
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+        "kind": "engine"
+      },
+      "index.b0e215f2940e.lens.pck": {
+        "bytes": 13122948,
+        "sha256": "b270956cab7b340e6e3e5f880e05ffbde0a3d473431649278cc82b0eb0de2c14",
+        "kind": "game"
+      }
+    },
+    "programs": {
+      "name": "index.b0e215f2940e.programs.bin",
+      "bytes": 148927,
+      "sha256": "9142f096a081a59304f57fc28ea84b1bff980861f67e37c65841e954870a834a",
+      "kind": "game"
+    }
   }
 }

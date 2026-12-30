@@ -129,7 +129,8 @@
   color: #ffedc2;
   font: 700 1.24rem/1.48 var(--reading);
 }
-.sight-details .btn { min-height: 54px; font: 700 1.14rem/1.2 var(--reading); padding-inline: 24px; }
+.sight-details .btn { display: flex; width: min(19rem, 100%); min-height: 54px; font: 700 1.14rem/1.2 var(--reading); padding-inline: 16px; }
+.sight-details .btn + .btn { margin-top: 12px; }
 .sight-details .btn span { font: 700 1.12rem/1 var(--ui); }
 .sight-hint { max-width: 43ch; margin: .85rem 0 0; font: .88rem/1.55 var(--ui); color: #c5babb; }
 .sight-hint strong { color: #eff0e9; font-weight: 600; }
@@ -150,7 +151,7 @@
   .sight-details > p { margin-inline: auto; text-wrap: balance; }
   .sight-key { text-align: left; margin-block: 1rem 1.25rem; }
   .sight-film figcaption { font-size: .625rem; letter-spacing: .11em; }
-  .sight-details .btn { min-width: min(19rem,100%); max-width: 100%; }
+  .sight-details .btn { margin-inline: auto; }
 }
 @media (max-width: 380px) {
   .sight-heading .eyebrow { font-size: .64rem; }
