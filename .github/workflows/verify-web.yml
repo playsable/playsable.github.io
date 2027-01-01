@@ -1,0 +1,51 @@
+name: Verify Seyble browser build
+on:
+  push:
+    branches: [staging/seyble-036bcbd671d3]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - name: Check build identity, release paths, and payload hashes
+        run: |
+          set -euo pipefail
+          cat .release/part-* > "$RUNNER_TEMP/release.pack"
+          echo "e81fd3c09cff4abb34390d60aac3d192113939294c83ea1e80fda20e1472ffa4  $RUNNER_TEMP/release.pack" | sha256sum -c -
+          cp .release/commit.txt "$RUNNER_TEMP/commit.txt"
+          git fetch --no-tags --depth=1 origin main
+          test "$(git rev-parse FETCH_HEAD)" = "84c1ce71c1cc3ff3119c2ce51b9889c496a415ed"
+          git checkout --detach 84c1ce71c1cc3ff3119c2ce51b9889c496a415ed
+          git apply --binary --index "$RUNNER_TEMP/release.pack"
+          test "$(git write-tree)" = "$(sed -n 's/^tree //p' "$RUNNER_TEMP/commit.txt")"
+          test "$(git hash-object -t commit -w "$RUNNER_TEMP/commit.txt")" = "304c2749ffb8a880edd820b3be53547b99ccaac2"
+          test "$(git rev-parse 304c2749ffb8a880edd820b3be53547b99ccaac2^)" = "84c1ce71c1cc3ff3119c2ce51b9889c496a415ed"
+          test "$(git log -1 --format=%s 304c2749ffb8a880edd820b3be53547b99ccaac2)" = "Release Seyble web from playsable/seyble@036bcbd671d3c4c01f5d20acaeac1a5864248c9c"
+          python3 - <<'PY'
+          import subprocess
+          names=subprocess.check_output(['git','diff','--no-renames','--name-only','-z','84c1ce71c1cc3ff3119c2ce51b9889c496a415ed','304c2749ffb8a880edd820b3be53547b99ccaac2']).split(b'\0')[:-1]
+          assert b'play/version.json' in names and all(p.startswith(b'play/') for p in names)
+          PY
+          git checkout --detach 304c2749ffb8a880edd820b3be53547b99ccaac2
+          python3 - 036bcbd671d3c4c01f5d20acaeac1a5864248c9c <<'PY'
+          import json,hashlib,sys,subprocess,pathlib
+          p=pathlib.Path('play')
+          meta=json.loads((p/'version.json').read_bytes())
+          assert meta['full']==sys.argv[1] and meta['sha']==sys.argv[1][:12]
+          assert meta['sha'] in (p/'index.html').read_text()
+          boot=json.loads((p/'startup.json').read_bytes())
+          assert boot['gameRevision']==meta['sha']
+          for x,v in {**meta['assets'],**meta['desktopLens']['assets'],meta['worldPack']['name']:meta['worldPack'],meta['desktopLens']['programs']['name']:meta['desktopLens']['programs']}.items():
+              assert pathlib.Path(x).name==x
+              d=(p/x).read_bytes()
+              assert len(d)==v['bytes'] and hashlib.sha256(d).hexdigest()==v['sha256'],x
+          print('Release manifest, 2 engines, 3 game packs and desktop programs validated',meta['full'])
+          PY
+          python3 tests/search_test.py
+          node --test tests/funnel.test.cjs
+          git push origin HEAD:refs/heads/candidate/seyble-036bcbd671d3
