@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gameRevision": "036bcbd671d3",
-  "mainPack": "index.036bcbd671d3.pck",
+  "gameRevision": "b0e215f2940e",
+  "mainPack": "index.b0e215f2940e.pck",
   "runtime": "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1",
   "assets": {
     "engine.49921ff0c1bd99a39b550fddd27e20b3c578123c7ea1ac715e249b9e8e8c1fc1.audio.position.worklet.js": {
@@ -24,21 +24,21 @@
       "sha256": "4ee0b6814f84dd079b259f017e6994f2487d0b90efa83d01b336a7b5155e1ebd",
       "kind": "engine"
     },
-    "index.036bcbd671d3.pck": {
-      "bytes": 7447012,
-      "sha256": "2341d55b8ea04507d57d63b5a68aabbe9da4d40c7597577fbe127c61c237985a",
+    "index.b0e215f2940e.pck": {
+      "bytes": 7435732,
+      "sha256": "e411ad30d4b30cf2507140e25b823ba083b8716553afe41709f1c0f9fe7d7bcb",
       "kind": "game"
     }
   },
   "worldPack": {
-    "bytes": 23551844,
-    "sha256": "06637c5b71317bfd51bbf22304aaa05cd9179a080b73b6cf438121220b61d4a6",
+    "bytes": 23550740,
+    "sha256": "2519736051038130d6ea7d8beabb10c4486ee42d364a3de695b56e54d098f2c7",
     "kind": "game",
-    "name": "index.036bcbd671d3.world.pck"
+    "name": "index.b0e215f2940e.world.pck"
   },
   "desktopLens": {
     "runtime": "engine.0d043f92991e6246d920df795572e76638d0bcc9156c485ff46fa08a6e0b0520",
-    "mainPack": "index.036bcbd671d3.lens.pck",
+    "mainPack": "index.b0e215f2940e.lens.pck",
     "assets": {
       "engine.0d043f92991e6246d920df795572e76638d0bcc9156c485ff46fa08a6e0b0520.audio.position.worklet.js": {
         "bytes": 2973,
@@ -60,14 +60,14 @@
         "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "kind": "engine"
       },
-      "index.036bcbd671d3.lens.pck": {
-        "bytes": 13134228,
-        "sha256": "3547852196159c33e86fcf228377a60240502e5cb6c0b00f644efa04a7394a07",
+      "index.b0e215f2940e.lens.pck": {
+        "bytes": 13122948,
+        "sha256": "b270956cab7b340e6e3e5f880e05ffbde0a3d473431649278cc82b0eb0de2c14",
         "kind": "game"
       }
     },
     "programs": {
-      "name": "index.036bcbd671d3.programs.bin",
+      "name": "index.b0e215f2940e.programs.bin",
       "bytes": 148927,
       "sha256": "9142f096a081a59304f57fc28ea84b1bff980861f67e37c65841e954870a834a",
       "kind": "game"
